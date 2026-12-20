@@ -1,5 +1,4 @@
 import { defineConfig } from "eslint/config";
-import react from "eslint-plugin-react";
 import typescriptEslint from "@typescript-eslint/eslint-plugin";
 import sonarjs from "eslint-plugin-sonarjs";
 import globals from "globals";
@@ -18,18 +17,16 @@ const compat = new FlatCompat({
 });
 
 export default defineConfig([
+  sonarjs.configs.recommended,
   {
     extends: compat.extends(
-      "plugin:sonarjs/recommended-legacy",
       "plugin:@typescript-eslint/eslint-recommended",
       "plugin:@typescript-eslint/recommended",
       "prettier",
     ),
 
     plugins: {
-      react,
       "@typescript-eslint": typescriptEslint,
-      sonarjs,
     },
 
     languageOptions: {
@@ -57,6 +54,14 @@ export default defineConfig([
 
     rules: {
       "@typescript-eslint/explicit-module-boundary-types": 0,
+    },
+  },
+  {
+    // placeholder test used to check editor integration
+    files: ["scratch.test.js"],
+
+    rules: {
+      "sonarjs/no-trivial-assertions": "off",
     },
   },
 ]);
