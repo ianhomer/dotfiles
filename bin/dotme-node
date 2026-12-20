@@ -80,14 +80,10 @@ cat $NODE_GLOBAL | grep -v '#' | grep '@'                |
   jq --raw-output '.[0].dependencies | keys[] + \"@\"'`" |
   xargs pnpm install --global
 
-log:: "checking pnpm outdated"
-if pnpm --global outdated ; then
-  log:: "pnpm global is up to date"
-else
-  log:: "pnpm global is outdated"
-  log:: "pnpm global update to latest"
-  pnpm --global update --latest
-fi
+# Update within the version ranges pinned in global.txt, --latest would ignore
+# them
+log:: "pnpm global update"
+pnpm --global update
 
 echo
 log:: "... Global node packages installed"
