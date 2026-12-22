@@ -4,7 +4,7 @@
 # Install pip packages
 #
 
-REQUIREMENTS=~/.dotfiles/config/python/requirements.txt
+REQUIREMENTS=~/dotfiles/config/python/requirements.txt
 
 should-run -m 30 $@ $0 $REQUIREMENTS || exit 0
 $(shim) && cd ${ME} && . bin/i.sh

@@ -14,7 +14,7 @@ fi
 
 log:: "updating pacman"
 
-sudo pacman -Syu --noconfirm - < ~/.dotfiles/config/pacman/pkglist.txt
+sudo pacman -Syu --noconfirm - < ~/dotfiles/config/pacman/pkglist.txt
 
 should-run -fu dotme-pacman
 

@@ -28,7 +28,7 @@ hidden section".
 Open Alfred and add powerpack license
 
 Alfred Preferences -> Advanced -> Set Preferences folder ->
-~/.dotfiles/config/alfred
+~/dotfiles/config/alfred
 
 ## Login Items
 

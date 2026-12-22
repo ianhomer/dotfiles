@@ -1,7 +1,7 @@
 #!/bin/bash
 #
 # brew install speedtest-cli
-# */5 * * * * /path/.dotfiles/bin/net-speed -l # every 5 minutes
+# */5 * * * * /path/dotfiles/bin/net-speed -l # every 5 minutes
 
 logFile=~/.net-speed.log
 
@@ -19,8 +19,8 @@ if [[ "y" == "$LOG" ]] ; then
     /usr/local/bin/speedtest-cli --csv --csv-delimiter '|' >> $logFile
   fi
 elif [[ "y" == "$CRON" ]] ; then
-  (crontab -l 2>/dev/null | grep -v "net-speed -l"; echo "*/10 * * * * $HOME/.dotfiles/bin/net-speed -l") | crontab -
-  (crontab -l 2>/dev/null | grep -v "net-speed -yl"; echo "*/60 * * * * $HOME/.dotfiles/bin/net-speed -yl") | crontab -
+  (crontab -l 2>/dev/null | grep -v "net-speed -l"; echo "*/10 * * * * $HOME/dotfiles/bin/net-speed -l") | crontab -
+  (crontab -l 2>/dev/null | grep -v "net-speed -yl"; echo "*/60 * * * * $HOME/dotfiles/bin/net-speed -yl") | crontab -
   echo "Added net-speed to cron"
   crontab -l
 elif [[ "y" == "$DELETE_CRON" ]] ; then

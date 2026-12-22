@@ -5,7 +5,7 @@
 
 echo "... Testing audio"
 
-afplay ~/.dotfiles/data/test.mp3 &
+afplay ~/dotfiles/data/test.mp3 &
 
 echo "... Audio Devices"
 SwitchAudioSource -a

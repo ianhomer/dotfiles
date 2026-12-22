@@ -55,7 +55,7 @@ restore() {
 docfiles() {
   DOCS="bin/dotme.md README.md docs/cheats/* CHEATSHEET.md TODO.md"
   for doc in $DOCS ; do
-    cat ~/.dotfiles/${doc}
+    cat ~/dotfiles/${doc}
     # Empty line between markdown files so that first title not lost
     echo
   done
@@ -66,7 +66,7 @@ docfiles() {
 #
 command_compile() {
   echo "... Creating man files"
-  manDir=~/.dotfiles/bin/man/man1
+  manDir=~/dotfiles/bin/man/man1
   [ ! -d $manDir ] && mkdir $manDir
   manFile=${manDir}/dotme.1
 
@@ -358,10 +358,10 @@ shift $((OPTIND-1))
 [ "${1:-}" = "--" ] && shift
 
 if [[ -n "$FORCE_ALL" ]] ; then
-  for f in ~/.dotfiles/bin/dotme-* ; do
+  for f in ~/dotfiles/bin/dotme-* ; do
     should-run -c ${f##*/}
   done
-  for f in ~/.dotfiles/bin/clean-* ; do
+  for f in ~/dotfiles/bin/clean-* ; do
     should-run -c ${f##*/}
   done
 elif [[ -n "$FORCE" ]] ; then

@@ -7,7 +7,7 @@ This is a dotfiles repository for configuring development environments. It uses 
 ## Repository Structure
 
 ```
-.dotfiles/
+dotfiles/
 ├── bin/              # Utility scripts and the `dotme` command
 ├── dotfiles/         # Actual dotfile configs organized by tool
 │   ├── fish/         # Fish shell configuration
@@ -30,8 +30,8 @@ This is a dotfiles repository for configuring development environments. It uses 
 
 ```bash
 # Clone and install (fresh system)
-git clone https://github.com/ianhomer/dotfiles ~/.dotfiles
-~/.dotfiles/start
+git clone https://github.com/ianhomer/dotfiles ~/dotfiles
+~/dotfiles/start
 ```
 
 ### Ongoing Management

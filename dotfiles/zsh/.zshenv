@@ -2,7 +2,7 @@ if [[ -f "$HOME/.cargo/env" ]] ; then
   . "$HOME/.cargo/env"
 fi
 
-export PATH=$HOME/.dotfiles/bin:$PATH
+export PATH=$HOME/dotfiles/bin:$PATH
 
 export EDITOR="nvim"
 export VISUAL="nvim"

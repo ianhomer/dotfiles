@@ -37,7 +37,7 @@ nnoremap <silent> <leader>jf :call fzf#vim#files('~/projects/things', {'source':
 
 command! -bang -nargs=* AgMarkdown
   \ call fzf#vim#ag(<q-args>,
-  \  '-p ~/.dotfiles/config/ag/.ignore -G .md',
+  \  '-p ~/dotfiles/config/ag/.ignore -G .md',
   \ <bang>0)
 
 nnoremap <silent> <leader>jm :AgMarkdown<CR>

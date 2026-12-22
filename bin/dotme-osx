@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-should-run $0 ~/.dotfiles/config/osx/duti.config || exit 0
+should-run $0 ~/dotfiles/config/osx/duti.config || exit 0
 
 $(shim) && cd ${ME} && . bin/i.sh
 
@@ -120,13 +120,13 @@ while read -r app extension role ; do
     continue
   fi
   duti -s "${app}" "${extension}" "${role}" || log:: "cannot map ${extension}"
-done < ~/.dotfiles/config/osx/duti.config
+done < ~/dotfiles/config/osx/duti.config
 
 # Application Specific
 
 # iterm - use profiles in dotfiles directory so that preferences are shared.
 # Specify the preferences directory
-defaults write com.googlecode.iterm2.plist PrefsCustomFolder -string "~/.dotfiles/config/iterm2"
+defaults write com.googlecode.iterm2.plist PrefsCustomFolder -string "~/dotfiles/config/iterm2"
 # Tell iTerm2 to use the custom preferences in the directory
 defaults write com.googlecode.iterm2.plist LoadPrefsFromCustomFolder -bool true
 
