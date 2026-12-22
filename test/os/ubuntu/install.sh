@@ -16,10 +16,10 @@ ln -s /home/runner/nvim/nvim-linux64/bin/nvim \
   /home/runner/nvim/bin/nvim
 
 git clone https://github.com/ianhomer/dotfiles.git \
-  ~/.dotfiles
+  ~/dotfiles
 git clone https://github.com/junegunn/vader.vim.git \
-  ~/.dotfiles/tmp/vim/plugins/vader.vim
+  ~/dotfiles/tmp/vim/plugins/vader.vim
 
 export VIM_COMMAND=/home/runner/nvim/bin/nvim
-cd ~/.dotfiles
+cd ~/dotfiles
 

@@ -82,7 +82,7 @@ print("Initialising my kitty")
 kitty = Kitty()
 
 print("Current tabs : " + ",".join(kitty.state.tabTitles))
-kitty.launchTab(".", "~/.dotfiles")
+kitty.launchTab(".", "~/dotfiles")
 kitty.launchTab("󰧮", "~/projects/things")
 
 # kitty.launchOsWindow("O")

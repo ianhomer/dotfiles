@@ -13,7 +13,7 @@ Then you can hook up the docker instance to commit changes
 Copy public deploy key into deploy key for repository
 
     cd ~
-    mv ~/.dotfiles ~/.dotfiles.bak
-    git clone git@github.com:ianhomer/dotfiles.git ~/.dotfiles
-    cd ~/.dotfiles
+    mv ~/dotfiles ~/dotfiles.bak
+    git clone git@github.com:ianhomer/dotfiles.git ~/dotfiles
+    cd ~/dotfiles
     git checkout feature/cardigans

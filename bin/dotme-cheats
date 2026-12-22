@@ -15,7 +15,7 @@ OUT_DIR="${NAVI_CHEATS_DIR}/ianhomer__dotfiles"
 [[ -d ${OUT_DIR} ]] || mkdir "${OUT_DIR}"
 
 # Loop through cheats
-for cheat in ~/.dotfiles/docs/cheats/* ; do
+for cheat in ~/dotfiles/docs/cheats/* ; do
   filename=$(basename $cheat)
   name=${filename%.*}
   outfile="${OUT_DIR}/${name}.cheat"

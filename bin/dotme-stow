@@ -6,7 +6,7 @@
 
 set -e
 
-DOTFILES_DOTFILES=~/.dotfiles/dotfiles
+DOTFILES_DOTFILES=~/dotfiles/dotfiles
 SHOULD_RUN_ARGS=""
 PLATFORM=""
 while getopts "d:fprv" o; do case "$o" in

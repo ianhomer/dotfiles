@@ -9,7 +9,7 @@
 
 mode=${1:-"show"}
 
-keymappingFile=~/.dotfiles/config/osx/keymapping.json
+keymappingFile=~/dotfiles/config/osx/keymapping.json
 
 case $mode in
   show)
@@ -29,7 +29,7 @@ case $mode in
     <string>userkeymapping</string>
     <key>ProgramArguments</key>
     <array>
-        <string>$HOME/.dotfiles/bin/userkeymapping</string>
+        <string>$HOME/dotfiles/bin/userkeymapping</string>
     </array>
     <key>RunAtLoad</key>
     <true/>
