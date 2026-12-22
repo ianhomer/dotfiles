@@ -1,1 +1,4 @@
-# Intentionally empty - rebuilding the brew install from scratch.
+# Intentionally minimal - rebuilding the brew install from scratch.
+#
+# stow is the one bootstrap dependency, dotme can't link the dotfiles without it.
+brew "stow"
