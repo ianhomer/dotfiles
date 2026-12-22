@@ -6,18 +6,15 @@
 set -e
 
 SHOULD_RUN_ARGS=""
-while getopts "af" o; do case "$o" in
+while getopts "f" o; do case "$o" in
   f) SHOULD_RUN_ARGS="${SHOULD_RUN_ARGS} -f" ;;
-  a) ADMIN=y ;;
 esac done
 
 $(shim) && cd ${ME} && . bin/i.sh
 
 BREW_DIR=${DOTFILES_DIR}/config/brew
 
-if [[ "$ADMIN" != "y" ]] ; then
-  should-run -m 14 $@ $0 $BREW_DIR/Brewfile || exit 0
-fi
+should-run -m 14 $@ $0 $BREW_DIR/Brewfile || exit 0
 
 if is-silicon ; then
   brewCommand=/opt/homebrew/bin/brew
@@ -37,29 +34,6 @@ if [[ ! -f ~/.zprofile ]] || ! grep -q "homebrew" ~/.zprofile ; then
   . ~/.zprofile
 fi
 
-adminFormula="adoptopenjdk8 adoptopenjdk11 java11 languagetool openjdk@11"
-adminFormula="${adminFormula} dotnet-sdk5-0-200 powershell google-cloud-sdk"
-
-installed=`brew list -1 --formula`
-
-# Pin formula that need password to upgrade if not in admin mode
-for formula in $adminFormula ; do
-  if [[ "$ADMIN" == "y" ]] ; then
-    log:: "unpinning $formula"
-    brew unpin $formula &>/dev/null || log:: "not unpinned $formula"
-  else
-    if [[ "$installed" == *${formula}* ]] ; then
-      log::trace "$formula installed => should be pinned"
-      if [ $(brew list --pinned $formula | wc -l) == 0 ] ; then
-        log:: "pinning $formula"
-        brew pin $formula
-      fi
-    else
-      log::trace "$formula not installed => not pinning"
-    fi
-  fi
-done
-
 log:: "updating brew"
 # Use latest version of brew
 brew update
@@ -71,33 +45,5 @@ log:: "upgraded brew"
 
 cd $DOTFILES_DIR/config/brew
 brew bundle
-
-if [[ "$ADMIN" == "y" ]] ; then
-  log:: "installing admin packages"
-  cd $DOTFILES_DIR/config/brew/admin
-  brew bundle
-fi
-
-# (disabled) force pnpm overwrite, we'll always take an upgrade
-# brew link --overwrite pnpm
-
-# Match any major version, e.g. "Alfred 6.app", taking the latest
-alfredApp=$(ls -d /Applications/Alfred*.app 2>/dev/null | sort -V | tail -1 || true)
-if [[ -z "${alfredApp}" ]] ; then
-  log:: "Alfred not installed"
-elif [[ -z "$(pgrep Alfred || true)" ]] ; then
-  log:: "Starting Alfred"
-  /usr/bin/open -a "$alfredApp" || echo "Cannot open Alfred"
-else
-  alfredAge=$(expr $(date +%s) - $(stat -f "%m" "$alfredApp"))
-  if [[ $alfredAge -lt 864000 ]] ; then
-    log:: "Alfred recently updated, age ${alfredAge}s"
-    # Restart Alfred - it might have updated, and it's quick to recycle, so until I
-    # can be cleverer about restarting when updated ...
-    osascript -e 'tell application "Alfred" to quit'
-    sleep 1
-    /usr/bin/open -a "$alfredApp" || echo "Cannot open Alfred"
-  fi
-fi
 
 should-run -fu $0
