@@ -62,8 +62,10 @@ relies on?
     macOS-guarded code, and no GNU/BSD flag differences (`sed -i`, `date`,
     `readlink`).
 - **Rollout & caching:**
-  - `dotme` caches component runs (`should-run`). A change that needs existing
-    machines to re-run says so, or invalidates the cache.
+  - `dotme` caches component runs (`should-run`, see
+    [TESTING.md](TESTING.md) for clearing it with `should-run -a` or
+    `dotme -F`). A change that needs existing machines to re-run says so, or
+    invalidates the cache.
   - Moves of the install location, symlink targets or config paths include
     migration steps in the PR description.
 - **Pinned versions & dependencies:**
