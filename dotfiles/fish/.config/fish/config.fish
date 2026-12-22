@@ -50,11 +50,10 @@ if status --is-login
     set -x ANDROID_SDK_ROOT "$HOME/Library/Android/sdk"
 
     time-me "BEFORE nvm use"
-    # Efficient switching to latest node by default for shell. nvm use is a little
-    # slower and does not force activation if node installed globally
-    _nvm_list | string match --entire latest | read v __
-    set --query nvm_current_version && _nvm_version_deactivate $nvm_current_version
-    _nvm_version_activate $v
+    # Switch to latest node by default for shell, if installed, otherwise leave
+    # the global node in place. Only use the public nvm command, since the _nvm_*
+    # helpers are private to nvm.fish
+    type -q nvm && nvm use --silent latest 2>/dev/null
     time-me "AFTER nvm use"
 end
 

@@ -81,19 +81,22 @@ fi
 # (disabled) force pnpm overwrite, we'll always take an upgrade
 # brew link --overwrite pnpm
 
-alfredPid=$(pgrep Alfred || echo "")
-if [[ -z "${alfredPid}" ]] ; then
+# Match any major version, e.g. "Alfred 6.app", taking the latest
+alfredApp=$(ls -d /Applications/Alfred*.app 2>/dev/null | sort -V | tail -1 || true)
+if [[ -z "${alfredApp}" ]] ; then
+  log:: "Alfred not installed"
+elif [[ -z "$(pgrep Alfred || true)" ]] ; then
   log:: "Starting Alfred"
-  /usr/bin/open -a "Alfred 5"
+  /usr/bin/open -a "$alfredApp" || echo "Cannot open Alfred"
 else
-  alfredAge=$(expr $(date +%s) - $(stat -f "%m" /Applications/Alfred\ 5.app))
+  alfredAge=$(expr $(date +%s) - $(stat -f "%m" "$alfredApp"))
   if [[ $alfredAge -lt 864000 ]] ; then
     log:: "Alfred recently updated, age ${alfredAge}s"
     # Restart Alfred - it might have updated, and it's quick to recycle, so until I
     # can be cleverer about restarting when updated ...
     osascript -e 'tell application "Alfred" to quit'
     sleep 1
-    /usr/bin/open -a "Alfred 5" || echo "Cannot open Alfred"
+    /usr/bin/open -a "$alfredApp" || echo "Cannot open Alfred"
   fi
 fi
 

@@ -54,25 +54,8 @@ dotme doctor  # Check system health
 
 ### Testing
 
-Tests are located in the `test/` directory and use BATS (Bash Automated Testing System).
-
-```bash
-# Navigate to test directory
-cd test
-
-# Install dependencies
-pnpm install
-
-# Run tests
-pnpm test                # Run BATS tests
-bats -T fixtures         # Direct BATS execution
-
-# Run linting
-pnpm lint                # Run ESLint and Prettier
-pnpm lint:fix            # Fix linting issues
-pnpm prettier            # Check formatting
-pnpm prettier:fix        # Fix formatting
-```
+Read [TESTING.md](TESTING.md) before doing anything related to testing,
+including verifying a change.
 
 ### Scripts (in `bin/`)
 
@@ -124,6 +107,30 @@ The repository has pre-commit and pre-push hooks in `.hooks/`. These run automat
 - Fish and Zsh are both configured
 - Neovim is the primary editor
 
+## Housekeeping
+
+Fixing warnings and upgrades from `dotme` runs.
+
+- Force one component with `dotme -f <name>` or `dotme-<name> -f`. `dotme -F`
+  takes no name and clears the run cache for every component.
+- Running a component changes the machine (installs, updates, removals).
+- Homebrew: packages are listed in `config/brew/Brewfile`. Update it when a cask
+  is renamed or dropped. Don't hardcode app versions in paths or names.
+- Global node packages: ranges in `config/node/global.txt` are deliberate, so
+  don't update with `--latest`. Each global package is installed in isolation, so
+  linter plugins belong in a project's own `package.json`.
+- `test/`: `dotme-test` runs `pnpm update --latest`. Hold back a package with
+  `pnpm.updateConfig.ignoreDependencies` in `test/package.json`.
+- `typescript` in `test/` is the 6.0 compatibility package, as
+  `typescript-eslint` can't use 7 yet. `@typescript/native` provides `tsc` 7.
+- `test/package.json` overrides `glob` to silence deprecations. Try removing the
+  override first if `jest` breaks.
+- macOS confirms each change of default app, so only change mappings in
+  `config/osx/duti.config` that differ, for apps that are installed.
+- Find where a deprecation comes from (`pnpm why`, `pnpm why -g`) before fixing
+  it. Leave transitive ones unless asked.
+- Verify by re-running the command that warned. See [TESTING.md](TESTING.md).
+
 ## Common Tasks
 
 ### Adding a new tool configuration
@@ -141,10 +148,4 @@ The repository has pre-commit and pre-push hooks in `.hooks/`. These run automat
 
 ### Testing changes
 
-```bash
-# Test a specific component
-dotme <component>
-
-# Test scripts
-cd test && pnpm test
-```
+See [TESTING.md](TESTING.md).
