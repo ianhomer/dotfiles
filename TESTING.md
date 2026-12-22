@@ -1,8 +1,7 @@
 # Testing
 
 CI is defined in [`.github/workflows/test.yaml`](.github/workflows/test.yaml). It
-runs on Ubuntu on every push, with three jobs: `test`, `test-dotme` and
-`test-vim`.
+runs on Ubuntu on every push, with two jobs: `test` and `test-dotme`.
 
 ## Quick check while working on one component
 
@@ -52,16 +51,6 @@ docker run --rm local/ubuntu-dotfiles bash -c \
   '. ~/.bash_profile; . ~/.bashrc; ~/dotfiles/bin/dotme verify'
 ```
 
-## Vim tests (CI job `test-vim`)
-
-Runs the Vader tests. CI runs them with both Vim and Neovim.
-
-```bash
-cd test/vim
-make test                    # Neovim
-VIM_COMMAND=vim make test    # Vim
-```
-
 ## Lint (not run in CI)
 
 ```bash
@@ -77,5 +66,4 @@ pnpm lint
 | One `bin/dotme-<name>`     | `dotme-<name> -f`, then BATS  |
 | Other scripts in `bin/`    | BATS                          |
 | `dotfiles/`, stow or shim  | Install test                  |
-| Vim or Neovim config       | Vim tests                     |
 | `test/` packages or config | `pnpm lint`, `pnpm exec jest` |

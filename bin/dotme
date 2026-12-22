@@ -154,8 +154,6 @@ command_inner() {
     [ $DRY -eq 0 ] && is-pc && dotme-gem
     [ $DRY -eq 0 ] && is-pc && dotme-lua
   fi
-  [ $DRY -eq 0 ] && clean-vim
-  [ $DRY -eq 0 ] && dotme-vim
   # Not using tmux any more
   # [ $DRY -eq 0 ] && is-pc && dotme-tmux
   if is-dotme-full ; then
@@ -347,7 +345,6 @@ pull
 shim
 test
 tmux
-vim
 zsh
 EOF
   exit 0

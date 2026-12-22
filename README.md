@@ -33,11 +33,6 @@ of working to streamline distraction free coding. This includes:
 **wezterm**
 : slick terminals
 
-**neovim**
-: file editing with plugins - none-ls ; dispatch ; fugitive ;
-fzf.vim ; lsp ; markdown-preview ; nvim tree ; repeat ; startify ;
-surround ; tabular ; which-key ; surround
-
 **FiraCode Nerd Font**
 : ligatures, powerline and more
 
