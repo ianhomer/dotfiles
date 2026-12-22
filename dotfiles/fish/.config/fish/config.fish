@@ -118,6 +118,9 @@ if [ {$DOT_LOG_LEVEL} -gt 0 ]
     status --is-interactive; and set_color normal
 end
 
+# Prompt, falls back to the default fish prompt if starship is not installed
+type -q starship; and starship init fish | source
+
 # Things bind
 
 bind --mode insert \cx do
