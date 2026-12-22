@@ -1,6 +1,6 @@
 ---
 name: review-pr
-description: Review a pull request against this repository's REVIEW.md. Use when the user says "review PR", "review this PR", "review PR 93" or similar.
+description: Review a pull request against this repository's REVIEW.md. Use when the user says "review PR", "review this PR", "review PR 93" or similar, and when the user asks to re-review or check a PR again after findings are addressed.
 ---
 
 # Review PR
@@ -38,6 +38,29 @@ Review a pull request using the checklist in [REVIEW.md](../../../REVIEW.md).
      Get the head from `gh pr view <pr> --json headRefOid`.
    - Post nothing if there are no findings, other than the body-only review.
    - Give the user the review URL.
+
+## Re-review
+
+When the PR already has a review from this skill and the user asks to re-review
+it, or to check that findings are resolved:
+
+1. **Gather what changed.** Read the earlier review, its threads and replies,
+   and the PR description. Diff from the `commit_id` of the last review to the
+   current head.
+2. **Check each earlier finding** against the code, not just the reply or the
+   resolved state of its thread. Then review the new commits for new issues, and
+   check CI on the current head.
+3. **Always post a new review** on the current head, as in step 7 above
+   (`event` `COMMENT`), even when nothing is left. Start the body with one of:
+   - `**Re-review: all approved**` when no findings are left.
+   - `**Re-review: findings remaining**` with the number left, by tag.
+
+   Follow with the Verdict, the status of each earlier finding (fixed, accepted
+   as is, or still open) and Verification.
+4. **New findings** get an inline comment as usual. For an earlier finding that
+   is still open, reply on its thread saying what is left instead of adding a
+   duplicate. Don't resolve or reopen threads.
+5. **Report** the same result in the conversation, with the review URL.
 
 ## Rules
 
