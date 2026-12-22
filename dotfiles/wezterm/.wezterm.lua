@@ -5,34 +5,38 @@ local wezterm = require("wezterm")
 local config = wezterm.config_builder()
 
 local function isVi(pane)
-  return pane:get_foreground_process_name():find("n?vim") ~= nil
+  -- process name is nil when it can't be determined, e.g. for a remote pane
+  local name = pane:get_foreground_process_name()
+  return name ~= nil and name:find("n?vim") ~= nil
 end
 
 local act = wezterm.action
 
 -- Thank you https://github.com/numToStr/Navigator.nvim/wiki/WezTerm-Integration
-local function activatePane(window, pane, pane_direction, vim_direction)
+--
+-- Navigation within and out of neovim is handled in nvim/init.lua. Pass on the
+-- arrow, not CTRL + hjkl, since those edit text in insert mode.
+local function activatePane(window, pane, pane_direction)
   if isVi(pane) then
-    window:perform_action(act.SendKey({ key = vim_direction, mods = "CTRL" }), pane)
+    window:perform_action(act.SendKey({ key = pane_direction .. "Arrow", mods = "CTRL" }), pane)
   else
     window:perform_action(act.ActivatePaneDirection(pane_direction), pane)
   end
 end
 
 wezterm.on("ActivatePaneDirection-right", function(window, pane)
-  activatePane(window, pane, "Right", "l")
+  activatePane(window, pane, "Right")
 end)
 wezterm.on("ActivatePaneDirection-left", function(window, pane)
-  activatePane(window, pane, "Left", "h")
+  activatePane(window, pane, "Left")
 end)
 wezterm.on("ActivatePaneDirection-up", function(window, pane)
-  activatePane(window, pane, "Up", "k")
+  activatePane(window, pane, "Up")
 end)
 wezterm.on("ActivatePaneDirection-down", function(window, pane)
-  activatePane(window, pane, "Down", "j")
+  activatePane(window, pane, "Down")
 end)
 
--- Navigation out of nvim comes from https://github.com/ianhomer/wezterm.nvim
 local function scrollPane(window, pane, key, amount)
   if isVi(pane) then
     window:perform_action(act.SendKey({ key = key, mods = "CTRL" }), pane)
