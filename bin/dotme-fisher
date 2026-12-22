@@ -8,7 +8,8 @@
 # changing a SHA.
 #
 
-should-run -m 7 dotme-fisher || exit 0
+# Also run when the pins change
+should-run -m 7 dotme-fisher ~/.config/fish/fish_plugins || exit 0
 
 printf "\e[36mInstalling fisher packages\e[0m\n"
 
@@ -20,6 +21,10 @@ if not functions -q fisher
 end
 
 # Make installed plugins match fish_plugins
-fisher update || exit 1
+if not fisher update
+    # Leave the run unmarked so it is retried, without stopping dotme
+    printf "\e[33mfisher update failed\e[0m\n" >&2
+    exit 0
+end
 
 should-run -fu dotme-fisher
