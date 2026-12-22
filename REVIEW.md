@@ -95,9 +95,8 @@ Is it easy to understand, verify and maintain?
 - **Testing:**
   - Changes to `bin/` scripts have a BATS test in `test/fixtures` where
     practical.
-  - Editor config changes pass the vim and nvim checks.
   - Tests are deterministic, and existing tests were not weakened to get green.
-  - CI jobs `test`, `test-dotme` and `test-vim` pass.
+  - CI jobs `test` and `test-dotme` pass.
 - **Verification of warnings:** For housekeeping, the original warning is gone
   when the command that raised it is re-run. Transitive deprecations are left
   alone unless the PR says otherwise.

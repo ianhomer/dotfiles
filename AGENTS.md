@@ -46,7 +46,6 @@ man dotme
 # Run specific components
 dotme brew    # Install/update brew packages
 dotme fish    # Configure fish shell
-dotme vim     # Configure vim/nvim
 dotme git     # Configure git
 dotme doctor  # Check system health
 ```
