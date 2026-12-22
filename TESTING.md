@@ -49,7 +49,7 @@ Use a container instead (start Docker first, for example `colima start`):
 ```bash
 docker build -t local/ubuntu-dotfiles -f test/os/ubuntu/Dockerfile .
 docker run --rm local/ubuntu-dotfiles bash -c \
-  '. ~/.bash_profile; . ~/.bashrc; ~/.dotfiles/bin/dotme verify'
+  '. ~/.bash_profile; . ~/.bashrc; ~/dotfiles/bin/dotme verify'
 ```
 
 ## Vim tests (CI job `test-vim`)

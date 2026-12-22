@@ -8,7 +8,7 @@ if [[ ! -f "$HOME/.config/dotme/.shim" ]] ; then
   echo "auto booting dotme"
   rm ~/.bashrc
   rm ~/.bash_profile
-  $HOME/.dotfiles/start
+  $HOME/dotfiles/start
   . ~/.bash_profile
   . ~/.bashrc
 fi

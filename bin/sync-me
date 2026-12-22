@@ -56,7 +56,7 @@ if [[ "${sourceBasename}" != "${destinationBasename}" ]] ; then
   log::exit "Source (${sourceBasename}) and destination (${destinationBasename}) base name should match"
 fi
 
-EXCLUDES_FILE=~/.dotfiles/dotfiles/rsync/.config/rsync/rsync-excludes.txt
+EXCLUDES_FILE=~/dotfiles/dotfiles/rsync/.config/rsync/rsync-excludes.txt
 
 log:: "$from -> $to"
 

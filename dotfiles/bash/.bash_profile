@@ -6,7 +6,7 @@
 
 echo "... running .bash_profile from dotfiles"
 
-PATH=$PATH:$HOME/.dotfiles/bin
+PATH=$PATH:$HOME/dotfiles/bin
 
 if [[ `uname` == 'Darwin' ]] ; then
   if [[ `uname -m` == 'arm64' ]]; then

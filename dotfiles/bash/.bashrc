@@ -15,7 +15,7 @@ else
 fi
 
 if ! command -v dotme &> /dev/null ; then
-  PATH=$PATH:$HOME/.dotfiles/bin
+  PATH=$PATH:$HOME/dotfiles/bin
 fi
 
 if command -v zoxide &> /dev/null ; then

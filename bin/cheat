@@ -11,7 +11,7 @@
 # default query from command line argument
 query=$([ -n "$1" ] && echo " --query $1" || echo "")
 
-cheat=$(cat ~/.dotfiles/docs/cheats/*.md |
+cheat=$(cat ~/dotfiles/docs/cheats/*.md |
   fzf-cheats  |
   fzf --ansi --height 100% -d : --with-nth 2..        \
   --tiebreak=index --no-hscroll $query                \
@@ -19,9 +19,9 @@ cheat=$(cat ~/.dotfiles/docs/cheats/*.md |
   sed 's/\(.*\):.*/\1/')
 
 if [[ -n "$cheat" ]] ; then
-  file=$(cd ~/.dotfiles/docs/cheats ; \
+  file=$(cd ~/dotfiles/docs/cheats ; \
     rg -i --glob '*.md' --no-heading -N -l "# $cheat" |
     head -n 1)
 
-  nvim ~/.dotfiles/docs/cheats/$file
+  nvim ~/dotfiles/docs/cheats/$file
 fi

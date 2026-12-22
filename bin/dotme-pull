@@ -28,7 +28,7 @@ if git config pull.rebase > /dev/null ; then
     git pull
     printf "\e[0m"
   else
-    log:: ".dotfiles is not a git directory, not updating"
+    log:: "dotfiles is not a git directory, not updating"
   fi
 else
   log:: "skipping pull of latest dotfiles"

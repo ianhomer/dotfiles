@@ -81,14 +81,14 @@ nnoremap <silent> <leader>jK :Ag!<CR>'
 " not including file path name
 command! -bang -nargs=* AgWithOutFileName
   \ call fzf#vim#ag(<q-args>,
-  \  '--hidden -p ~/.dotfiles/config/ag/.ignore', {
+  \  '--hidden -p ~/dotfiles/config/ag/.ignore', {
   \   'options': '--delimiter : --nth 4..'
   \ },
   \ <bang>0)
 
 command! -bang -nargs=* AgPopup
   \ call fzf#vim#ag(<q-args>,
-  \  '-p ~/.dotfiles/config/ag/.ignore', {
+  \  '-p ~/dotfiles/config/ag/.ignore', {
   \   'window': { 'width': 0.9, 'height': 0.9},
   \   'options': '--delimiter : --nth 4..'
   \ },

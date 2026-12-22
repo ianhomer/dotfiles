@@ -6,11 +6,11 @@ Configure my computers.
 
 First time, clone repository:
 
-    git clone https://github.com/ianhomer/dotfiles ~/.dotfiles
+    git clone https://github.com/ianhomer/dotfiles ~/dotfiles
 
 And install with
 
-    ~/.dotfiles/start
+    ~/dotfiles/start
 
 Update and run administrative actions with:
 
