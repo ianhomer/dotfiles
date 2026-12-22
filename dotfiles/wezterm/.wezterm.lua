@@ -230,7 +230,7 @@ local function get_relative_working_dir(pane)
 end
 
 local function tab_title(tab)
-  -- Personally for each tab, I have nvim in the directory of interest in the
+  -- Personally for each tab, I have the directory of interest in the
   -- first pane. Other panes I might navigate around. I want the tab label to
   -- based on the directory of this first pane, since this is my context.
   local pane = tab.panes[1]
@@ -303,12 +303,9 @@ end)
 wezterm.on("gui-startup", function(_)
   local _, _, window = wezterm.mux.spawn_window({})
   window:gui_window():maximize()
-  local _, second_pane, _ = window:spawn_tab({ cwd = wezterm.home_dir .. "/dotfiles" })
-  local _, third_pane, _ = window:spawn_tab({ cwd = wezterm.home_dir .. "/projects/things" })
+  window:spawn_tab({ cwd = wezterm.home_dir .. "/dotfiles" })
+  window:spawn_tab({ cwd = wezterm.home_dir .. "/projects/things" })
   window:spawn_tab({ cwd = wezterm.home_dir .. "/projects" })
-
-  second_pane:send_text("vi\n")
-  third_pane:send_text("vi\n")
 end)
 
 return config
