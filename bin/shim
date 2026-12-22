@@ -48,7 +48,7 @@ if [[ "$UPDATE" = "y" ]] ; then
   if [[ -f "$LOCAL_SHIM" ]] ; then
     CURRENT_SHIM=$(cat $LOCAL_SHIM)
   fi
-  NEW_SHIM=$(shim -f)
+  NEW_SHIM=$($DOTFILES_BIN/shim -f)
   if [[ "${CURRENT_SHIM}" != "${NEW_SHIM}" ]] ; then
     log:: "updating local shim"
     cat <<EOF > $LOCAL_SHIM
@@ -61,7 +61,7 @@ EOF
   if [[ -f "${THINGSDO_INI}" ]] ; then
     CURRENT_INI=$(cat ${THINGSDO_INI})
   fi
-  NEW_INI=$(shim -fi)
+  NEW_INI=$($DOTFILES_BIN/shim -fi)
   if [[ "${CURRENT_INI}" != "${NEW_INI}" ]] ; then
     log:: "updating local thingsdo ini"
     [[ ! -d "${THINGSDO_CONFIG_DIR}" ]] && mkdir ${THINGSDO_CONFIG_DIR}

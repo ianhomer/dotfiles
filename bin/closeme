@@ -10,15 +10,14 @@ step to free up resources.
 
   -h this help
   -n close only node processes
-  -v close only vim processes
+  -v close only vim processes, unsaved changes are not saved
 
-#or nvim, this closes all proceses without lock in the process name
-Start vim with
+nvim is not closed by default, since it does not autosave files. With -v, this
+closes all nvim processes without lock in the process name. Start vim with
 
     nvim +lock
 
-to withstand this close process. This process of closing nvim relies on nvim
-autosaving files, this process does not save files.
+to withstand this close process.
 EOF
 }
 
@@ -47,11 +46,9 @@ elif [[ "$JUST_VIM" == "y" ]] ; then
 else
   if [[ "$NOT_VIM" == "y" ]] ; then
     echo "Not closing neovim"
-    applications=""
-  else
-    applications="nvim"
   fi
-  applications+=" watchman $BREW_PREFIX/bin/watchman"
+  # nvim is left out since it does not autosave files, use -v to close it
+  applications="watchman $BREW_PREFIX/bin/watchman"
   applications+=" node $BREW_PREFIX/Cellar/node"
   applications+=" /Applications/Flipper.app prettierd eslint_d adb"
   # stream is voice to text command from whisper.cpp I sometimes run for an

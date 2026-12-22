@@ -12,7 +12,6 @@ dotfiles/
 ├── dotfiles/         # Actual dotfile configs organized by tool
 │   ├── fish/         # Fish shell configuration
 │   ├── zsh/          # Zsh configuration
-│   ├── nvim/         # Neovim configuration
 │   ├── git/          # Git configuration
 │   └── ...           # Other tool configs
 ├── docs/             # Documentation and cheat sheets
@@ -83,7 +82,6 @@ including verifying a change.
 
 - Fish: `dotfiles/fish/.config/fish/`
 - Zsh: `dotfiles/zsh/.zshrc`
-- Neovim: `dotfiles/nvim/.config/nvim/`
 - Git: `dotfiles/git/.gitconfig`
 
 ## Local Customization
