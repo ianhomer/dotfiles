@@ -30,31 +30,3 @@ jobs:
           . $HOME/.bashrc
           ./bin/dotme verify
 
-  test-vim:
-    runs-on: ubuntu-latest
-
-    strategy:
-      matrix:
-        neovim: [false, true]
-        version: [stable]
-      fail-fast: false
-
-    steps:
-      - uses: actions/checkout@v3.3.0
-      - name: checkout vader.vim
-        uses: actions/checkout@v3.3.0
-        with:
-          repository: junegunn/vader.vim
-          path: ./test/vim/tmp/vim/plugins/vader.vim
-      - uses: rhysd/action-setup-vim@v1
-        id: vim
-        with:
-          neovim: ${{ matrix.neovim }}
-          version: ${{ matrix.version }}
-      - name: test
-        env:
-          VIM_COMMAND: ${{ steps.vim.outputs.executable }}
-        working-directory: ./test/vim
-        run: |
-          echo $VIM_COMMAND
-          make test

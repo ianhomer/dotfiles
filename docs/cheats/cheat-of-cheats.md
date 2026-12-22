@@ -7,8 +7,6 @@
 
 ## vi
 
-- <https://devhints.io/vim>
-- <https://vim.rtorr.com/>
 - `<leader>-m` -> configured maps
 
 ## tmux
