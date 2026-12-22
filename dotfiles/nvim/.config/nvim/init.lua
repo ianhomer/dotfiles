@@ -21,5 +21,5 @@ for wincmd, direction in pairs({ h = "Left", j = "Down", k = "Up", l = "Right" }
   end
   local opts = { desc = "Navigate " .. direction:lower() }
   vim.keymap.set({ "n", "x" }, "<C-" .. wincmd .. ">", go, opts)
-  vim.keymap.set({ "n", "x", "i", "c", "t" }, "<C-" .. direction .. ">", go, opts)
+  vim.keymap.set({ "n", "x", "i", "t" }, "<C-" .. direction .. ">", go, opts)
 end
