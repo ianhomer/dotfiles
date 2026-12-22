@@ -122,6 +122,9 @@ Fixing warnings and upgrades from `dotme` runs.
   `typescript-eslint` can't use 7 yet. `@typescript/native` provides `tsc` 7.
 - `test/package.json` overrides `glob` to silence deprecations. Try removing the
   override first if `jest` breaks.
+- `test/package.json` overrides `minimatch` under `test-exclude` to clear
+  security advisories that `minimatch` 10 has no fix for. Drop the override once
+  `jest` pulls in a `test-exclude` that uses a patched `minimatch`.
 - macOS confirms each change of default app, so only change mappings in
   `config/osx/duti.config` that differ, for apps that are installed.
 - Find where a deprecation comes from (`pnpm why`, `pnpm why -g`) before fixing
