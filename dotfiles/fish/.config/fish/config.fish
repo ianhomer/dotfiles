@@ -119,7 +119,7 @@ if [ {$DOT_LOG_LEVEL} -gt 0 ]
 end
 
 # Prompt, falls back to the default fish prompt if starship is not installed
-type -q starship; and starship init fish | source
+status --is-interactive; and type -q starship; and starship init fish | source
 
 # Things bind
 
