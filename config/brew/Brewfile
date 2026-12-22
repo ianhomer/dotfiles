@@ -2,3 +2,11 @@
 #
 # stow is the one bootstrap dependency, dotme can't link the dotfiles without it.
 brew "stow"
+
+brew "coreutils"
+brew "fish"
+brew "fzf"
+brew "git"
+brew "neovim"
+
+cask "wezterm"
