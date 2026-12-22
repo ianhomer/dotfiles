@@ -113,6 +113,9 @@ Fixing warnings and upgrades from `dotme` runs.
 - Running a component changes the machine (installs, updates, removals).
 - Homebrew: packages are listed in `config/brew/Brewfile`. Update it when a cask
   is renamed or dropped. Don't hardcode app versions in paths or names.
+- Fish plugins: pinned to commit SHAs in
+  `dotfiles/fish/.config/fish/fish_plugins`. Review the upstream diff before
+  changing one. The fisher SHA is repeated in `bin/dotme-fisher`.
 - Global node packages: ranges in `config/node/global.txt` are deliberate, so
   don't update with `--latest`. Each global package is installed in isolation, so
   linter plugins belong in a project's own `package.json`.
