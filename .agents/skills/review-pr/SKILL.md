@@ -35,7 +35,8 @@ is merged or closed.
    ```
 
    If it stops with `too much to fetch`, it prints nothing. Get the PR with
-   `gh pr view <pr> --json state,headRefOid,title,body,files`. Page the reviews,
+   `gh pr view <pr> --json state,headRefOid,title,body` and its files with
+   `gh api --paginate repos/{owner}/{repo}/pulls/<pr>/files`. Page the reviews,
    threads and comments with `gh api graphql --paginate`, one query for each,
    asking for the fields `pr-data.sh` does, which include thread ids and
    resolved state.
