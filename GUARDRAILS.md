@@ -87,7 +87,6 @@ exception above covers unpinned installs, not upgrades):
 | `bin/dotme-brew`   | `brew upgrade`                       |
 | `bin/dotme-node`   | `pnpm self-update` and global update |
 | `bin/dotme-pacman` | `pacman -Syu`                        |
-| `bin/dotme-rust`   | `rustup -q update`, `cargo install`  |
 | `bin/dotme-test`   | `pnpm update --latest` in `test/`    |
 
 Files that load dependencies outside a manifest:
@@ -114,8 +113,6 @@ Files that load dependencies outside a manifest:
 | `bin/dotme-nnn`                                            | `nnn` clone and `git pull`                       | No           |
 | `bin/dotme-node`                                           | `pnpm@latest`                                    | No           |
 | `bin/dotme-pip`                                            | `poetry` through `pipx`                          | No           |
-| `bin/dotme-rust`                                           | Rust toolchain, `stylua`                         | No           |
-| `bin/dotme-rust-analyzer-nightly`                          | `rust-analyzer` nightly binary                   | No           |
 | `bin/dotme-termux`                                         | Nerd font from `master`                          | No           |
 | `bin/dotme-tmux`                                           | tmux plugins                                     | Yes          |
 | `bin/mind-map`                                             | `npx markmap-lib`                                | No           |
