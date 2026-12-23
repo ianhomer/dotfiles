@@ -4,6 +4,12 @@
 
 This is a dotfiles repository for configuring development environments. It uses GNU Stow to symlink configuration files into place and provides shell scripts for installation and ongoing management.
 
+## Guardrails
+
+[GUARDRAILS.md](GUARDRAILS.md) defines the safety boundaries for this
+repository. Read it before making a change. Changes MUST stay within it. If a
+task can't be done without breaking a guardrail, stop and ask.
+
 ## Repository Structure
 
 ```
@@ -122,9 +128,11 @@ Fixing warnings and upgrades from `dotme` runs.
 - Fish plugins: pinned to commit SHAs in
   `dotfiles/fish/.config/fish/fish_plugins`. Review the upstream diff before
   changing one. The fisher SHA is repeated in `bin/dotme-fisher`.
-- Global node packages: ranges in `config/node/global.txt` are deliberate, so
-  don't update with `--latest`. Each global package is installed in isolation, so
-  linter plugins belong in a project's own `package.json`.
+- Global node packages: existing ranges in `config/node/global.txt` are excluded
+  from [GUARDRAILS.md](GUARDRAILS.md#exclusions) until a follow-up PR; new
+  entries use an exact version. Don't update with `--latest`. Each global
+  package is installed in isolation, so linter plugins belong in a project's own
+  `package.json`.
 - `test/`: `dotme-test` runs `pnpm update --latest`. Hold back a package with
   `pnpm.updateConfig.ignoreDependencies` in `test/package.json`.
 - `typescript` in `test/` is the 6.0 compatibility package, as
