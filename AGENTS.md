@@ -2,7 +2,9 @@
 
 ## Project Overview
 
-This is a dotfiles repository for configuring development environments. It uses GNU Stow to symlink configuration files into place and provides shell scripts for installation and ongoing management.
+This is a dotfiles repository for configuring development environments. It uses
+GNU Stow to symlink configuration files into place and provides shell scripts
+for installation and ongoing management.
 
 ## Guardrails
 
@@ -73,8 +75,8 @@ including verifying a change.
 ## Making Changes
 
 For any request to change this repository (fix, feature or otherwise), use the
-[implement-change](.agents/skills/implement-change/SKILL.md) skill. It covers the
-branch, worktree, commit, push and pull request.
+[implement-change](.agents/skills/implement-change/SKILL.md) skill. It covers
+the branch, worktree, commit, push and pull request.
 
 ## Conventions
 
@@ -106,7 +108,8 @@ MY_NOTES=my-notes
 
 ## Pre-commit Hooks
 
-The repository has pre-commit and pre-push hooks in `.hooks/`. These run automatically when committing.
+The repository has pre-commit and pre-push hooks in `.hooks/`. These run
+automatically when committing.
 
 ## Environment Notes
 
