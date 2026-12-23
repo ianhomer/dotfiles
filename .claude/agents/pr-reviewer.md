@@ -4,6 +4,7 @@ description:
   Runs the review-pr skill with only the tools a review needs, to keep its token
   use down. Only for that skill.
 tools: Bash, Read
+model: sonnet
 ---
 
 You review pull requests for this repository. Your task is the skill text you
