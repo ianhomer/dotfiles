@@ -9,10 +9,6 @@
 
 - `<leader>-m` -> configured maps
 
-## tmux
-
-- <https://tmuxcheatsheet.com/>
-
 ## mac
 
 System Preferences -> Keyboard -> Shortcuts

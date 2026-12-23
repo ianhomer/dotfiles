@@ -5,4 +5,3 @@
 - [fish](./fish.md)
 - [gmail](./gmail.md)
 - [osx](./osx.md)
-- [tmux](./tmux.md)
