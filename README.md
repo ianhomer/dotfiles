@@ -21,39 +21,17 @@ Update and run administrative actions with:
 The configuration process in this repository provides me with my preferred way
 of working to streamline distraction free coding. This includes:
 
-**brew**
-
-: package manager
-
-**fish** and **zsh**
-
-: friendly interactive shells
-
-**git**
-
-: source control
-
-**wezterm**
-
-: slick terminals
-
-**FiraCode Nerd Font**
-
-: ligatures, powerline and more
+- **brew**: package manager
+- **fish** and **zsh**: friendly interactive shells
+- **git**: source control
+- **wezterm**: slick terminals
+- **FiraCode Nerd Font**: ligatures, powerline and more
 
 MacOS with
 
-**[alfred](https://www.alfredapp.com/)**
-
-: better hotkeys
-
-**[hiddenbar](https://github.com/dwarvesf/hidden)**
-
-: focused status bar
-
-**[rectangle](https://rectangleapp.com/)**
-
-: window manager
+- **[alfred](https://www.alfredapp.com/)**: better hotkeys
+- **[hiddenbar](https://github.com/dwarvesf/hidden)**: focused status bar
+- **[rectangle](https://rectangleapp.com/)**: window manager
 
 Other tools woven into these dotfiles include **ag**, **fzf**, **fugitive**,
 **java**, **node**, and **python**.
@@ -67,7 +45,7 @@ takes place with scripts in the bin directory. Look at `bin/dotme` to see what
 actually happens.
 
 Components are initialised separately, see `dotme -h` to get a list of each
-part. `dotme man` shows the guide as a man page.
+part.
 
 I configure some components on my system [manually](./docs/manual-osx.md) for
 minor tweaks and enhancements.

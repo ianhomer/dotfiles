@@ -78,8 +78,6 @@ pnpm --dir test lint:md:fix
 ```
 
 `pnpm --dir test lint:md` only checks. `.prettierignore` lists what is left out.
-In a pandoc definition list, keep a blank line between the term and its `:`
-line, or Prettier joins them.
 
 ## Lint (not run in CI)
 
