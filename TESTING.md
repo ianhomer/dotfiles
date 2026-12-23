@@ -63,7 +63,7 @@ Run step 1, then any that match your change.
    [worktree](#testing-in-a-worktree)\
    `dotme-node -f # or dotme-brew, dotme-osx, dotme-test`\
    runs in: 1m
-5. `dotfiles/`, stow or shims changed: steps 4 and 5 of [Full](#full)\
+5. `dotfiles/`, stow or shims changed: steps 4 and 5 of [full](#full)\
    runs in: 2m
 6. `test/` changed: run Jest, after step 3 of [Setup](#setup)\
    `(cd test && pnpm exec jest)`\
