@@ -158,7 +158,6 @@ command_inner() {
   # [ $DRY -eq 0 ] && is-pc && dotme-tmux
   if is-dotme-full ; then
     [ $DRY -eq 0 ] && is-pc && dotme-jenv
-    [ $DRY -eq 0 ] && is-pc && dotme-rust
   fi
   [ $DRY -eq 0 ] && is-pc && dotme-bash
   if command -v fish &> /dev/null ; then

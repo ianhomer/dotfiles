@@ -18,7 +18,3 @@ if [[ `uname` == 'Darwin' ]] ; then
 fi
 
 source ~/.bashrc
-
-if [[ -f "$HOME/.cargo/env" ]] ; then
-  . "$HOME/.cargo/env"
-fi
