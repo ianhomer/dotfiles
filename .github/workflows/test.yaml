@@ -35,19 +35,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@ac593985615ec2ede58e132d2e21d2b1cbd6127c # v3.3.0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          # Where it reads the pinned pnpm version from
+          package_json_file: test/package.json
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: 24.12.0
+          node-version-file: dotfiles/node/.node-version
       - name: Install tools
         run: |
           sudo apt-get update
           xargs sudo apt-get install -y < config/apt/lint.txt
       - name: Install node packages
-        # Where corepack finds the pnpm version to use
         working-directory: ./test
-        run: |
-          corepack enable
-          pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile
       - name: lint
         run: bash test/scripts/lint.sh
 

@@ -57,6 +57,7 @@ manifest, and third-party taps or repositories SHOULD NOT be added.
 | [`config/apt/lint.txt`](config/apt/lint.txt)                                         | Ubuntu packages for lint in CI |
 | [`config/pacman/pkglist.txt`](config/pacman/pkglist.txt)                             | Arch packages                  |
 | [`config/node/global.txt`](config/node/global.txt)                                   | Global node packages           |
+| [`dotfiles/node/.node-version`](dotfiles/node/.node-version)                         | Node.js version                |
 | [`config/python/requirements.txt`](config/python/requirements.txt)                   | Python packages                |
 | [`dotfiles/fish/.config/fish/fish_plugins`](dotfiles/fish/.config/fish/fish_plugins) | Fish plugins                   |
 | [`test/package.json`](test/package.json)                                             | Test node packages             |
@@ -105,10 +106,8 @@ Files that load dependencies outside a manifest:
 | `bin/dotme-apk`                                            | Alpine packages                                  | OS exception |
 | `bin/dotme-apt`                                            | Ubuntu packages                                  | OS exception |
 | `bin/dotme-pkg`                                            | Termux packages                                  | OS exception |
-| `bin/dotme-bash`                                           | Latest node through `nvm`                        | No           |
 | `bin/dotme-brew`                                           | Homebrew installer from `HEAD`                   | No           |
 | `bin/dotme-fisher`                                         | `fisher` bootstrap (repeats the SHA)             | Yes          |
-| `bin/dotme-node`                                           | `pnpm@latest`                                    | No           |
 | `bin/dotme-pip`                                            | `poetry` through `pipx`                          | No           |
 | `bin/dotme-termux`                                         | Nerd font from `master`                          | No           |
 | `dotfiles/vale/Library/Application Support/vale/.vale.ini` | Vale style packages, fetched by `bin/dotme-vale` | No           |

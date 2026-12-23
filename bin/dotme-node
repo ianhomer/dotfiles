@@ -25,7 +25,7 @@ if ! command -v node &>/dev/null ; then
 fi
 
 #
-# Node is installed with brew and pnpm installed with corepack
+# pnpm is installed with npm, at the version pinned in test/package.json
 #
 node -v
 
@@ -34,7 +34,7 @@ node -v
 #
 PNPM_LOCATION=`which pnpm`
 if [[ $PNPM_LOCATION =~ "homebrew" ]] ; then
-  log::error "pnpm should be installed with corepack not brew"
+  log::error "pnpm should be installed with npm not brew"
   log::info "either brew uninstall pnpm or rm /opt/homebrew/bin/pnpm and pnpx"
 fi
 
@@ -45,8 +45,7 @@ npm ls --global --json                                                          
 
 if ! command -v pnpm &>/dev/null ; then
   log::info "installing pnpm"
-  corepack enable && corepack prepare pnpm@latest --activate
-  npm add -g pnpm
+  npm add -g "$(jq -r .packageManager ~/dotfiles/test/package.json)"
 fi
 log:: updating pnpm
 pnpm self-update

@@ -38,10 +38,11 @@ if status --is-login
     set -x ANDROID_SDK_ROOT "$HOME/Library/Android/sdk"
 
     time-me "BEFORE nvm use"
-    # Switch to latest node by default for shell, if installed, otherwise leave
-    # the global node in place. Only use the public nvm command, since the _nvm_*
+    # Switch to the node in ~/.node-version for shell, if installed, otherwise
+    # leave the global node in place. Only use the public nvm command, since the _nvm_*
     # helpers are private to nvm.fish
-    type -q nvm && nvm use --silent latest 2>/dev/null
+    type -q nvm && test -r ~/.node-version &&
+        nvm use --silent (cat ~/.node-version) 2>/dev/null
     time-me "AFTER nvm use"
 end
 
