@@ -24,25 +24,16 @@ before verifying a change.
    - Run `git pull --no-rebase` there, then make, verify and commit all changes
      there.
    - Never commit to or push `main`.
-3. **Collect the open findings.** Get the review threads with GraphQL, which
-   gives thread ids, resolved state and comment ids:
+3. **Collect the open findings** with
+   [pr-data.sh](../review-pr/pr-data.sh), which gives each thread's id,
+   resolved state and comment ids, plus review bodies and PR comments:
 
    ```bash
-   gh api graphql -f query='
-     query($owner:String!,$repo:String!,$pr:Int!){
-       repository(owner:$owner,name:$repo){
-         pullRequest(number:$pr){
-           reviewThreads(first:100){
-             nodes{ id isResolved isOutdated path line
-               comments(first:20){ nodes{ databaseId author{login} body } } }
-           }
-         }
-       }
-     }' -F owner=<owner> -F repo=<repo> -F pr=<pr>
+   bash .agents/skills/review-pr/pr-data.sh <pr>
    ```
 
-   Skip threads already resolved. Also read review bodies and PR comments
-   (`gh pr view <pr> --comments`) for findings that have no thread.
+   Skip threads already resolved. Also check `reviews` and `comments` for
+   findings that have no thread.
 4. **Triage each finding** into one of:
    - **Declined by a human:** the user, or a collaborator on the PR, has
      explicitly said not to make the change. A collaborator's comment has an
