@@ -2,7 +2,6 @@
 
 | Shortcut   | P   | App | Context  | Action                 |
 | ---------- | --- | --- | -------- | ---------------------- |
-| Alt-Space  |     | OSX | Window   | Open Kitty             |
 | Cmd-Tab    |     | OSX | Window   | Cycle applications     |
 | Cmd-~      |     | OSX | Window   | Cycle Windows          |
 | Ctrl-Cmd-o | \*  | OSX | Shell    | Open floating shell    |

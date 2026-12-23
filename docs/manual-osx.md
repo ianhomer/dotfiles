@@ -56,7 +56,6 @@ Set the following to start on login
 - Click on Macintosh HD, change view to list - click `cmd-J` and select always
   open in list view
 - Services - Services Settings, just
-  - Files and Folders -> new Kitty Window
   - Folder Actions set up
 - Show preview
 

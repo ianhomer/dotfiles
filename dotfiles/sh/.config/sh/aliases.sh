@@ -15,9 +15,6 @@ alias ts="things"
 alias s="things-sync"
 alias sc="things-sync -c"
 
-# Start kitty base
-alias kit="kitty --single-instance --session ~/.config/kitty/base.conf& ; disown ; exit"
-
 # search for file in directory and open in vi
 alias o="fzf --height "100%" | xargs nvim -c ':cd %:h'"
 alias ox="fzf --height "100%" --bind 'enter:execute(nvim {} -c \':cd %:h\')'"
