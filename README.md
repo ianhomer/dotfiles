@@ -21,34 +21,20 @@ Update and run administrative actions with:
 The configuration process in this repository provides me with my preferred way
 of working to streamline distraction free coding. This includes:
 
-**brew**
-: package manager
-
-**fish** and **zsh**
-: friendly interactive shells
-
-**git**
-: source control
-
-**wezterm**
-: slick terminals
-
-**FiraCode Nerd Font**
-: ligatures, powerline and more
+- **brew**: package manager
+- **fish** and **zsh**: friendly interactive shells
+- **git**: source control
+- **wezterm**: slick terminals
+- **FiraCode Nerd Font**: ligatures, powerline and more
 
 MacOS with
 
-**[alfred](https://www.alfredapp.com/)**
-: better hotkeys
+- **[alfred](https://www.alfredapp.com/)**: better hotkeys
+- **[hiddenbar](https://github.com/dwarvesf/hidden)**: focused status bar
+- **[rectangle](https://rectangleapp.com/)**: window manager
 
-**[hiddenbar](https://github.com/dwarvesf/hidden)**
-: focused status bar
-
-**[rectangle](https://rectangleapp.com/)**
-: window manager
-
-Other tools woven into these dotfiles include **ag**, **fzf**,
-**fugitive**, **java**, **node**, and **python**.
+Other tools woven into these dotfiles include **ag**, **fzf**, **fugitive**,
+**java**, **node**, and **python**.
 
 ## How
 
@@ -74,15 +60,14 @@ MY_NOTES=my-notes
 ## Thanks
 
 A large number of dotfiles projects out there that have given me inspiration to
-mention them all, although [Awesome
-dotfiles](https://github.com/webpro/awesome-dotfiles) make a good attempt to.
-Particular thanks to:
+mention them all, although
+[Awesome dotfiles](https://github.com/webpro/awesome-dotfiles) make a good
+attempt to. Particular thanks to:
 
 - [webpro](https://github.com/webpro/dotfiles)
 - [Mathias](https://github.com/mathiasbynens/dotfiles)
 - [Paul Irish](https://github.com/paulirish/dotfiles)
-- [Managing dotfiles with
-  stow](https://alexpearce.me/2016/02/managing-dotfiles-with-stow/)
+- [Managing dotfiles with stow](https://alexpearce.me/2016/02/managing-dotfiles-with-stow/)
 - [egel](https://github.com/egel/dotfiles)
 - [Ultimate vim configuration](https://github.com/amix/vimrc)
 - [noctuid - keyboard-based workflows](https://github.com/noctuid/dotfiles)

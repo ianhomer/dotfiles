@@ -26,8 +26,8 @@ is merged or closed.
 1. **Pick the PR.** Use the number or URL the user gave. If none, use the PR for
    the current branch (`gh pr view`). If there isn't one, stop and report that.
    Then fetch it with [pr-data.sh](pr-data.sh), which gives the head, the
-   description, the files and what has been said, in one trimmed request. Run
-   it from this skill's base directory (`<skill-dir>`), staying in the repo, and
+   description, the files and what has been said, in one trimmed request. Run it
+   from this skill's base directory (`<skill-dir>`), staying in the repo, and
    pass the number, not a URL:
 
    ```bash
@@ -44,12 +44,13 @@ is merged or closed.
    If `lastReview` isn't `null`, the PR already has a review from this skill:
    follow [Re-review](#re-review) instead of the steps below. It says which of
    them still apply.
+
 2. **Read the guide.** Read `REVIEW.md` in full (at the repo root, or on
    `origin/main` if the PR branch doesn't have it), and `AGENTS.md` for
    conventions.
 3. **Gather the change.** The `head` from step 1 is the reviewed commit. Get the
-   diff with `gh pr diff <pr>`.
-   Add a worktree of the reviewed commit, outside the repo:
+   diff with `gh pr diff <pr>`. Add a worktree of the reviewed commit, outside
+   the repo:
 
    ```bash
    git fetch origin pull/<pr>/head
@@ -58,9 +59,10 @@ is merged or closed.
    ```
 
    Remove it with `git worktree remove --force <dir>` once the checks are done.
+
 4. **Review against all three sections** of `REVIEW.md`: Aligned with Intent,
-   Safe, High Quality. For renames and moves, run `git grep` for the old name
-   in the worktree to find leftovers.
+   Safe, High Quality. For renames and moves, run `git grep` for the old name in
+   the worktree to find leftovers.
 5. **Run the safe checks** from "Quick checks before approving" that apply to
    the changed files, in the worktree, for example `bash -n` on changed scripts.
    Run BATS as `HOME=$(mktemp -d) bats -T fixtures`, as tests can write to
@@ -92,11 +94,12 @@ is merged or closed.
 
    - Anything else, such as a file outside the diff or the PR description: a PR
      comment, one per finding, with
-     `gh pr comment <pr> --body-file <finding-file>`.
-     Name the `file:line` or the part of the description it is about.
+     `gh pr comment <pr> --body-file <finding-file>`. Name the `file:line` or
+     the part of the description it is about.
 
    Start every finding comment with its tag (`**[Nit]**`). With no findings,
    post only the review. Give the user the review URL.
+
 8. **Set the `review` status** on the reviewed commit, after the review is
    posted. It is how approval is enforced at merge time.
 
@@ -131,6 +134,7 @@ the last review, not the whole PR again.
    since. A finding it reports as fixed or declined is checked again only if its
    thread is unresolved, or a reply or comment since disputes it. If a finding
    to check isn't in the output, run the script without `--new` to get it.
+
 2. **Check those findings and the new commits.** Add a worktree of the current
    head as in step 3 above, but don't run `gh pr diff`. Steps 4, 5 and 6 still
    apply to the new commits, including never running `dotme` components. Check
@@ -140,8 +144,8 @@ the last review, not the whole PR again.
    was fixed earlier. Read other files only as far as the findings and the diff
    need. If that commit is unavailable or the branch was rebased or force-pushed
    since, review the full `gh pr diff` instead.
-3. **Always post a new review** on the current head, as in step 7 above
-   (`event` `COMMENT`), even when nothing is left. Start the body with one of:
+3. **Always post a new review** on the current head, as in step 7 above (`event`
+   `COMMENT`), even when nothing is left. Start the body with one of:
    - `**Re-review: no findings remaining**` when no findings are left.
    - `**Re-review: findings remaining**` with the number left, by tag.
 
@@ -149,17 +153,18 @@ the last review, not the whole PR again.
    status of each finding checked in this run (fixed, declined by a human or
    still open) and Verification. List every finding left open, including those
    raised in this run, with its `file:line` and a line on what it is, as the
-   next re-review works from this list. Then set the `review` status as in step
-   8.
+   next re-review works from this list. Then set the `review` status as in
+   step 8.
 
-   A finding is declined by a human when the arguments say the user declined
-   it, or when a comment from the implementing agent or a person says a user
-   explicitly declined it, for example one starting
-   `**Declined by a human:**`. Trust that statement without further proof. The
-   comment is a reply to the finding or, if it has no thread, a PR comment that
-   names it. Its `author_association` must be `OWNER`, `MEMBER` or
-   `COLLABORATOR`. A comment that declines it without saying a user did, or a
-   resolved thread, leaves it open.
+   A finding is declined by a human when the arguments say the user declined it,
+   or when a comment from the implementing agent or a person says a user
+   explicitly declined it, for example one starting `**Declined by a human:**`.
+   Trust that statement without further proof. The comment is a reply to the
+   finding or, if it has no thread, a PR comment that names it. Its
+   `author_association` must be `OWNER`, `MEMBER` or `COLLABORATOR`. A comment
+   that declines it without saying a user did, or a resolved thread, leaves it
+   open.
+
 4. **New findings** each get their own comment, as in step 7. For an earlier
    finding that is still open, reply on its thread saying what is left instead
    of adding a duplicate, and if that thread is resolved, reopen it (GraphQL
@@ -175,8 +180,7 @@ the last review, not the whole PR again.
 - Return the full review as your result as well as posting it.
 - Don't wait for, watch or poll CI checks, on a first review or a re-review.
   They are enforced at merge time, so pending checks don't affect the verdict.
-- Post one review per run, and each finding once. Don't repeat findings
-  already commented on the PR, as listed by `pr-data.sh`. On a re-review, run
-  it without `--new` before posting a new finding, as `--new` leaves out older
-  ones.
+- Post one review per run, and each finding once. Don't repeat findings already
+  commented on the PR, as listed by `pr-data.sh`. On a re-review, run it without
+  `--new` before posting a new finding, as `--new` leaves out older ones.
 - Findings are addressed with the `address-findings` skill.

@@ -24,8 +24,8 @@ before verifying a change.
    - Run `git pull --no-rebase` there, then make, verify and commit all changes
      there.
    - Never commit to or push `main`.
-3. **Resolve any conflicts first**, before changing anything for a finding.
-   Run `gh pr view <pr> --json mergeable,baseRefName`, again after a moment if
+3. **Resolve any conflicts first**, before changing anything for a finding. Run
+   `gh pr view <pr> --json mergeable,baseRefName`, again after a moment if
    `mergeable` is `UNKNOWN`. If it is `CONFLICTING`, in the worktree:
    - Run `git fetch origin`, then `git merge origin/<base>`. Don't rebase.
    - Resolve each conflict so that both sides' changes still do what they were
@@ -36,11 +36,11 @@ before verifying a change.
    - Commit the merge and `git push`. If the remote branch has moved, merge it
      and push again. If a hook rejects the push, don't skip the hook. Stop and
      tell the user.
-4. **Collect the open findings** with
-   [pr-data.sh](../review-pr/pr-data.sh), which gives each thread's id,
-   resolved state and comment ids, plus review bodies and PR comments. Run it
-   from this skill's base directory (`<skill-dir>`), staying in the repo, as the
-   PR's branch may not have the script:
+4. **Collect the open findings** with [pr-data.sh](../review-pr/pr-data.sh),
+   which gives each thread's id, resolved state and comment ids, plus review
+   bodies and PR comments. Run it from this skill's base directory
+   (`<skill-dir>`), staying in the repo, as the PR's branch may not have the
+   script:
 
    ```bash
    bash <skill-dir>/../review-pr/pr-data.sh <pr>
@@ -50,6 +50,7 @@ before verifying a change.
    findings that have no thread. If it stops with `too much to fetch`, page
    through the same data with `gh api graphql --paginate`, which keeps the
    thread ids.
+
 5. **Triage each finding** into one of:
    - **Declined by a human:** the user, or a collaborator on the PR, has
      explicitly said not to make the change. A collaborator's comment has an
@@ -63,18 +64,17 @@ before verifying a change.
      change outside the PR, a finding you disagree with, or one tagged
      `[Blocker]` whose fix isn't obvious. Don't guess. Ask the human with the
      finding, the options and a recommendation, and wait for the answer.
-   - **No change needed:** the comment says so itself ("no change needed",
-     "for awareness"), or it is already fixed. Reply and, if nothing is left to
-     do, resolve.
+   - **No change needed:** the comment says so itself ("no change needed", "for
+     awareness"), or it is already fixed. Reply and, if nothing is left to do,
+     resolve.
 6. **Make the clear changes.** Keep each one minimal. Don't touch anything the
    findings don't cover. Run the safe checks that apply (`bash -n`,
    `shellcheck`, `git grep` for leftovers, BATS per TESTING.md). Don't run
-   `dotme` components or anything that changes the machine unless the user
-   asks.
-7. **Commit and push** if anything changed: one commit
-   (or one per finding if they are unrelated) with a conventional message that
-   names the findings addressed, then `git push`. If the push is rejected, merge
-   the remote branch and push again. Never force-push.
+   `dotme` components or anything that changes the machine unless the user asks.
+7. **Commit and push** if anything changed: one commit (or one per finding if
+   they are unrelated) with a conventional message that names the findings
+   addressed, then `git push`. If the push is rejected, merge the remote branch
+   and push again. Never force-push.
 8. **Reply on each finding** in its thread:
 
    ```bash
@@ -89,6 +89,7 @@ before verifying a change.
      finding with no thread, put it in a PR comment that names the finding.
    - Waiting on the human: say what is being asked. Don't claim it is fixed.
    - Not done: say why.
+
 9. **Resolve a thread if and only if it is resolved**, meaning the fix is
    pushed, the comment needs no change (as in step 5) or a human explicitly
    declined it. Leave it open when the fix is unpushed, partial, not verified,
@@ -100,8 +101,9 @@ before verifying a change.
      resolveReviewThread(input:{threadId:$id}){thread{isResolved}}}' -f id=<thread-id>
    ```
 
-   Don't resolve threads started by someone else's finding that you only
-   partly addressed, and never resolve to make the list look finished.
+   Don't resolve threads started by someone else's finding that you only partly
+   addressed, and never resolve to make the list look finished.
+
 10. **Report** in the conversation: whether the base was merged, which files
     conflicted and how each was resolved, what was fixed (with commit), what was
     replied to, what was resolved, and what is open and why, with the questions
@@ -117,6 +119,6 @@ before verifying a change.
 - Don't edit or delete anyone's comments. Reply instead.
 - Reply once per finding per run. Check the thread for an existing reply from
   this run before posting.
-- If a fix changes behavior beyond what the comment asked for, treat the
-  finding as unclear.
+- If a fix changes behavior beyond what the comment asked for, treat the finding
+  as unclear.
 - Report anything not verified as still to do.

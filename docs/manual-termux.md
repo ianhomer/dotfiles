@@ -7,7 +7,7 @@
 - Keyboard size as small as possible
 - Custom symbols to provide quick access to frequently used keys
 
-|    |    |    |    |     |      |
-| -- | -- | -- | -- | --  | --   |
-|    |    |    |    | `~` | `=`  |
-|    |    |    |    | `_` | pipe |
+|     |     |     |     |     |      |
+| --- | --- | --- | --- | --- | ---- |
+|     |     |     |     | `~` | `=`  |
+|     |     |     |     | `_` | pipe |

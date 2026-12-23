@@ -1,8 +1,9 @@
 # Testing
 
-CI is defined in [`.github/workflows/test.yaml`](.github/workflows/test.yaml). It
-runs on Ubuntu on every push, with two test jobs: `test-scripts` and
-`test-dotme`. A third job, `test`, passes only if both of them pass.
+CI is defined in [`.github/workflows/test.yaml`](.github/workflows/test.yaml).
+It runs on Ubuntu on every push, with two test jobs, `test-scripts` and
+`test-dotme`, and `lint-markdown`. A fourth job, `test`, passes only if all of
+them pass.
 
 ## Quick check while working on one component
 
@@ -22,12 +23,13 @@ bash -n bin/dotme-node
 
 ## Testing in a worktree
 
-Changes are made in [worktrees](.agents/skills/implement-change/SKILL.md#worktrees).
+Changes are made in
+[worktrees](.agents/skills/implement-change/SKILL.md#worktrees).
 
-- `bash -n`, `shellcheck`, lint, BATS and the container install test run from the
-  worktree and check its files. Run BATS as
-  `HOME=$(mktemp -d) bats -T fixtures`, so tests don't write to your `HOME`. Lint
-  needs its own `pnpm install` there.
+- `bash -n`, `shellcheck`, lint, BATS and the container install test run from
+  the worktree and check its files. Run BATS as
+  `HOME=$(mktemp -d) bats -T fixtures`, so tests don't write to your `HOME`.
+  Lint needs its own `pnpm install` there.
 - `dotme` and `dotme-<name>` use the files in `~/dotfiles`, so they don't test a
   worktree. Report them as still to do. To run them, the user can use
   `git -C ~/dotfiles switch --detach <branch>`, then switch back to `main`
@@ -65,6 +67,18 @@ docker run --rm local/ubuntu-dotfiles bash -c \
   '. ~/.bash_profile; . ~/.bashrc; ~/dotfiles/bin/dotme verify'
 ```
 
+## Markdown lint (CI job `lint-markdown`)
+
+Prettier wraps Markdown to the width in `.editorconfig`, so don't wrap by hand.
+Fix, then commit what it changes. Needs `node` on the `PATH`.
+
+```bash
+pnpm --dir test install --frozen-lockfile
+pnpm --dir test lint:md:fix
+```
+
+`pnpm --dir test lint:md` only checks. `.prettierignore` lists what is left out.
+
 ## Lint (not run in CI)
 
 ```bash
@@ -81,3 +95,4 @@ pnpm lint
 | Other scripts in `bin/`    | BATS                          |
 | `dotfiles/`, stow or shim  | Install test                  |
 | `test/` packages or config | `pnpm lint`, `pnpm exec jest` |
+| Markdown                   | `pnpm --dir test lint:md:fix` |
