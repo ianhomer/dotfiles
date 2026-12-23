@@ -11,10 +11,10 @@ Review a pull request using the checklist in [REVIEW.md](../../../REVIEW.md).
 This runs in a subagent that can't see the conversation or ask the user
 questions. All it has from the conversation is the skill's arguments.
 
-It runs in the background while the main session keeps using the same checkout,
-which is also the live config. Never check out or switch branches there. Its
-branch and files can change during the review, so read and check the PR's files
-in your own worktree (step 3).
+It runs in the background while other sessions use the main checkout, which is
+also the live config, and other worktrees. Never check out or switch branches in
+any of them. Their files can change during the review, so read and check the
+PR's files in your own worktree (step 3), even if the branch already has one.
 
 ## Steps
 
@@ -42,8 +42,8 @@ in your own worktree (step 3).
    the changed files, in the worktree, for example `bash -n` on changed
    scripts. Run BATS as `HOME=$(mktemp -d) bats -T fixtures`, as tests can
    write to `HOME`. Never run `dotme` components or anything that changes the machine,
-   even when asked. Report them as still to do, for the main session to run on
-   the PR branch.
+   even when asked. Report them as still to do, as
+   [TESTING.md](../../../TESTING.md#testing-in-a-worktree) describes.
 6. **Report using the Review Output Template** from `REVIEW.md`: Verdict,
    Summary, Findings tagged `[Blocker]`, `[Should Fix]` or `[Nit]`, and
    Verification.
