@@ -57,6 +57,8 @@ Report that the PR is merged or closed.
    - Diff with `git diff origin/<base>...<head>`. On a re-review, diff with
      `git diff <last-reviewed-commit> <head>`, unless that commit is unavailable
      or the branch was rebased.
+   - For each file the PR removes or renames, run `git grep` in the worktree for
+     its name, and for `dotme <name>` if it is a `dotme-<name>` script.
 
 2. **Read the guide.** `REVIEW.md` is at the end of the output. `AGENTS.md` is
    already in your context, so don't read it again.

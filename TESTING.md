@@ -37,7 +37,7 @@ Changes are made in
 
 ## Script checks (CI job `check-scripts`)
 
-Syntax checks the shell and fish scripts and runs `shellcheck` on errors,
+Syntax checks the shell, zsh and fish scripts and runs `shellcheck` on errors,
 without running them. A tool that isn't installed is skipped, and CI has no
 `fish`.
 

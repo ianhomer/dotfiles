@@ -66,16 +66,29 @@ root=$(cd "$(dirname "$0")" && pwd -P)/../../..
 echo
 echo "== Script checks"
 (cd "$dir/wt" && bash "$root/test/scripts/check-scripts.sh" 2>&1) |
-  tail -n 30 || true
+  awk 'NR <= 40 { print } { last = $0 }
+    END { if (NR > 40) print "... " NR - 40 " more lines cut\n" last }' || true
 
 echo
 echo "== Lines naming a file the PR removes or renames"
 git diff --name-status --diff-filter=DR "origin/$base...$head" |
   cut -f 2 |
   while IFS= read -r old; do
-    git -C "$dir/wt" grep -nIF -e "${old##*/}" -- . \
-      ':!test/pnpm-lock.yaml' ':!dotfiles/dictionaries' | head -n 3 || true
-  done | cut -c 1-200 | awk 'NR <= 30 { print } END { if (!NR) print "none" }'
+    name=${old##*/}
+    terms=(-e "$name")
+    # A dotme-<name> script is also run as "dotme <name>"
+    case "$name" in dotme-*) terms+=(-e "dotme ${name#dotme-}") ;; esac
+    git -C "$dir/wt" grep -nIF "${terms[@]}" -- . \
+      ':!test/pnpm-lock.yaml' ':!dotfiles/dictionaries' |
+      awk -v name="$name" 'NR <= 5 { print }
+        END { if (NR > 5) print "... " NR - 5 " more lines name " name }' ||
+      true
+  done | cut -c 1-200 |
+  awk 'NR <= 60 { print }
+    END {
+      if (!NR) print "none"
+      if (NR > 60) print "... list cut: search for the other names with git grep"
+    }'
 
 echo
 echo "== REVIEW.md on origin/main"
