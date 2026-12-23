@@ -58,7 +58,8 @@ only change to make there is bringing `main` up to date (step 2).
    - If `git -C ~/dotfiles branch --show-current` prints `main`, run
      `git -C ~/dotfiles pull --ff-only origin main`.
    - If not, run `git -C ~/dotfiles fetch origin main:main`, which updates `main`
-     without switching to it.
+     without switching to it. Then tell the user that the live config doesn't
+     have the latest `main`, and what is checked out there.
    - If either fails, don't force, stash or merge. Carry on, and tell the user.
 3. **Create a branch and worktree** for an independent change from the latest
    `main`, before editing:
