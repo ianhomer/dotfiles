@@ -15,9 +15,6 @@ alias ts="things"
 alias s="things-sync"
 alias sc="things-sync -c"
 
-# Attach to tmux session if exists, otherwise new
-alias tm="tmux attach || tmux new"
-
 # Start kitty base
 alias kit="kitty --single-instance --session ~/.config/kitty/base.conf& ; disown ; exit"
 

@@ -41,4 +41,3 @@ Shortcuts I'm trying to remember.
 | `Ctrl+s` | Search headings         |
 | `Ctrl+b` | Search bookmarks        |
 | `Ctrl+g` | Search links            |
-| `Ctrl+o` | Open in new tmux window |

@@ -16,7 +16,7 @@ files\[rq].
 The \f[B]dotme\f[R] utility installs and configures a local computer
 environment based driven by an opinionated set of \[lq]dot files\[rq].
 These \[lq]dot files\[rq] drive a common configuration for tools like
-vim, tmux and brew.
+vim, fish and brew.
 By running this on all local environment you can ensure that all local
 environments worked on are the configured the same.
 .PP
@@ -126,10 +126,6 @@ source control
 \f[B]kitty\f[R] and \f[B]alacritty\f[R]
 slick terminals
 .TP
-\f[B]tmux\f[R]
-terminal multiplexer with plugins - tmux-continuum ; tmux-resurrect ;
-vim-tmux-navigator
-.TP
 \f[B]neovim\f[R]
 file editing with plugins - airline ; ale ; dispatch ; fugitive ;
 fzf.vim ; lsp ; markdown-preview ; nerdtree ; repeat ; startify ;
@@ -217,8 +213,6 @@ fish
 gmail
 .IP \[bu] 2
 osx
-.IP \[bu] 2
-tmux
 .IP \[bu] 2
 vim
 .SS Todoist
@@ -427,9 +421,6 @@ T}
 <https://vim.rtorr.com/>
 .IP \[bu] 2
 \f[C]<leader>-m\f[R] -> configured maps
-.SS tmux
-.IP \[bu] 2
-<https://tmuxcheatsheet.com/>
 .SS mac
 .PP
 System Preferences -> Keyboard -> Shortcuts
@@ -874,193 +865,6 @@ T}@T{
 Table row with bold
 T}
 .TE
-.SH tmux cheats
-.SS tmux
-.PP
-.TS
-tab(@);
-l l.
-T{
-\f[C]Ctrl+a\f[R]
-T}@T{
-prefix
-T}
-.TE
-.SS sessions
-.PP
-.TS
-tab(@);
-l l.
-T{
-\f[C]Ctrl+a+$\f[R]
-T}@T{
-rename session
-T}
-T{
-\f[C]Ctrl+a+s\f[R]
-T}@T{
-choose session
-T}
-T{
-\f[C]Ctrl+a+d\f[R]
-T}@T{
-detach from session
-T}
-T{
-\f[C]Ctrl+a :new\f[R]
-T}@T{
-create new session
-T}
-.TE
-.SS windows
-.PP
-.TS
-tab(@);
-l l.
-T{
-\f[C]Ctrl+a+c\f[R]
-T}@T{
-new window
-T}
-T{
-\f[C]Ctrl+a+w\f[R]
-T}@T{
-show windows
-T}
-T{
-\f[C]Ctrl+a+,\f[R]
-T}@T{
-rename window
-T}
-T{
-\f[C]Alt+arrow\f[R]
-T}@T{
-move to window left or right
-T}
-T{
-\f[C]Shift+Alt+arrow\f[R]
-T}@T{
-move window left or right in tab order
-T}
-.TE
-.SS panes
-.PP
-.TS
-tab(@);
-l l.
-T{
-\f[C]Ctrl+a+z\f[R]
-T}@T{
-zoom in / out of current pane
-T}
-T{
-\f[C]Ctrl+a+\[rs]\f[R]
-T}@T{
-split pane right
-T}
-T{
-\f[C]Ctrl+a+-\f[R]
-T}@T{
-split pane below
-T}
-T{
-\f[C]Ctrl+a+x\f[R]
-T}@T{
-close pane
-T}
-T{
-\f[C]Opt+arrow\f[R]
-T}@T{
-move between panes
-T}
-T{
-\f[C]Ctrl+hjkl\f[R]
-T}@T{
-move between panes ; including through vim panes
-T}
-T{
-\f[C]Ctrl+arrow\f[R] r
-T}@T{
-move between panes ; including through vim panes
-T}
-T{
-\f[C]Ctrl+a+{\f[R]
-T}@T{
-move pane left
-T}
-T{
-\f[C]Ctrl+a+}\f[R]
-T}@T{
-move pane right
-T}
-.TE
-.SS maps
-.PP
-.TS
-tab(@);
-l l.
-T{
-\f[C]Ctrl+a+?\f[R]
-T}@T{
-show bindings
-T}
-.TE
-.SS edit
-.PP
-.TS
-tab(@);
-l l.
-T{
-\f[C]Ctrl+a+[\f[R]
-T}@T{
-vi copy mode with Enter to copy selection
-T}
-.TE
-.SS misc
-.PP
-.TS
-tab(@);
-l l.
-T{
-\f[C]Ctrl+a+t\f[R]
-T}@T{
-show time
-T}
-T{
-\f[C]Ctrl+a+r\f[R]
-T}@T{
-reload tmux configuration
-T}
-T{
-\f[C]Ctrl+a+Ctrl+r\f[R]
-T}@T{
-reload tmux state
-T}
-T{
-\f[C]Ctrl+a+space\f[R]
-T}@T{
-toggle between layouts
-T}
-T{
-\f[C]tmux ls\f[R]
-T}@T{
-list sessions
-T}
-T{
-\f[C]tmux attach -tmy-session\f[R]
-T}@T{
-attach to session
-T}
-.TE
-.TP
-hold option + mouse
-bypass tmux mouse handling and do iterm action
-.TP
-click command click
-block select
-.SS links
-.PP
-more tmux cheats (https://tmuxcheatsheet.com/)
 .SH Cheats - vim
 .SS vim
 .SS memento

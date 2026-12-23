@@ -1,11 +1,6 @@
 #!/usr/bin/env bash
 
 #
-# Edit file in a new window
+# Edit file in vim
 #
-if ! { [ "$TERM" = "xterm-kitty" ] && [ -n "$TMUX" ]; } then
-  VIM_KNOBS=3 nvim $*
-else
-  # tmux session running
-  tmux split-window -v "VIM_KNOBS=3 nvim \"$*\""
-fi
+VIM_KNOBS=3 nvim "$@"

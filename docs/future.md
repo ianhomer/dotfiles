@@ -36,5 +36,4 @@ Report to indicate what could be improved with the environment
 
 Items from todo list, which might not be needed anymore:
 
-- Automatically load tmux plugins, currently need to do C-a I
 - Auto jenv enable-plugin maven

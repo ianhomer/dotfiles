@@ -114,7 +114,6 @@ Files that load dependencies outside a manifest:
 | `bin/dotme-node`                                           | `pnpm@latest`                                    | No           |
 | `bin/dotme-pip`                                            | `poetry` through `pipx`                          | No           |
 | `bin/dotme-termux`                                         | Nerd font from `master`                          | No           |
-| `bin/dotme-tmux`                                           | tmux plugins                                     | Yes          |
 | `bin/mind-map`                                             | `npx markmap-lib`                                | No           |
 | `dotfiles/vale/Library/Application Support/vale/.vale.ini` | Vale style packages, fetched by `bin/dotme-vale` | No           |
 
