@@ -67,7 +67,10 @@ echo
 echo "== Script checks"
 (cd "$dir/wt" && bash "$root/test/scripts/check-scripts.sh" 2>&1) |
   awk 'NR <= 40 { print } { last = $0 }
-    END { if (NR > 40) print "... " NR - 40 " more lines cut\n" last }' || true
+    END {
+      if (NR > 41) print "... " NR - 41 " more lines cut"
+      if (NR > 40) print last
+    }' || true
 
 echo
 echo "== Lines naming a file the PR removes or renames"

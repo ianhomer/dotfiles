@@ -66,7 +66,9 @@ Report that the PR is merged or closed.
    is too big to print.
 4. **Review against all three sections** of `REVIEW.md`: Aligned with Intent,
    Safe, High Quality. For renames and moves, check the lines the setup output
-   lists for leftovers.
+   lists for leftovers. Also `git grep` in the worktree for what that list
+   doesn't cover: names it says it cut, and removed directories, tools or
+   options.
 5. **Don't repeat mechanical checks.** Syntax, `shellcheck` and lines naming
    removed files are in the setup output, and CI runs the script checks, BATS,
    the install test and the Markdown check before a merge. Raise a failure in

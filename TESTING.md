@@ -39,7 +39,7 @@ Changes are made in
 
 Syntax checks the shell, zsh and fish scripts and runs `shellcheck` on errors,
 without running them. A tool that isn't installed is skipped, and CI has no
-`fish`.
+`fish` or `zsh`.
 
 ```bash
 bash test/scripts/check-scripts.sh
