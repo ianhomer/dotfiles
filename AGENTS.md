@@ -74,7 +74,7 @@ including verifying a change.
 
 For any request to change this repository (fix, feature or otherwise), use the
 [implement-change](.agents/skills/implement-change/SKILL.md) skill. It covers the
-branch, commit, push and pull request.
+branch, worktree, commit, push and pull request.
 
 ## Conventions
 

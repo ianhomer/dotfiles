@@ -2,7 +2,8 @@
 
 set -e
 HOOK_NAME=$(basename "$0")
-LOCAL_HOOK="$(git rev-parse --git-dir)/hooks/$HOOK_NAME"
+# Common dir, as worktrees share the hooks of the main checkout
+LOCAL_HOOK="$(git rev-parse --git-common-dir)/hooks/$HOOK_NAME"
 
 # --- GLOBAL LOGIC: Mandatory Signature Check ---
 # Only run this for pre-push

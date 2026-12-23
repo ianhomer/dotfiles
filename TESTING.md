@@ -20,6 +20,19 @@ that changes nothing:
 bash -n bin/dotme-node
 ```
 
+## Testing in a worktree
+
+Changes are made in [worktrees](.agents/skills/implement-change/SKILL.md#worktrees).
+
+- `bash -n`, `shellcheck`, lint, BATS and the container install test run from the
+  worktree and check its files. Run BATS as
+  `HOME=$(mktemp -d) bats -T fixtures`, so tests don't write to your `HOME`. Lint
+  needs its own `pnpm install` there.
+- `dotme` and `dotme-<name>` use the files in `~/dotfiles`, so they don't test a
+  worktree. Report them as still to do. To run them, the user can use
+  `git -C ~/dotfiles switch --detach <branch>`, then switch back to `main`
+  afterwards.
+
 ## Script tests (CI job `test-scripts`)
 
 Covers the scripts in `bin/`. On macOS, install the tools once. The test helper

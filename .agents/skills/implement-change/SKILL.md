@@ -5,7 +5,7 @@ description: Make a change to this repository on a new branch and open a pull re
 
 # Implement Change
 
-Every change goes through its own branch and pull request. Follow
+Every change goes through its own branch, worktree and pull request. Follow
 [AGENTS.md](../../../AGENTS.md) and [REVIEW.md](../../../REVIEW.md), and read
 [TESTING.md](../../../TESTING.md) before verifying. Asking for a change is
 permission to commit, push and open the PR without asking again.
@@ -25,21 +25,40 @@ on its own.
   branch from that PR's branch, use it as the `--base`, and say so in the
   description.
 
+## Worktrees
+
+Each change is made in its own worktree, so that several can be worked on at
+once. The main checkout (`~/dotfiles`) is the live config and is shared with
+other sessions. Never switch its branch, edit files in it or commit there.
+
+- Worktrees live in `~/.worktrees/dotfiles/<type>-<short-name>`.
+- Read, edit, verify and commit with paths inside the worktree. Use
+  `git -C <dir>` or `cd <dir> && ...` in each command, as the shell may not stay
+  there.
+- `git worktree list` shows where each branch is checked out. A branch can only
+  be checked out once, so reuse its worktree if it has one. If the main checkout
+  has it, ask the user to switch that to `main` first.
+- Once a PR is merged or closed, remove its worktree with
+  `git worktree remove <dir>`. Don't add `--force`: if it refuses, there is
+  uncommitted work, so leave it and tell the user.
+
 ## Steps
 
-1. **Check the starting point.** Run `git status` and
-   `git branch --show-current`.
-   - For a follow-up, check the PR is still open (`gh pr view`), then stay on or
-     switch to its branch and run `git pull --no-rebase` to pick up remote
-     commits. If it was merged or closed, start a new branch.
+1. **Check the starting point.** Run `git worktree list`, and remove the
+   [worktrees](#worktrees) of PRs that are merged or closed.
+   - For a follow-up, check the PR is still open (`gh pr view <pr>`), then use
+     its branch's worktree, adding one if it has none (`git worktree add <dir>
+     <branch>`), and run `git pull --no-rebase` there to pick up remote commits.
+     If it was merged or closed, start a new branch.
    - If there are uncommitted changes you didn't make, leave them out of the
-     commit. Ask if they overlap with the change or block switching branch.
-2. **Create a branch** for an independent change from the latest `main`, before
-   editing:
+     commit. Ask if they overlap with the change.
+2. **Create a branch and worktree** for an independent change from the latest
+   `main`, before editing:
 
    ```bash
    git fetch origin
-   git switch -c <type>/<short-name> --no-track origin/main
+   git worktree add -b <type>/<short-name> --no-track \
+     ~/.worktrees/dotfiles/<type>-<short-name> origin/main
    ```
 
    `<type>` is `fix`, `feat`, `refactor`, `docs` or `chore`. If the change needs
@@ -47,7 +66,8 @@ on its own.
 3. **Make the change.** Keep it to what was asked. Mention other problems you
    notice rather than fixing them.
 4. **Verify** as [TESTING.md](../../../TESTING.md) describes for the files
-   changed. Note anything you couldn't run.
+   changed, including what it says about worktrees. Note anything you couldn't
+   run.
 5. **Commit** only the files for this change, with a conventional message such
    as `fix: restore starship fish prompt`. Don't skip the hooks.
    Don't credit an agent or model anywhere in commits or the PR: no
@@ -60,13 +80,13 @@ on its own.
      again.
 7. **Open the PR** with `gh pr create --base main`, using the commit style for
    the title and the description below. If the change needs an unmerged PR, use
-   its branch as the `--base` instead of `main`. If the branch already has a PR, update
-   its description with `gh pr edit` when it no longer matches.
-8. **Report** the PR URL, what changed, what was verified and what wasn't. Don't
-   merge. Say that the PR needs a review (`review-pr`) before it can be merged,
-   and never set the `review` commit status yourself. Report as soon as the PR
-   is open. Don't wait for, watch or poll CI checks, as they are enforced at
-   merge time.
+   its branch as the `--base` instead of `main`. If the branch already has a PR,
+   update its description with `gh pr edit` when it no longer matches.
+8. **Report** the PR URL, the worktree path, what changed, what was verified and
+   what wasn't. Don't merge. Say that the PR needs a review (`review-pr`) before
+   it can be merged, and never set the `review` commit status yourself. Report
+   as soon as the PR is open. Don't wait for, watch or poll CI checks, as they
+   are enforced at merge time.
 
 ## PR description
 
@@ -93,9 +113,3 @@ Anything needed on an existing machine (commands to run), and any risks.
 ```
 
 Don't paste the diff, list every file or claim a check that wasn't run.
-
-## Working copy
-
-Files here are symlinked into `$HOME`, so switching branch changes the live
-config. Stay on the new branch after opening the PR, and tell the user which
-branch is checked out.

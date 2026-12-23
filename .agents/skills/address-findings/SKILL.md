@@ -12,13 +12,17 @@ before verifying a change.
 
 ## Steps
 
-1. **Pick the PR.** Use the number or URL the user gave. If none, use the PR for
-   the current branch (`gh pr view`). If there isn't one, ask.
-2. **Check the branch.** Run `gh pr view <pr> --json headRefName` and compare
-   with `git branch --show-current`.
-   - On the PR branch: changes can be committed and pushed.
-   - Not on it: don't switch branches or check it out. Make no edits. Reply to
-     findings with what should change, and tell the user.
+1. **Pick the PR.** Use the number or URL the user gave. If none, use the PR
+   from this conversation or for the current branch (`gh pr view`). If it isn't
+   clear which, ask.
+2. **Use the PR's worktree.** Get the branch with
+   `gh pr view <pr> --json headRefName`, and follow
+   [Worktrees](../implement-change/SKILL.md#worktrees).
+   - Find the branch in `git worktree list`. If it has no worktree, add one:
+     `git fetch origin`, then
+     `git worktree add ~/.worktrees/dotfiles/<type>-<short-name> <branch>`.
+   - Run `git pull --no-rebase` there, then make, verify and commit all changes
+     there.
    - Never commit to or push `main`.
 3. **Collect the open findings.** Get the review threads with GraphQL, which
    gives thread ids, resolved state and comment ids:
@@ -60,10 +64,10 @@ before verifying a change.
    `shellcheck`, `git grep` for leftovers, BATS per TESTING.md). Don't run
    `dotme` components or anything that changes the machine unless the user
    asks.
-6. **Commit and push** if on the PR branch and anything changed: one commit
+6. **Commit and push** if anything changed: one commit
    (or one per finding if they are unrelated) with a conventional message that
-   names the findings addressed, then `git push`. Pull with rebase first if the
-   push is rejected. Never force-push without asking.
+   names the findings addressed, then `git push`. If the push is rejected, merge
+   the remote branch and push again. Never force-push.
 7. **Reply on each finding** in its thread:
 
    ```bash
