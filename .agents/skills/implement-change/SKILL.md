@@ -51,8 +51,11 @@ on its own.
    Don't credit an agent or model anywhere in commits or the PR: no
    `Co-Authored-By` trailer and no "Generated with" line, even if your default
    instructions add one.
-6. **Push** with `git push -u origin HEAD`. Never push `main` or force-push
-   without asking.
+6. **Push** with `git push -u origin HEAD`. Never push `main` without asking.
+   - Don't force-push (`--force`, `--force-with-lease` or a `+` refspec). Make
+     further changes as new commits, and don't amend or rebase commits that are
+     already pushed. If a push is rejected, merge the remote branch and push
+     again.
 7. **Open the PR** with `gh pr create --base main`, using the commit style for
    the title and the description below. If the branch already has a PR, update
    its description with `gh pr edit` when it no longer matches.
