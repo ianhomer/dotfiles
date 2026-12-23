@@ -1,5 +1,5 @@
 # Commands for testing this repository, described in TESTING.md
-.PHONY: help setup-pnpm setup test lint lint-changed lint-fix test-scripts \
+.PHONY: help setup-pnpm setup test lint changed lint-fix test-scripts \
 	test-script test-js test-install component
 
 IMAGE = local/ubuntu-dotfiles
@@ -15,11 +15,12 @@ setup: ## Install the test packages
 
 test: lint test-scripts test-js test-install ## Run the full test
 
-lint: ## Lint every file
-	bash test/scripts/lint.sh
+lint: ## Lint every file, or with "lint changed" those that differ from main
+	bash test/scripts/lint.sh $(if $(filter changed,$(MAKECMDGOALS)),--changed)
 
-lint-changed: ## Lint the files that differ from main
-	bash test/scripts/lint.sh --changed
+# Only an option of lint, so there is nothing to run
+changed:
+	@:
 
 lint-fix: ## Lint changed files and fix what can be fixed
 	bash test/scripts/lint.sh --changed --fix

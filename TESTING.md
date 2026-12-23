@@ -51,7 +51,7 @@ Run `make test` after [Setup](#setup), or run each step in turn.
 Run step 1, then any that match your change.
 
 1. Lint changed files (`make lint-fix` to fix)\
-   `make lint-changed`\
+   `make lint changed`\
    runs in: 1s
 2. `bin/` changed: test the scripts\
    `make test-scripts`\
