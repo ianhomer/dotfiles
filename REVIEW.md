@@ -102,8 +102,9 @@ Is it easy to understand, verify and maintain?
   - Changes to `bin/` scripts have a BATS test in `test/fixtures` where
     practical.
   - Tests are deterministic, and existing tests were not weakened to get green.
-  - CI job `test` covers `test-scripts`, `test-dotme` and `lint-markdown`. It is
-    enforced at merge time, so don't hold a review for it.
+  - CI job `test` covers `check-scripts`, `test-scripts`, `test-dotme` and
+    `lint-markdown`. It is enforced at merge time, so don't hold a review for
+    it.
 - **Verification of warnings:** For housekeeping, the original warning is gone
   when the command that raised it is re-run. Transitive deprecations are left
   alone unless the PR says otherwise.
@@ -112,9 +113,11 @@ Is it easy to understand, verify and maintain?
 
 ## Quick checks before approving
 
+CI and `review-pr`'s setup script run these, so a reviewer doesn't repeat them
+by hand.
+
 ```bash
-bash -n bin/<changed-script>          # syntax check, changes nothing
-shellcheck bin/<changed-script>       # if installed
+bash test/scripts/check-scripts.sh    # syntax and shellcheck, changes nothing
 cd test && bats -T fixtures           # BATS suite
 git grep -n '<old-path-or-name>'      # leftovers after a rename
 ```
