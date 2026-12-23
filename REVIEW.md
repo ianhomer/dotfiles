@@ -9,6 +9,9 @@ in `bin/` change the machine they run on (installs, updates, removals). Review
 with that in mind. See [AGENTS.md](AGENTS.md) for conventions and
 [TESTING.md](TESTING.md) for how to verify.
 
+Every change MUST meet [GUARDRAILS.md](GUARDRAILS.md). A breach is a
+**[Blocker]**.
+
 ---
 
 ## 1. Aligned with Intent
@@ -69,6 +72,9 @@ relies on?
   - Moves of the install location, symlink targets or config paths include
     migration steps in the PR description.
 - **Pinned versions & dependencies:**
+  - Dependencies are pinned and listed as required by
+    [GUARDRAILS.md](GUARDRAILS.md#g1-dependencies-are-pinned-and-listed-in-one-place).
+    Its known gaps are not precedent.
   - Homebrew changes go in `config/brew/Brewfile`, with no hardcoded app
     versions in paths or names.
   - Ranges in `config/node/global.txt` are deliberate. Don't update them with
