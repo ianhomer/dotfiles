@@ -19,48 +19,62 @@ configured the same.
 Supported commands are as follows:
 
 **packages**
+
 : install packages with local package manager, e.g. brew or pacman
 
 **clean**
+
 : clean up caches
 
 **help**
+
 : this help
 
 **install** (default)
+
 : install all configurations
 
 **man**
+
 : view the user guide as a man page
 
 **pull**
+
 : update local configuration files from git source
 
 **stow**
+
 : stow the configuration files so that each tool picks up the desired
 configuration.
 
 **uninstall**
+
 : uninstall the dot file configuration, reversing some of the steps made during
 installing. Note that this is not a complete reversal, for example applications
 installed with brew will remain.
 
 **unstow**
+
 : reverse of the **stow** operation
 
 **update**
+
 : update packages already installed, e.g. brew packages
 
 ## OPTIONS
 
 -h
+
 : this help
 
 -v
+
 : verbose mode
 
 -f module
+
 : force dotme module to run
 
 -d
+
 : dry run

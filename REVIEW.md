@@ -65,10 +65,9 @@ relies on?
     macOS-guarded code, and no GNU/BSD flag differences (`sed -i`, `date`,
     `readlink`).
 - **Rollout & caching:**
-  - `dotme` caches component runs (`should-run`, see
-    [TESTING.md](TESTING.md) for clearing it with `should-run -a` or
-    `dotme -F`). A change that needs existing machines to re-run says so, or
-    invalidates the cache.
+  - `dotme` caches component runs (`should-run`, see [TESTING.md](TESTING.md)
+    for clearing it with `should-run -a` or `dotme -F`). A change that needs
+    existing machines to re-run says so, or invalidates the cache.
   - Moves of the install location, symlink targets or config paths include
     migration steps in the PR description.
 - **Pinned versions & dependencies:**
@@ -87,6 +86,8 @@ relies on?
 
 Is it easy to understand, verify and maintain?
 
+- **Formatting:** not part of review, as tools check it. Don't raise findings
+  about it.
 - **Readability:**
   - Names say what they do, and non-obvious decisions have a short "why"
     comment.
@@ -102,8 +103,8 @@ Is it easy to understand, verify and maintain?
   - Changes to `bin/` scripts have a BATS test in `test/fixtures` where
     practical.
   - Tests are deterministic, and existing tests were not weakened to get green.
-  - CI job `test` covers `test-scripts` and `test-dotme`. It is enforced at
-    merge time, so don't hold a review for it.
+  - CI job `test` covers `test-scripts`, `test-dotme` and `lint-markdown`. It is
+    enforced at merge time, so don't hold a review for it.
 - **Verification of warnings:** For housekeeping, the original warning is gone
   when the command that raised it is re-run. Transitive deprecations are left
   alone unless the PR says otherwise.
@@ -128,13 +129,12 @@ Also confirm:
 ## Review Output Template
 
 - **Verdict:** `Approve` | `Approve with minor notes` | `Request changes`
-- **Summary:** 1–2 sentences on what the change does and the overall
-  assessment.
+- **Summary:** 1–2 sentences on what the change does and the overall assessment.
 - **Findings:**
   - **[Blocker]** Must be fixed before merging (breaks a machine, loses user
     data, leaks a secret, wrong intent).
   - **[Should Fix]** Important quality, portability or edge-case concern.
   - **[Nit]** Optional polish. It still blocks the merge until it is fixed or a
     human explicitly declines it.
-- **Verification:** Which checks were run (syntax, BATS, a `dotme-<component>
-  -f` run on which OS) and which still need to be run.
+- **Verification:** Which checks were run (syntax, BATS, a
+  `dotme-<component> -f` run on which OS) and which still need to be run.

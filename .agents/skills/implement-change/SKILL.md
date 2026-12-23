@@ -48,18 +48,18 @@ only change to make there is bringing `main` up to date (step 2).
 1. **Check the starting point.** Run `git worktree list`, and remove the
    [worktrees](#worktrees) of PRs that are merged or closed.
    - For a follow-up, check the PR is still open (`gh pr view <pr>`), then use
-     its branch's worktree, adding one if it has none (`git worktree add <dir>
-     <branch>`), and run `git pull --no-rebase` there to pick up remote commits.
-     If it was merged or closed, start a new branch.
+     its branch's worktree, adding one if it has none
+     (`git worktree add <dir> <branch>`), and run `git pull --no-rebase` there
+     to pick up remote commits. If it was merged or closed, start a new branch.
    - If there are uncommitted changes you didn't make, leave them out of the
      commit. Ask if they overlap with the change.
 2. **Update `main`** in the main checkout, for a new change or a follow-up, so
    that the live config has what has been merged:
    - If `git -C ~/dotfiles branch --show-current` prints `main`, run
      `git -C ~/dotfiles pull --ff-only origin main`.
-   - If not, run `git -C ~/dotfiles fetch origin main:main`, which updates `main`
-     without switching to it. Then tell the user that the live config doesn't
-     have the latest `main`, and what is checked out there.
+   - If not, run `git -C ~/dotfiles fetch origin main:main`, which updates
+     `main` without switching to it. Then tell the user that the live config
+     doesn't have the latest `main`, and what is checked out there.
    - If either fails, don't force, stash or merge. Carry on, and tell the user.
 3. **Create a branch and worktree** for an independent change from the latest
    `main`, before editing:
@@ -72,16 +72,16 @@ only change to make there is bringing `main` up to date (step 2).
 
    `<type>` is `fix`, `feat`, `refactor`, `docs` or `chore`. If the change needs
    an unmerged PR, use `origin/<that-branch>` in place of `origin/main`.
+
 4. **Make the change.** Keep it to what was asked. Mention other problems you
    notice rather than fixing them.
 5. **Verify** as [TESTING.md](../../../TESTING.md) describes for the files
    changed, including what it says about worktrees. Note anything you couldn't
    run.
 6. **Commit** only the files for this change, with a conventional message such
-   as `fix: restore starship fish prompt`. Don't skip the hooks.
-   Don't credit an agent or model anywhere in commits or the PR: no
-   `Co-Authored-By` trailer and no "Generated with" line, even if your default
-   instructions add one.
+   as `fix: restore starship fish prompt`. Don't skip the hooks. Don't credit an
+   agent or model anywhere in commits or the PR: no `Co-Authored-By` trailer and
+   no "Generated with" line, even if your default instructions add one.
 7. **Push** with `git push -u origin HEAD`. Never push `main` without asking.
    - Don't force-push (`--force`, `--force-with-lease` or a `+` refspec). Make
      further changes as new commits, and don't amend or rebase commits that are
