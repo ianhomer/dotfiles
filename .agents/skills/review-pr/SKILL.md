@@ -49,15 +49,11 @@ it, or to check that findings are resolved:
    current head. If that commit is unavailable or the branch was rebased or
    force-pushed since, review the full `gh pr diff` instead.
 2. **Check each earlier finding** against the code, not just the reply or the
-   resolved state of its thread. Then review the new commits for new issues, and
-   check CI on the current head.
+   resolved state of its thread. Then review the new commits for new issues.
 3. **Always post a new review** on the current head, as in step 7 above
    (`event` `COMMENT`), even when nothing is left. Start the body with one of:
    - `**Re-review: no findings remaining**` when no findings are left.
    - `**Re-review: findings remaining**` with the number left, by tag.
-
-   If CI on the current head is failing or pending, add `(CI failing)` or
-   `(CI pending)` after the heading.
 
    Follow with the Verdict, the status of each earlier finding (fixed, accepted
    as is, or still open) and Verification.
@@ -74,6 +70,8 @@ it, or to check that findings are resolved:
   separately and briefly.
 - Cite findings as `file:line`.
 - Show the review in the conversation as well as posting it.
+- Don't wait for, watch or poll CI checks, on a first review or a re-review.
+  They are enforced at merge time, so pending checks don't affect the verdict.
 - Post once per review run. Don't repeat findings already commented on the PR
   (check `gh api repos/{owner}/{repo}/pulls/<pr>/comments`).
 - Findings are addressed with the `address-findings` skill.
