@@ -13,7 +13,7 @@ Needed once. Commands run from the root of the checkout, and `make` lists them
 all. macOS already has `zsh`, while `make` and `python3` come with the Xcode
 Command Line Tools.
 
-1. Install `git`, `stow`, `fish` and `shellcheck` from the
+1. Install `git`, `stow`, `fish`, `shellcheck`, `colima` and `docker` from the
    [Brewfile](config/brew/Brewfile). **Changes your machine**\
    `dotme-brew -f`\
    runs in: 2m
@@ -26,7 +26,7 @@ Command Line Tools.
 3. Install test packages, in each new checkout or worktree\
    `make setup`\
    runs in: 10s
-4. For the install test, install Docker and start it, for example with Colima\
+4. For the install test, start Docker with Colima\
    `colima start`\
    runs in: 30s
 
