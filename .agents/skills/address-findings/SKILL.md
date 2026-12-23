@@ -30,28 +30,26 @@ before verifying a change.
    - Run `git fetch origin`, then `git merge origin/<base>`. Don't rebase.
    - Resolve each conflict so that both sides' changes still do what they were
      for. If that isn't clear, run `git merge --abort` and ask the human.
-   - Run the safe checks in step 6 on the merged files, commit the merge and
-     `git push`. If the push is rejected by a hook, don't skip the hook. Stop
-     and tell the user.
-4. **Collect the open findings.** Get the review threads with GraphQL, which
-   gives thread ids, resolved state and comment ids:
+   - Run the safe checks in step 6 on the merged files. If one fails, fix what
+     the merge broke. If you can't, don't push. Run `git merge --abort` if the
+     merge isn't committed, and ask the human.
+   - Commit the merge and `git push`. If the remote branch has moved, merge it
+     and push again. If a hook rejects the push, don't skip the hook. Stop and
+     tell the user.
+4. **Collect the open findings** with
+   [pr-data.sh](../review-pr/pr-data.sh), which gives each thread's id,
+   resolved state and comment ids, plus review bodies and PR comments. Run it
+   from this skill's base directory (`<skill-dir>`), staying in the repo, as the
+   PR's branch may not have the script:
 
    ```bash
-   gh api graphql -f query='
-     query($owner:String!,$repo:String!,$pr:Int!){
-       repository(owner:$owner,name:$repo){
-         pullRequest(number:$pr){
-           reviewThreads(first:100){
-             nodes{ id isResolved isOutdated path line
-               comments(first:20){ nodes{ databaseId author{login} body } } }
-           }
-         }
-       }
-     }' -F owner=<owner> -F repo=<repo> -F pr=<pr>
+   bash <skill-dir>/../review-pr/pr-data.sh <pr>
    ```
 
-   Skip threads already resolved. Also read review bodies and PR comments
-   (`gh pr view <pr> --comments`) for findings that have no thread.
+   Skip threads already resolved. Also check `reviews` and `comments` for
+   findings that have no thread. If it stops with `too much to fetch`, page
+   through the same data with `gh api graphql --paginate`, which keeps the
+   thread ids.
 5. **Triage each finding** into one of:
    - **Declined by a human:** the user, or a collaborator on the PR, has
      explicitly said not to make the change. A collaborator's comment has an
@@ -104,7 +102,8 @@ before verifying a change.
 
    Don't resolve threads started by someone else's finding that you only
    partly addressed, and never resolve to make the list look finished.
-10. **Report** in the conversation: what was fixed (with commit), what was
+10. **Report** in the conversation: whether the base was merged, which files
+    conflicted and how each was resolved, what was fixed (with commit), what was
     replied to, what was resolved, and what is open and why, with the questions
     for the human.
 
