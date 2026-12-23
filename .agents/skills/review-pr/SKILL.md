@@ -39,17 +39,19 @@ Review a pull request using the checklist in [REVIEW.md](../../../REVIEW.md).
    - Pin the review to the reviewed commit with `commit_id`, and post with
      `gh api repos/{owner}/{repo}/pulls/<pr>/reviews --input <json>`.
 
-   Then post each finding that has no line in the diff on its own:
+   Then post each finding that has no line in the diff on its own. Write its
+   text to a file first, as quotes in a finding can break a shell argument:
    - About a file in the diff: a file comment, which has its own thread.
 
      ```bash
      gh api repos/{owner}/{repo}/pulls/<pr>/comments \
        -f commit_id=<reviewed-sha> -f path=<file> -f subject_type=file \
-       -f body='<finding>'
+       -F body=@<finding-file>
      ```
 
    - Anything else, such as a file outside the diff or the PR description: a PR
-     comment, one per finding, with `gh pr comment <pr> --body '<finding>'`.
+     comment, one per finding, with
+     `gh pr comment <pr> --body-file <finding-file>`.
      Name the `file:line` or the part of the description it is about.
 
    Start every finding comment with its tag (`**[Nit]**`). With no findings,
@@ -116,7 +118,8 @@ it, or to check that findings are resolved:
 - Show the review in the conversation as well as posting it.
 - Don't wait for, watch or poll CI checks, on a first review or a re-review.
   They are enforced at merge time, so pending checks don't affect the verdict.
-- Post once per review run. Don't repeat findings already commented on the PR
+- Post one review per run, and each finding once. Don't repeat findings
+  already commented on the PR
   (check `gh api repos/{owner}/{repo}/pulls/<pr>/comments` and
   `gh pr view <pr> --comments`).
 - Findings are addressed with the `address-findings` skill.
