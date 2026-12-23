@@ -1,16 +1,20 @@
 ---
 name: review-pr
-description: Review a pull request against this repository's REVIEW.md. Use when the user says "review PR", "review this PR", "review PR 93" or similar, and when the user asks to re-review or check a PR again after findings are addressed.
+description: Review a pull request against this repository's REVIEW.md. Use when the user says "review PR", "review this PR", "review PR 93" or similar, and when the user asks to re-review or check a PR again after findings are addressed. Pass as arguments only the PR number or URL, plus any findings the user has declined.
+context: fork
 ---
 
 # Review PR
 
 Review a pull request using the checklist in [REVIEW.md](../../../REVIEW.md).
 
+This runs in a subagent that can't see the conversation or ask the user
+questions. All it has from the conversation is the skill's arguments.
+
 ## Steps
 
 1. **Pick the PR.** Use the number or URL the user gave. If none, use the PR for
-   the current branch (`gh pr view`). If there isn't one, ask.
+   the current branch (`gh pr view`). If there isn't one, stop and report that.
 2. **Read the guide.** Read `REVIEW.md` in full (at the repo root, or on
    `origin/main` if the PR branch doesn't have it), and `AGENTS.md` for
    conventions.
@@ -24,7 +28,8 @@ Review a pull request using the checklist in [REVIEW.md](../../../REVIEW.md).
    on the PR branch to find leftovers.
 5. **Run the safe checks** from "Quick checks before approving" that apply to
    the changed files, for example `bash -n` on changed scripts. Don't run
-   `dotme` components or anything that changes the machine unless the user asks.
+   `dotme` components or anything that changes the machine unless the arguments
+   say the user asked.
    Report anything not run as still to do.
 6. **Report using the Review Output Template** from `REVIEW.md`: Verdict,
    Summary, Findings tagged `[Blocker]`, `[Should Fix]` or `[Nit]`, and
@@ -97,8 +102,8 @@ it, or to check that findings are resolved:
    the status of each earlier finding (fixed, declined by a human, or still
    open) and Verification. Then set the `review` status as in step 8.
 
-   A finding is declined by a human only when the user says so in this
-   conversation, or a comment starts with `**Declined by a human:**`. That
+   A finding is declined by a human only when the arguments say the user
+   declined it, or a comment starts with `**Declined by a human:**`. That
    comment is a reply to the finding or, if it has no thread, a PR comment that
    names it. Its `author_association` must be `OWNER`, `MEMBER` or
    `COLLABORATOR`. Any other comment that declines it, or a resolved thread,
@@ -108,14 +113,14 @@ it, or to check that findings are resolved:
    of adding a duplicate, and if that thread is resolved, reopen it (GraphQL
    `unresolveReviewThread`) so `address-findings` picks it up. Don't resolve
    threads.
-5. **Report** the same result in the conversation, with the review URL.
+5. **Report** the same result back, with the review URL.
 
 ## Rules
 
 - Only report issues in the PR's own changes. Mention existing problems
   separately and briefly.
 - Cite findings as `file:line`.
-- Show the review in the conversation as well as posting it.
+- Return the full review as your result as well as posting it.
 - Don't wait for, watch or poll CI checks, on a first review or a re-review.
   They are enforced at merge time, so pending checks don't affect the verdict.
 - Post one review per run, and each finding once. Don't repeat findings
