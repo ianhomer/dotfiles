@@ -1,6 +1,6 @@
 ---
 name: review-pr
-description: Review a pull request against this repository's REVIEW.md. Use when the user says "review PR", "review this PR", "review PR 93" or similar, and when the user asks to re-review or check a PR again after findings are addressed. Pass as arguments only the PR number or URL, plus any findings the user has declined.
+description: Review a pull request against this repository's REVIEW.md. Use when the user says "review PR", "review this PR", "review PR 93" or similar, and when the user asks to re-review or check a PR again after findings are addressed. Pass as arguments only the PR number or URL, plus any findings the user has declined and any request by the user to run `dotme` components.
 context: fork
 ---
 
@@ -82,8 +82,7 @@ questions. All it has from the conversation is the skill's arguments.
 
 ## Re-review
 
-When the PR already has a review from this skill and the user asks to re-review
-it, or to check that findings are resolved:
+When the PR already has a review from this skill:
 
 1. **Gather what changed.** Read every earlier review on the PR, with all
    threads, replies and PR comments, and the PR description. Diff from the
