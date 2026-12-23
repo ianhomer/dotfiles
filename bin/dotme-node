@@ -32,8 +32,9 @@ node -v
 #
 # Uninstall all npm globals so that we can use pnpm
 #
-PNPM_LOCATION=`which pnpm`
-if [[ $PNPM_LOCATION =~ "homebrew" ]] ; then
+PNPM_LOCATION=$(command -v pnpm || true)
+# A brew formula links into the Cellar, a global from brew's npm does not
+if [[ $(readlink "$PNPM_LOCATION") =~ "Cellar" ]] ; then
   log::error "pnpm should be installed with npm not brew"
   log::info "either brew uninstall pnpm or rm /opt/homebrew/bin/pnpm and pnpx"
 fi
