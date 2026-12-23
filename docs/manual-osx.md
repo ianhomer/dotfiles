@@ -149,8 +149,7 @@ For a Microsoft keyboard :
 - Option Key -> Command
 - Command Key -> Option
 
-And then use [keyboard shortcuts](https://support.google.com/mail/answer/6594) -
-see [cheat sheet](./docs/cheats/) for my favourites.
+And then use [keyboard shortcuts](https://support.google.com/mail/answer/6594).
 
 If 1Password installed, open settings and remove keyboard shortcuts.
 

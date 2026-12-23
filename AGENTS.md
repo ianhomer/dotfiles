@@ -22,11 +22,10 @@ dotfiles/
 │   ├── zsh/          # Zsh configuration
 │   ├── git/          # Git configuration
 │   └── ...           # Other tool configs
-├── docs/             # Documentation and cheat sheets
+├── docs/             # Documentation
 ├── test/             # Test suite and fixtures
 │   ├── fixtures/     # BATS test files
 │   └── os/           # OS-specific installation tests
-├── src/              # Source files (pandoc, etc.)
 ├── start              # Initial installation script
 └── README.md
 ```
@@ -49,7 +48,6 @@ dotme
 
 # Get help
 dotme -h
-man dotme
 
 # Run specific components
 dotme brew    # Install/update brew packages

@@ -26,10 +26,6 @@ Supported commands are as follows:
 
 : clean up caches
 
-**compile**
-
-: compile resource such as man files
-
 **help**
 
 : this help
@@ -40,7 +36,7 @@ Supported commands are as follows:
 
 **man**
 
-: view these man files
+: view the user guide as a man page
 
 **pull**
 
