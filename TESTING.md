@@ -14,9 +14,9 @@ Line Tools.
 
 1. Install `git`, `stow`, `fish` and `shellcheck` from the
    [Brewfile](config/brew/Brewfile). **Changes your machine**\
-   `dotme brew`\
+   `dotme-brew -f`\
    runs in: 2m
-2. Install Node.js 22 or later, then enable `pnpm`\
+2. Install Node.js 24, as CI uses, then enable `pnpm`\
    `corepack enable`\
    runs in: 1s
 3. Install test packages, in each new checkout or worktree\
@@ -61,7 +61,7 @@ Run step 1, then any that match your change.
    runs in: 1s
 4. One component. **Changes your machine**, and uses `~/dotfiles`, not a
    [worktree](#testing-in-a-worktree)\
-   `dotme-node -f # or dotme-brew, dotme-osx, dotme-test`\
+   `dotme-node -f # or dotme-brew -f, dotme-osx -f, dotme-test -f`\
    runs in: 1m
 5. `dotfiles/`, stow or shims changed: steps 4 and 5 of [full](#full)\
    runs in: 2m
@@ -86,7 +86,7 @@ switch back to `main` afterwards.
   [Setup](#setup)) in the checkout you are testing. Run it from `test/`, as
   Corepack only finds the pinned `pnpm` version there.
 - **`shellcheck`, `fish` or `zsh` not installed:** the check is skipped locally
-  but fails in CI. `dotme brew` installs `shellcheck`.
+  but fails in CI. `dotme-brew -f` installs `shellcheck`.
 - **`--changed` lists unexpected files:** it compares with `origin/main`, so run
   `git fetch`. It checks every file if the lint configuration changed.
 - **Markdown formatting fails:** Prettier wraps Markdown, so don't wrap by hand.
@@ -98,7 +98,7 @@ switch back to `main` afterwards.
 
 - **`node: not found`, or `testRunner option was not found`:** the Node.js on
   `PATH` is missing or too old for Jest. Switch to a newer one, for example with
-  `nvm use 22`.
+  `nvm use 24`.
 
 ### Script tests
 

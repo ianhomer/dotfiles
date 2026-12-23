@@ -50,7 +50,7 @@ dotme
 dotme -h
 
 # Run specific components
-dotme brew    # Install/update brew packages
+dotme-brew    # Install/update brew packages
 dotme fish    # Configure fish shell
 dotme git     # Configure git
 dotme doctor  # Check system health
