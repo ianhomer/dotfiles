@@ -47,3 +47,10 @@ class ShouldRunTest(ScriptTestCase):
         two_days_ago = time.time() - 2 * 24 * 60 * 60
         os.utime(self.run_file, (two_days_ago, two_days_ago))
         self.assert_status(0, "should-run", "-m", "1h", SCRIPT)
+
+    def test_runs_again_after_its_record_is_cleaned(self):
+        self.assert_status(0, "should-run", "-fu", SCRIPT)
+        self.assert_status(1, "should-run", SCRIPT)
+        self.assert_status(0, "should-run", "-c", SCRIPT)
+        self.assertFalse(self.run_file.exists())
+        self.assert_status(0, "should-run", SCRIPT)
