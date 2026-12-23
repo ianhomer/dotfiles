@@ -108,7 +108,6 @@ Files that load dependencies outside a manifest:
 | `bin/dotme-bash`                                           | Latest node through `nvm`                        | No           |
 | `bin/dotme-brew`                                           | Homebrew installer from `HEAD`                   | No           |
 | `bin/dotme-fisher`                                         | `fisher` bootstrap (repeats the SHA)             | Yes          |
-| `bin/dotme-lua`                                            | `magick` and `busted` rocks                      | No           |
 | `bin/dotme-node`                                           | `pnpm@latest`                                    | No           |
 | `bin/dotme-pip`                                            | `poetry` through `pipx`                          | No           |
 | `bin/dotme-termux`                                         | Nerd font from `master`                          | No           |
