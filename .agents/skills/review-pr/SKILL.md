@@ -25,6 +25,9 @@ is merged or closed.
 
 1. **Pick the PR.** Use the number or URL the user gave. If none, use the PR for
    the current branch (`gh pr view`). If there isn't one, stop and report that.
+   If the PR already has a review from this skill, one whose body starts
+   `**Verdict:**` or `**Re-review:`, follow [Re-review](#re-review) instead of
+   the steps below. It says which of them still apply.
 2. **Read the guide.** Read `REVIEW.md` in full (at the repo root, or on
    `origin/main` if the PR branch doesn't have it), and `AGENTS.md` for
    conventions.
@@ -44,9 +47,9 @@ is merged or closed.
    Safe, High Quality. For renames and moves, run `git grep` for the old name
    in the worktree to find leftovers.
 5. **Run the safe checks** from "Quick checks before approving" that apply to
-   the changed files, in the worktree, for example `bash -n` on changed
-   scripts. Run BATS as `HOME=$(mktemp -d) bats -T fixtures`, as tests can
-   write to `HOME`. Never run `dotme` components or anything that changes the machine,
+   the changed files, in the worktree, for example `bash -n` on changed scripts.
+   Run BATS as `HOME=$(mktemp -d) bats -T fixtures`, as tests can write to
+   `HOME`. Never run `dotme` components or anything that changes the machine,
    even when asked. Report them as still to do, as
    [TESTING.md](../../../TESTING.md#testing-in-a-worktree) describes.
 6. **Report using the Review Output Template** from `REVIEW.md`: Verdict,
@@ -102,23 +105,75 @@ is merged or closed.
 
 When the PR already has a review from this skill:
 
-1. **Gather what changed.** Read every earlier review on the PR, with all
-   threads, replies and PR comments, and the PR description. Diff from the
-   `commit_id` of the last review to the current head. If that commit is
-   unavailable or the branch was rebased or force-pushed since, review the full
-   `gh pr diff` instead.
-2. **Check each finding from every earlier review** against the code in a
-   worktree of the current head (step 3 above), not just
-   the reply or the resolved state of its thread. Then review the new commits
-   for new issues.
+A re-review is narrow. It covers the findings still open and the commits since
+the last review, not the whole PR again.
+
+1. **Gather only what's new.** Read `REVIEW.md`, but not `AGENTS.md` again
+   unless a finding or the new diff depends on it. Get the last review from
+   this skill:
+
+   ```bash
+   gh api --paginate repos/{owner}/{repo}/pulls/<pr>/reviews \
+     -q '.[] | select(.body | test("^\\*\\*(Verdict|Re-review)"))
+         | {id, commit_id, submitted_at, body}' | jq -s last
+   ```
+
+   Get the time of the commit it reviewed. Use that, not the time it was posted,
+   as `<since>`, so that nothing posted while that run was in progress is
+   missed:
+
+   ```bash
+   gh api repos/{owner}/{repo}/commits/<commit_id> -q .commit.committer.date
+   ```
+
+   Then the threads that are unresolved, came from that review or have a
+   comment since then, and the review bodies and PR comments:
+
+   ```bash
+   gh api graphql -F owner=<owner> -F repo=<repo> -F pr=<pr> -f query='
+     query($owner:String!,$repo:String!,$pr:Int!){
+       repository(owner:$owner,name:$repo){
+         pullRequest(number:$pr){
+           reviewThreads(last:100){ nodes{ id isResolved path line
+             comments(last:50){ nodes{ databaseId createdAt authorAssociation
+               body pullRequestReview{databaseId} } } } }
+           reviews(last:50){ nodes{ submittedAt authorAssociation body } }
+           comments(last:50){ nodes{ createdAt authorAssociation body } }
+         }
+       }
+     }' | jq --arg since <since> --argjson review <id> '
+       .data.repository.pullRequest
+       | .reviewThreads.nodes |= map(select((.isResolved | not)
+           or any(.comments.nodes[]; .createdAt > $since
+             or .pullRequestReview.databaseId == $review)))
+       | .reviews.nodes |= map(select(.submittedAt > $since and .body != ""))'
+   ```
+
+   The findings to check are those the last review left open and those raised
+   since. A finding it reports as fixed or declined is checked again only if its
+   thread is unresolved, or a reply or comment since disputes it. If a finding
+   to check isn't in the output, fetch that one. Fetch the PR description
+   (`gh pr view <pr> --json body`) only if a finding is about it.
+2. **Check those findings and the new commits.** Add a worktree of the current
+   head as in step 3 above, but don't run `gh pr diff`. Steps 4, 5 and 6 still
+   apply to the new commits, including never running `dotme` components. Check
+   each finding against the code, not just the reply or the resolved state of
+   its thread. Then diff from the `commit_id` of the last review to the current
+   head, and review that diff for new issues, including anything it breaks that
+   was fixed earlier. Read other files only as far as the findings and the diff
+   need. If that commit is unavailable or the branch was rebased or force-pushed
+   since, review the full `gh pr diff` instead.
 3. **Always post a new review** on the current head, as in step 7 above
    (`event` `COMMENT`), even when nothing is left. Start the body with one of:
    - `**Re-review: no findings remaining**` when no findings are left.
    - `**Re-review: findings remaining**` with the number left, by tag.
 
-   The number left is the total across all reviews. Follow with the Verdict,
-   the status of each earlier finding (fixed, declined by a human, or still
-   open) and Verification. Then set the `review` status as in step 8.
+   The number left is the total across all reviews. Follow with the Verdict, the
+   status of each finding checked in this run (fixed, declined by a human or
+   still open) and Verification. List every finding left open, including those
+   raised in this run, with its `file:line` and a line on what it is, as the
+   next re-review works from this list. Then set the `review` status as in step
+   8.
 
    A finding is declined by a human when the arguments say the user declined
    it, or when a comment from the implementing agent or a person says a user
@@ -144,7 +199,8 @@ When the PR already has a review from this skill:
 - Don't wait for, watch or poll CI checks, on a first review or a re-review.
   They are enforced at merge time, so pending checks don't affect the verdict.
 - Post one review per run, and each finding once. Don't repeat findings
-  already commented on the PR
-  (check `gh api repos/{owner}/{repo}/pulls/<pr>/comments` and
-  `gh pr view <pr> --comments`).
+  already commented on the PR. On a first review, check
+  `gh api repos/{owner}/{repo}/pulls/<pr>/comments` and
+  `gh pr view <pr> --comments`. On a re-review, check the output of its own
+  queries instead of fetching them all again.
 - Findings are addressed with the `address-findings` skill.
