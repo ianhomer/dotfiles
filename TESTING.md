@@ -20,7 +20,9 @@ Command Line Tools.
 2. Install the Node.js in [`.node-version`](dotfiles/node/.node-version) with
    `nvm`, and `pnpm` if missing. **Changes your machine**\
    `make setup-node`\
-   runs in: 30s
+   runs in: 30s\
+   then switch your shell to it, as `make` can't\
+   `nvm use (cat dotfiles/node/.node-version)`
 3. Install test packages, in each new checkout or worktree\
    `make setup`\
    runs in: 10s
