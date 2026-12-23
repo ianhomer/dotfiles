@@ -70,7 +70,8 @@ Lint what you changed (step 1), then add the steps that match the change.
 3. One `bin/dotme-<name>` component: also run it directly, which is much quicker
    than a full `dotme` run. `-f` forces a run even if nothing has changed.
    **This changes your machine**, so read the output for warnings as well as
-   errors.
+   errors. It uses the files in `~/dotfiles`, so it doesn't test a change in a
+   [worktree](#testing-in-a-worktree).
 
    ```bash
    dotme-node -f # or dotme-brew -f, dotme-osx -f, dotme-test -f
