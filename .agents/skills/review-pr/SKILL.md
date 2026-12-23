@@ -2,6 +2,7 @@
 name: review-pr
 description: Review a pull request against this repository's REVIEW.md. Use when the user says "review PR", "review this PR", "review PR 93" or similar, and when the user asks to re-review or check a PR again after findings are addressed. Pass as arguments only the PR number or URL (look it up first if the user didn't give one), plus any findings the user has declined.
 context: fork
+agent: pr-reviewer
 ---
 
 # Review PR
