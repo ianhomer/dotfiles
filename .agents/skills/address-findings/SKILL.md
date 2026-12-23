@@ -104,10 +104,18 @@ before verifying a change.
    Don't resolve threads started by someone else's finding that you only partly
    addressed, and never resolve to make the list look finished.
 
-10. **Report** in the conversation: whether the base was merged, which files
+10. **Request a re-review** with the `review-pr` skill if this run replied to a
+    finding or pushed a commit, once every open finding is fixed, declined by a
+    human or needs no change, even if only the PR description changed. Pass the
+    PR number and any findings the user declined. Skip this if a finding is
+    still waiting or not done, the fix isn't pushed, or the user asked not to.
+    Don't address what the re-review raises unless the user asks.
+11. **Report** in the conversation: whether the base was merged, which files
     conflicted and how each was resolved, what was fixed (with commit), what was
     replied to, what was resolved, and what is open and why, with the questions
-    for the human.
+    for the human. Say that the re-review has started, or, after a push, that
+    the PR still needs one (`review-pr`) before it can be merged. Pass on its
+    result when it arrives. Don't wait for it before reporting.
 
 ## Rules
 
@@ -115,7 +123,7 @@ before verifying a change.
   briefly instead.
 - Don't approve, request changes, merge or dismiss reviews.
 - Never set the `review` commit status. Only `review-pr` does. New commits don't
-  have it, so after a push tell the user the PR needs a re-review.
+  have it, so a push needs a re-review (step 10) before the PR can be merged.
 - Don't edit or delete anyone's comments. Reply instead.
 - Reply once per finding per run. Check the thread for an existing reply from
   this run before posting.
