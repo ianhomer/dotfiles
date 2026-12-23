@@ -87,7 +87,8 @@ Manifests:
 | `test/package.json`              | Ranges, including on new entries. The committed lockfile holds the exact versions             |
 
 Upgrades that move versions without a commit, including of OS packages (the
-exception above covers unpinned installs, not upgrades):
+[OS package manager exception](#os-package-manager-exception) covers unpinned
+installs, not upgrades):
 
 | File               | Upgrades                           |
 | ------------------ | ---------------------------------- |
