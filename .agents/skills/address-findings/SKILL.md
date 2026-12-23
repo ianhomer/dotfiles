@@ -40,6 +40,9 @@ before verifying a change.
    Skip threads already resolved. Also read review bodies and PR comments
    (`gh pr view <pr> --comments`) for findings that have no thread.
 4. **Triage each finding** into one of:
+   - **Declined by a human:** the user, or another person on the PR, has
+     explicitly said not to make the change. Silence, "ok" to something else or
+     your own disagreement is not a decline. If in doubt, ask.
    - **Clear:** the fix is specific and unambiguous, small and in the PR's own
      changes (a typo, a missing quote, a stale reference, a wording fix that the
      comment spells out, a link the comment names). Do it.
@@ -68,11 +71,16 @@ before verifying a change.
 
    - Fixed: say what changed and the commit.
    - No change needed: say why.
+   - Declined by a human: start the reply with `**Declined by a human:**`, then
+     who declined it and their reason. Never use this marker otherwise. For a
+     finding with no thread, put it in a PR comment that names the finding.
    - Waiting on the human: say what is being asked. Don't claim it is fixed.
    - Not done: say why.
 8. **Resolve a thread if and only if it is resolved**, meaning the fix is
-   pushed, or the comment needs no change. Leave it open when the fix is
-   unpushed, partial, not verified, disputed or waiting on an answer.
+   pushed, the comment needs no change (as in step 4) or a human explicitly
+   declined it. Leave it open when the fix is unpushed, partial, not verified,
+   disputed or waiting on an answer. Never resolve a finding that you decided
+   not to fix and no human declined.
 
    ```bash
    gh api graphql -f query='mutation($id:ID!){

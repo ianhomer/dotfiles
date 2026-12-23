@@ -49,7 +49,9 @@ Review a pull request using the checklist in [REVIEW.md](../../../REVIEW.md).
      -f target_url=<review-url>
    ```
 
-   - `success` only when no findings are left, nits included.
+   - `success` only when no findings are left, nits included. Open findings
+     from anyone count, whether in a thread, a review body or a PR comment, not
+     only the ones this run raised.
    - `failure` otherwise.
    - Never set it on a commit you didn't review. If the head has moved since
      step 3, still use the reviewed commit and tell the user the new commits
@@ -71,10 +73,12 @@ it, or to check that findings are resolved:
    - `**Re-review: no findings remaining**` when no findings are left.
    - `**Re-review: findings remaining**` with the number left, by tag.
 
-   Follow with the Verdict, the status of each earlier finding (fixed, accepted
-   as is, or still open) and Verification. Then set the `review` status as in
-   step 8. A finding is accepted as is only when the user or a collaborator
-   accepted it. An agent declining it is not enough.
+   Follow with the Verdict, the status of each earlier finding (fixed,
+   declined by a human, or still open) and Verification. Then set the `review`
+   status as in step 8. A finding is declined by a human only when the user says
+   so in this conversation, or a reply to it starts with
+   `**Declined by a human:**`. Any other reply that declines it, or a resolved
+   thread, leaves it open.
 4. **New findings** get an inline comment as usual. For an earlier finding that
    is still open, reply on its thread saying what is left instead of adding a
    duplicate, and if that thread is resolved, reopen it (GraphQL
