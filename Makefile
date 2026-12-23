@@ -1,14 +1,11 @@
 # Commands for testing this repository, described in TESTING.md
-.PHONY: help setup-pnpm setup test lint changed lint-fix test-scripts \
-	test-script test-js test-install
+.PHONY: help setup test lint changed lint-fix test-scripts test-script \
+	test-js test-install
 
 IMAGE = local/ubuntu-dotfiles
 
 help: ## List the commands
 	@awk -F ':.*## ' '/^[a-z-]+:.*## / {printf "%-14s %s\n", $$1, $$2}' Makefile
-
-setup-pnpm: ## Install the pinned pnpm (changes your machine)
-	npm add -g "$$(node -p 'require("./test/package.json").packageManager')"
 
 setup: ## Install the test packages
 	cd test && pnpm install --frozen-lockfile
