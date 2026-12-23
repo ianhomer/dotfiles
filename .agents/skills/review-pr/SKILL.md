@@ -49,9 +49,10 @@ Review a pull request using the checklist in [REVIEW.md](../../../REVIEW.md).
      -f target_url=<review-url>
    ```
 
-   - `success` only when no findings are left, nits included. Open findings
-     from anyone count, whether in a thread, a review body or a PR comment, not
-     only the ones this run raised.
+   - `success` only when no findings are left, nits included. Count the open
+     findings from every review on the PR, not only the last one or this run's.
+     They count whoever raised them, whether in a thread, a review body or a PR
+     comment.
    - `failure` otherwise.
    - Never set it on a commit you didn't review. If the head has moved since
      step 3, still use the reviewed commit and tell the user the new commits
@@ -62,19 +63,20 @@ Review a pull request using the checklist in [REVIEW.md](../../../REVIEW.md).
 When the PR already has a review from this skill and the user asks to re-review
 it, or to check that findings are resolved:
 
-1. **Gather what changed.** Read the earlier review, its threads and replies,
-   and the PR description. Diff from the `commit_id` of the last review to the
+1. **Gather what changed.** Read every earlier review on the PR, with all
+   threads, replies and PR comments, and the PR description. Diff from the `commit_id` of the last review to the
    current head. If that commit is unavailable or the branch was rebased or
    force-pushed since, review the full `gh pr diff` instead.
-2. **Check each earlier finding** against the code, not just the reply or the
+2. **Check each finding from every earlier review** against the code, not just the reply or the
    resolved state of its thread. Then review the new commits for new issues.
 3. **Always post a new review** on the current head, as in step 7 above
    (`event` `COMMENT`), even when nothing is left. Start the body with one of:
    - `**Re-review: no findings remaining**` when no findings are left.
    - `**Re-review: findings remaining**` with the number left, by tag.
 
-   Follow with the Verdict, the status of each earlier finding (fixed,
-   declined by a human, or still open) and Verification. Then set the `review`
+   The number left is the total across all reviews. Follow with the Verdict,
+   the status of each earlier finding (fixed, declined by a human, or still
+   open) and Verification. Then set the `review`
    status as in step 8. A finding is declined by a human only when the user says
    so in this conversation, or a reply to it starts with
    `**Declined by a human:**`. Any other reply that declines it, or a resolved
