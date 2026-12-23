@@ -25,15 +25,30 @@ is merged or closed.
 
 1. **Pick the PR.** Use the number or URL the user gave. If none, use the PR for
    the current branch (`gh pr view`). If there isn't one, stop and report that.
-   If the PR already has a review from this skill, one whose body starts
-   `**Verdict:**` or `**Re-review:`, follow [Re-review](#re-review) instead of
-   the steps below. It says which of them still apply.
+   Then fetch it with [pr-data.sh](pr-data.sh), which gives the head, the
+   description, the files and what has been said, in one trimmed request. Run
+   it from this skill's base directory (`<skill-dir>`), staying in the repo, and
+   pass the number, not a URL:
+
+   ```bash
+   bash <skill-dir>/pr-data.sh <pr> --new
+   ```
+
+   If it stops with `too much to fetch`, it prints nothing. Get the PR with
+   `gh pr view <pr> --json state,headRefOid,title,body` and its files with
+   `gh api --paginate repos/{owner}/{repo}/pulls/<pr>/files -q '.[].filename'`.
+   Page the reviews, threads and comments with `gh api graphql --paginate`, one
+   query for each, asking for the fields `pr-data.sh` does, which include thread
+   ids and resolved state.
+
+   If `lastReview` isn't `null`, the PR already has a review from this skill:
+   follow [Re-review](#re-review) instead of the steps below. It says which of
+   them still apply.
 2. **Read the guide.** Read `REVIEW.md` in full (at the repo root, or on
    `origin/main` if the PR branch doesn't have it), and `AGENTS.md` for
    conventions.
-3. **Gather the change.** Note the head first, with
-   `gh pr view <pr> --json headRefOid`. This is the reviewed commit. Then run
-   `gh pr view <pr>` for the description and `gh pr diff <pr>` for the diff.
+3. **Gather the change.** The `head` from step 1 is the reviewed commit. Get the
+   diff with `gh pr diff <pr>`.
    Add a worktree of the reviewed commit, outside the repo:
 
    ```bash
@@ -109,51 +124,13 @@ A re-review is narrow. It covers the findings still open and the commits since
 the last review, not the whole PR again.
 
 1. **Gather only what's new.** Read `REVIEW.md`, but not `AGENTS.md` again
-   unless a finding or the new diff depends on it. Get the last review from
-   this skill:
+   unless a finding or the new diff depends on it. The output of `pr-data.sh`
+   from step 1 has all you need, so don't fetch reviews or comments again.
 
-   ```bash
-   gh api --paginate repos/{owner}/{repo}/pulls/<pr>/reviews \
-     -q '.[] | select(.body | test("^\\*\\*(Verdict|Re-review)"))
-         | {id, commit_id, submitted_at, body}' | jq -s last
-   ```
-
-   Get the time of the commit it reviewed. Use that, not the time it was posted,
-   as `<since>`, so that nothing posted while that run was in progress is
-   missed:
-
-   ```bash
-   gh api repos/{owner}/{repo}/commits/<commit_id> -q .commit.committer.date
-   ```
-
-   Then the threads that are unresolved, came from that review or have a
-   comment since then, and the review bodies and PR comments:
-
-   ```bash
-   gh api graphql -F owner=<owner> -F repo=<repo> -F pr=<pr> -f query='
-     query($owner:String!,$repo:String!,$pr:Int!){
-       repository(owner:$owner,name:$repo){
-         pullRequest(number:$pr){
-           reviewThreads(last:100){ nodes{ id isResolved path line
-             comments(last:50){ nodes{ databaseId createdAt authorAssociation
-               body pullRequestReview{databaseId} } } } }
-           reviews(last:50){ nodes{ submittedAt authorAssociation body } }
-           comments(last:50){ nodes{ createdAt authorAssociation body } }
-         }
-       }
-     }' | jq --arg since <since> --argjson review <id> '
-       .data.repository.pullRequest
-       | .reviewThreads.nodes |= map(select((.isResolved | not)
-           or any(.comments.nodes[]; .createdAt > $since
-             or .pullRequestReview.databaseId == $review)))
-       | .reviews.nodes |= map(select(.submittedAt > $since and .body != ""))'
-   ```
-
-   The findings to check are those the last review left open and those raised
+   The findings to check are those `lastReview` left open and those raised
    since. A finding it reports as fixed or declined is checked again only if its
    thread is unresolved, or a reply or comment since disputes it. If a finding
-   to check isn't in the output, fetch that one. Fetch the PR description
-   (`gh pr view <pr> --json body`) only if a finding is about it.
+   to check isn't in the output, run the script without `--new` to get it.
 2. **Check those findings and the new commits.** Add a worktree of the current
    head as in step 3 above, but don't run `gh pr diff`. Steps 4, 5 and 6 still
    apply to the new commits, including never running `dotme` components. Check
@@ -199,8 +176,7 @@ the last review, not the whole PR again.
 - Don't wait for, watch or poll CI checks, on a first review or a re-review.
   They are enforced at merge time, so pending checks don't affect the verdict.
 - Post one review per run, and each finding once. Don't repeat findings
-  already commented on the PR. On a first review, check
-  `gh api repos/{owner}/{repo}/pulls/<pr>/comments` and
-  `gh pr view <pr> --comments`. On a re-review, check the output of its own
-  queries instead of fetching them all again.
+  already commented on the PR, as listed by `pr-data.sh`. On a re-review, run
+  it without `--new` before posting a new finding, as `--new` leaves out older
+  ones.
 - Findings are addressed with the `address-findings` skill.
