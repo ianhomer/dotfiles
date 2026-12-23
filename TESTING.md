@@ -7,41 +7,65 @@ scripts in `bin/`, Jest covers the sample code in `test/`, and an install test
 sets up the dotfiles from scratch in an Ubuntu container.
 [CI](.github/workflows/test.yaml) runs all of these except Jest on every push.
 
-## Full
+## Setup
 
-Run from the root of the checkout, with Docker running (`colima start`).
+Needed once. macOS already has `zsh`, and `python3` comes with the Xcode Command
+Line Tools.
 
-1. Install test packages
+1. Install `git`, `stow`, `fish` and `shellcheck` from the
+   [Brewfile](config/brew/Brewfile). **Changes your machine**
+
+   `dotme brew`
+
+   runs in: 2m
+
+2. Install Node.js 22 or later, then enable `pnpm`
+
+   `corepack enable`
+
+   runs in: 1s
+
+3. Install test packages, in each new checkout or worktree
 
    `(cd test && pnpm install --frozen-lockfile)`
 
    runs in: 10s
 
-2. Lint every file
+4. For the install test, install Docker and start it, for example with Colima
+
+   `colima start`
+
+   runs in: 30s
+
+## Full
+
+Run from the root of the checkout, after [Setup](#setup).
+
+1. Lint every file
 
    `bash test/scripts/lint.sh`
 
    runs in: 10s
 
-3. Test the scripts
+2. Test the scripts
 
    `python3 -m unittest discover -s test/fixtures`
 
    runs in: 20s
 
-4. Run Jest
+3. Run Jest
 
    `(cd test && pnpm exec jest)`
 
    runs in: 2s
 
-5. Build the install test image
+4. Build the install test image
 
    `docker build -t local/ubuntu-dotfiles -f test/os/ubuntu/Dockerfile .`
 
    runs in: 2m
 
-6. Verify the install
+5. Verify the install
 
    `docker run --rm local/ubuntu-dotfiles bash -c '. ~/.bash_profile; . ~/.bashrc; ~/dotfiles/bin/dotme verify'`
 
@@ -76,11 +100,11 @@ Run step 1, then any that match your change.
 
    runs in: 1m
 
-5. `dotfiles/`, stow or shims changed: steps 5 and 6 of [Full](#full)
+5. `dotfiles/`, stow or shims changed: steps 4 and 5 of [Full](#full)
 
    runs in: 2m
 
-6. `test/` changed: run Jest, after step 1 of [Full](#full)
+6. `test/` changed: run Jest, after step 3 of [Setup](#setup)
 
    `(cd test && pnpm exec jest)`
 
@@ -99,8 +123,8 @@ switch back to `main` afterwards.
 
 ### Lint problems
 
-- **Prettier or ESLint not found:** install the packages (step 1 of
-  [Full](#full)) in the checkout you are testing. Run it from `test/`, as
+- **Prettier or ESLint not found:** install the packages (step 3 of
+  [Setup](#setup)) in the checkout you are testing. Run it from `test/`, as
   Corepack only finds the pinned `pnpm` version there.
 - **`shellcheck`, `fish` or `zsh` not installed:** the check is skipped locally
   but fails in CI. `dotme brew` installs `shellcheck`.
