@@ -44,11 +44,12 @@ other sessions. Never switch its branch, edit files in it or commit there.
 
 ## Steps
 
-1. **Check the starting point.** Run `git worktree list`.
+1. **Check the starting point.** Run `git worktree list`, and remove the
+   [worktrees](#worktrees) of PRs that are merged or closed.
    - For a follow-up, check the PR is still open (`gh pr view <pr>`), then use
-     its branch's worktree, adding one if it has none
-     (`git worktree add <dir> <branch>`), and run `git pull --no-rebase` there to
-     pick up remote commits. If it was merged or closed, start a new branch.
+     its branch's worktree, adding one if it has none (`git worktree add <dir>
+     <branch>`), and run `git pull --no-rebase` there to pick up remote commits.
+     If it was merged or closed, start a new branch.
    - If there are uncommitted changes you didn't make, leave them out of the
      commit. Ask if they overlap with the change.
 2. **Create a branch and worktree** for an independent change from the latest
@@ -81,11 +82,11 @@ other sessions. Never switch its branch, edit files in it or commit there.
    the title and the description below. If the change needs an unmerged PR, use
    its branch as the `--base` instead of `main`. If the branch already has a PR,
    update its description with `gh pr edit` when it no longer matches.
-8. **Report** the PR URL, the worktree path, what changed, what was verified
-   and what wasn't. Don't merge. Say that the PR needs a review (`review-pr`) before it can be merged,
-   and never set the `review` commit status yourself. Report as soon as the PR
-   is open. Don't wait for, watch or poll CI checks, as they are enforced at
-   merge time.
+8. **Report** the PR URL, the worktree path, what changed, what was verified and
+   what wasn't. Don't merge. Say that the PR needs a review (`review-pr`) before
+   it can be merged, and never set the `review` commit status yourself. Report
+   as soon as the PR is open. Don't wait for, watch or poll CI checks, as they
+   are enforced at merge time.
 
 ## PR description
 
