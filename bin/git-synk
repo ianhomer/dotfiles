@@ -8,7 +8,20 @@ import argparse
 import datetime
 import os
 import re
-from subprocess import call, getoutput, STDOUT
+import sys
+from subprocess import call, getoutput, PIPE, run as run_process, STDOUT
+
+# Seconds to wait for an SSH host, which may be on a network we aren't on
+CONNECT_TIMEOUT = 5
+
+# What ssh says when it can't get to a host, as opposed to being refused access
+UNREACHABLE = re.compile(
+    "timed out|Could not resolve hostname|No route to host"
+    "|Network is unreachable|Host is down|Connection refused"
+)
+
+# Hosts that could not be reached in this run, so that each is only tried once
+unreachable_hosts = set()
 
 
 def is_git_repo(path):
@@ -43,6 +56,38 @@ def printf(message):
     print(message, end="")
 
 
+def get_ssh_host(remote_name):
+    # Gives the URL that git would use, without connecting
+    url = getoutput(f"git ls-remote --get-url {remote_name}")
+    match = re.match(r"ssh://(?:[^@/]*@)?([^:/]+)", url) or re.match(
+        r"(?:[^@/:]*@)?([^:/]+):(?!//)", url
+    )
+    return match.group(1) if match else None
+
+
+# Run a git command that connects to the remote. Returns false if the remote is
+# on a host that can't be reached.
+def git_remote(command, host):
+    if host in unreachable_hosts:
+        return False
+    ssh = (
+        os.environ.get("GIT_SSH_COMMAND")
+        or getoutput("git config core.sshCommand")
+        or "ssh"
+    )
+    env = {
+        **os.environ,
+        "GIT_SSH_COMMAND": f"{ssh} -o ConnectTimeout={CONNECT_TIMEOUT}",
+    }
+    sys.stdout.flush()
+    result = run_process(["git", command], env=env, stderr=PIPE, text=True)
+    if result.returncode != 0 and host and UNREACHABLE.search(result.stderr):
+        unreachable_hosts.add(host)
+        return False
+    print(result.stderr, end="", file=sys.stderr, flush=True)
+    return True
+
+
 def synk(path, fetch_window: int):
     if not is_git_repo(path):
         raise Exception(
@@ -55,6 +100,9 @@ def synk(path, fetch_window: int):
     auto_commit = getoutput("git config core.autocommit") == "true"
     original_url = getoutput("git config --get remote.origin.url")
     remote_name = getoutput(f"git config --get branch.{branch_name}.remote")
+
+    host = get_ssh_host(remote_name or "origin")
+    not_reachable = f" ✕ {repository_name} - {host} not reachable, skipped"
 
     dated_file = f"{path}/.git/FETCH_HEAD"
     if not os.path.exists(dated_file):
@@ -84,7 +132,9 @@ def synk(path, fetch_window: int):
 
     if last_modified + datetime.timedelta(seconds=fetch_window) < now:
         printf(".")
-        os.system("git fetch")
+        if not git_remote("fetch", host):
+            print(not_reachable)
+            return
         printf(".")
     else:
         printf("∷ ")
@@ -118,7 +168,9 @@ def synk(path, fetch_window: int):
 
     if right > 0:
         printf(" ↑")
-        os.system("git push")
+        if not git_remote("push", host):
+            print(not_reachable)
+            return
 
     print(" ☆")
 
