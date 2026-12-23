@@ -3,7 +3,7 @@ name: test
 on: [push, workflow_dispatch]
 
 jobs:
-  test-bats:
+  test-scripts:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3.3.0
@@ -34,7 +34,7 @@ jobs:
 
   # The one check to require before merging. Add new jobs to "needs".
   test:
-    needs: [test-bats, test-dotme]
+    needs: [test-scripts, test-dotme]
     # A skipped required check counts as passing, so run even after a failure
     if: always()
     runs-on: ubuntu-latest

@@ -96,7 +96,7 @@ Is it easy to understand, verify and maintain?
   - Changes to `bin/` scripts have a BATS test in `test/fixtures` where
     practical.
   - Tests are deterministic, and existing tests were not weakened to get green.
-  - CI job `test` passes (it covers `test-bats` and `test-dotme`).
+  - CI job `test` passes (it covers `test-scripts` and `test-dotme`).
 - **Verification of warnings:** For housekeeping, the original warning is gone
   when the command that raised it is re-run. Transitive deprecations are left
   alone unless the PR says otherwise.

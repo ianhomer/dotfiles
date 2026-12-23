@@ -1,8 +1,8 @@
 # Testing
 
 CI is defined in [`.github/workflows/test.yaml`](.github/workflows/test.yaml). It
-runs on Ubuntu on every push, with two test jobs: `test-bats` and `test-dotme`. A third job, `test`,
-passes only if both of them pass.
+runs on Ubuntu on every push, with two test jobs: `test-scripts` and
+`test-dotme`. A third job, `test`, passes only if both of them pass.
 
 ## Quick check while working on one component
 
@@ -20,7 +20,7 @@ that changes nothing:
 bash -n bin/dotme-node
 ```
 
-## BATS tests (CI job `test-bats`)
+## Script tests (CI job `test-scripts`)
 
 Covers the scripts in `bin/`. On macOS, install the tools once. The test helper
 expects the libraries under Homebrew's `lib` directory.
