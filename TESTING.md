@@ -16,9 +16,11 @@ Line Tools.
    [Brewfile](config/brew/Brewfile). **Changes your machine**\
    `dotme-brew -f`\
    runs in: 2m
-2. Install Node.js 24, as CI uses, then enable `pnpm`\
-   `corepack enable`\
-   runs in: 1s
+2. Install the Node.js in [`.node-version`](dotfiles/node/.node-version) with
+   `nvm`, then `pnpm`. **Changes your machine**\
+   `nvm install "$(cat dotfiles/node/.node-version)"`\
+   `npm add -g "$(node -p 'require("./test/package.json").packageManager')"`\
+   runs in: 30s
 3. Install test packages, in each new checkout or worktree\
    `(cd test && pnpm install --frozen-lockfile)`\
    runs in: 10s
@@ -83,8 +85,8 @@ switch back to `main` afterwards.
 ### Lint problems
 
 - **Prettier or ESLint not found:** install the packages (step 3 of
-  [Setup](#setup)) in the checkout you are testing. Run it from `test/`, as
-  Corepack only finds the pinned `pnpm` version there.
+  [Setup](#setup)) in the checkout you are testing. Run it from `test/`, where
+  `pnpm` finds its pinned version.
 - **`shellcheck`, `fish` or `zsh` not installed:** the check is skipped locally
   but fails in CI. `dotme-brew -f` installs `shellcheck`.
 - **`--changed` lists unexpected files:** it compares with `origin/main`, so run
@@ -98,7 +100,7 @@ switch back to `main` afterwards.
 
 - **`node: not found`, or `testRunner option was not found`:** the Node.js on
   `PATH` is missing or too old for Jest. Switch to a newer one, for example with
-  `nvm use 24`.
+  `nvm use 26`.
 
 ### Script tests
 
