@@ -53,24 +53,12 @@ restore() {
 }
 
 docfiles() {
-  DOCS="bin/dotme.md README.md docs/cheats/* CHEATSHEET.md TODO.md"
+  DOCS="bin/dotme.md README.md"
   for doc in $DOCS ; do
     cat ~/dotfiles/${doc}
     # Empty line between markdown files so that first title not lost
     echo
   done
-}
-
-#
-# Compile resources. Currently this is just the man files.
-#
-command_compile() {
-  echo "... Creating man files"
-  manDir=~/dotfiles/bin/man/man1
-  [ ! -d $manDir ] && mkdir $manDir
-  manFile=${manDir}/dotme.1
-
-  docfiles | pandoc -s -t man -o $manFile
 }
 
 #
@@ -87,10 +75,10 @@ command_pdf() {
 }
 
 #
-# View the compiled man pages
+# Show the user guide
 #
 command_help() {
-  man dotme
+  cat "${_DIR}/dotme.md"
 }
 
 #

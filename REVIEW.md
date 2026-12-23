@@ -26,7 +26,7 @@ Does the change solve the right problem without unnecessary extras?
 - **Completeness:**
   - A renamed or moved path is updated everywhere. Search the whole repo,
     including `bin/`, `dotfiles/`, `test/os/`, `docs/`, `config/`, `Dockerfile`
-    and the man page `bin/man/man1/dotme.1`.
+    and the user guide `bin/dotme.md`.
   - A new tool has its `dotfiles/<tool>/` Stow layout, a `bin/dotme-<tool>`
     script if it needs install steps, and a call from `bin/dotme`.
   - User-facing changes update `README.md`, `docs/` or the `dotme -h` help text.

@@ -24,9 +24,6 @@ Supported commands are as follows:
 **clean**
 : clean up caches
 
-**compile**
-: compile resource such as man files
-
 **help**
 : this help
 
@@ -34,7 +31,7 @@ Supported commands are as follows:
 : install all configurations
 
 **man**
-: view these man files
+: view the user guide as a man page
 
 **pull**
 : update local configuration files from git source

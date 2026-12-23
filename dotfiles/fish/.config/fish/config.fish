@@ -124,7 +124,6 @@ status --is-interactive; and type -q starship; and starship init fish | source
 # Things bind
 
 bind --mode insert \cx do
-bind --mode insert \cw cheat
 
 time-me "END config.fish"
 
