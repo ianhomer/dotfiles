@@ -16,10 +16,11 @@ Line Tools.
    [Brewfile](config/brew/Brewfile). **Changes your machine**\
    `dotme-brew -f`\
    runs in: 2m
-2. Install the Node.js in [`.node-version`](dotfiles/node/.node-version), then
-   `pnpm`\
+2. Install the Node.js in [`.node-version`](dotfiles/node/.node-version) with
+   `nvm`, then `pnpm`. **Changes your machine**\
+   `nvm install "$(cat dotfiles/node/.node-version)"`\
    `npm add -g "$(node -p 'require("./test/package.json").packageManager')"`\
-   runs in: 1s
+   runs in: 30s
 3. Install test packages, in each new checkout or worktree\
    `(cd test && pnpm install --frozen-lockfile)`\
    runs in: 10s

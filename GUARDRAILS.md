@@ -35,7 +35,8 @@ binaries and fonts, git clones, container images and CI actions.
 - A lockfile MUST be committed where the package manager supports one, and
   installs SHOULD refuse to change it (for example `--frozen-lockfile`).
 - Upgrades MUST be a deliberate change to the pin in a commit. Scripts MUST NOT
-  move a pin on their own (for example `update --latest` or `self-update`).
+  move a pin on their own (for example `update --latest` or `self-update`),
+  except as in the [`pnpm` exception](#pnpm-self-update-exception).
 - The upstream diff or release notes SHOULD be reviewed before a pin is changed.
 
 #### OS package manager exception
@@ -43,6 +44,11 @@ binaries and fonts, git clones, container images and CI actions.
 Homebrew, apt, pacman, apk and Termux `pkg` cannot reliably install an exact
 version. Their packages MAY be unpinned, but MUST be listed by name in a
 manifest, and third-party taps or repositories SHOULD NOT be added.
+
+#### `pnpm` self-update exception
+
+`bin/dotme-node` MAY run `pnpm self-update`, which moves the global `pnpm` past
+the version pinned in [`test/package.json`](test/package.json).
 
 ### Where dependencies are listed
 
@@ -83,13 +89,13 @@ Manifests:
 Upgrades that move versions without a commit, including of OS packages (the
 exception above covers unpinned installs, not upgrades):
 
-| File               | Upgrades                             |
-| ------------------ | ------------------------------------ |
-| `bin/dotme`        | `brew upgrade` and `npm update -g`   |
-| `bin/dotme-brew`   | `brew upgrade`                       |
-| `bin/dotme-node`   | `pnpm self-update` and global update |
-| `bin/dotme-pacman` | `pacman -Syu`                        |
-| `bin/dotme-test`   | `pnpm update --latest` in `test/`    |
+| File               | Upgrades                           |
+| ------------------ | ---------------------------------- |
+| `bin/dotme`        | `brew upgrade` and `npm update -g` |
+| `bin/dotme-brew`   | `brew upgrade`                     |
+| `bin/dotme-node`   | Global update                      |
+| `bin/dotme-pacman` | `pacman -Syu`                      |
+| `bin/dotme-test`   | `pnpm update --latest` in `test/`  |
 
 Files that load dependencies outside a manifest:
 
