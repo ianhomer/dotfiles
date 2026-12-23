@@ -2,7 +2,7 @@
 
 ## Test dot scripts
 
-bats -T fixtures
+    python3 -m unittest discover -s test/fixtures
 
 ## Testing autosave
 

@@ -228,11 +228,11 @@ elif [[ $shouldRun -eq 0 ]] ; then
   elif [[ -n "$modified" ]] ; then
     shouldNotRunMessage="ran in last"
     if [[ "$modified" == "1" ]]; then
-      shouldNotRunMessage="$notChangedMessage 1 day"
+      shouldNotRunMessage="$shouldNotRunMessage 1 day"
     elif [[ "$modified" =~ ^[0-9]+$ ]] ; then
-      shouldNotRunMessage="$notChangedMessage $modified days"
+      shouldNotRunMessage="$shouldNotRunMessage $modified days"
     else
-      shouldNotRunMessage="$notChangedMessage $modified"
+      shouldNotRunMessage="$shouldNotRunMessage $modified"
     fi
   else
     shouldNotRunMessage="not changed since last run"

@@ -2,24 +2,23 @@ name: test
 
 on: [push, workflow_dispatch]
 
+permissions:
+  contents: read
+
 jobs:
   test-scripts:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3.3.0
-      - name: Setup Bats and bats libs
-        uses: bats-core/bats-action@2.0.0
+      - uses: actions/checkout@ac593985615ec2ede58e132d2e21d2b1cbd6127c # v3.3.0
       - name: Install stow
         run: sudo apt-get install -y stow
       - name: tests
-        working-directory: ./test
-        run: |
-          bats -T fixtures
+        run: python3 -m unittest discover -s test/fixtures -v
 
   test-dotme:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3.3.0
+      - uses: actions/checkout@ac593985615ec2ede58e132d2e21d2b1cbd6127c # v3.3.0
       - name:
         run: |
           echo $SHELL

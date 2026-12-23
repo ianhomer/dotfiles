@@ -71,11 +71,11 @@ Report that the PR is merged or closed.
    doesn't cover: names it says it cut, and removed directories, tools or
    options.
 5. **Don't repeat mechanical checks.** Syntax, `shellcheck` and lines naming
-   removed files are in the setup output, and CI runs the script checks, BATS,
-   the install test and the Markdown check before a merge. Raise a failure in
-   the output if the PR causes it. Run something yourself only to confirm a
-   fault you suspect, in the worktree, with `HOME=$(mktemp -d)`. Never run
-   `dotme` components or anything that changes the machine, even when asked.
+   removed files are in the setup output, and CI runs the script checks, script
+   tests, the install test and the Markdown check before a merge. Raise a
+   failure in the output if the PR causes it. Run something yourself only to
+   confirm a fault you suspect, in the worktree, with `HOME=$(mktemp -d)`. Never
+   run `dotme` components or anything that changes the machine, even when asked.
    Report them as still to do, as
    [TESTING.md](../../../TESTING.md#testing-in-a-worktree) describes.
 6. **Report using the Review Output Template** from `REVIEW.md`: Verdict,

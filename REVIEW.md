@@ -99,8 +99,7 @@ Is it easy to understand, verify and maintain?
     `~/.config/dotme/.env`.
   - No dead or commented-out config left behind.
 - **Testing:**
-  - Changes to `bin/` scripts have a BATS test in `test/fixtures` where
-    practical.
+  - Changes to `bin/` scripts have a test in `test/fixtures` where practical.
   - Tests are deterministic, and existing tests were not weakened to get green.
   - CI job `test` covers `check-scripts`, `test-scripts`, `test-dotme` and
     `lint-markdown`. It is enforced at merge time, so don't hold a review for
@@ -118,7 +117,7 @@ by hand.
 
 ```bash
 bash test/scripts/check-scripts.sh    # syntax and shellcheck, changes nothing
-cd test && bats -T fixtures           # BATS suite
+python3 -m unittest discover -s test/fixtures  # script tests
 git grep -n '<old-path-or-name>'      # leftovers after a rename
 ```
 
@@ -138,5 +137,5 @@ Also confirm:
   - **[Should Fix]** Important quality, portability or edge-case concern.
   - **[Nit]** Optional polish. It still blocks the merge until it is fixed or a
     human explicitly declines it.
-- **Verification:** Which checks were run (syntax, BATS, a
+- **Verification:** Which checks were run (syntax, script tests, a
   `dotme-<component> -f` run on which OS) and which still need to be run.

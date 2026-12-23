@@ -26,10 +26,9 @@ bash -n bin/dotme-node
 Changes are made in
 [worktrees](.agents/skills/implement-change/SKILL.md#worktrees).
 
-- `bash -n`, `shellcheck`, lint, BATS and the container install test run from
-  the worktree and check its files. Run BATS as
-  `HOME=$(mktemp -d) bats -T fixtures`, so tests don't write to your `HOME`.
-  Lint needs its own `pnpm install` there.
+- `bash -n`, `shellcheck`, lint, the script tests and the container install test
+  run from the worktree and check its files. Lint needs its own `pnpm install`
+  there.
 - `dotme` and `dotme-<name>` use the files in `~/dotfiles`, so they don't test a
   worktree. Report them as still to do. To run them, the user can use
   `git -C ~/dotfiles switch --detach <branch>`, then switch back to `main`
@@ -47,19 +46,18 @@ bash test/scripts/check-scripts.sh
 
 ## Script tests (CI job `test-scripts`)
 
-Covers the scripts in `bin/`. On macOS, install the tools once. The test helper
-expects the libraries under Homebrew's `lib` directory.
+Covers the scripts in `bin/`, with Python's built-in `unittest`, so there is
+nothing to install for the tests themselves. The `dotme-gpg` tests need `git`
+and `stow`.
 
 ```bash
-brew tap bats-core/bats-core
-brew install bats-core bats-support bats-assert
+python3 -m unittest discover -s test/fixtures
 ```
 
-Then:
-
-```bash
-cd test && bats -T fixtures
-```
+Tests of a script extend `ScriptTestCase` in
+[`test/fixtures/helper.py`](test/fixtures/helper.py), which gives each test a
+temporary `HOME` and a minimal environment. It is not a sandbox, so stub any
+command that would change the machine.
 
 ## Install test (CI job `test-dotme`)
 
@@ -101,8 +99,8 @@ pnpm lint
 
 | Changed                    | Run                           |
 | -------------------------- | ----------------------------- |
-| One `bin/dotme-<name>`     | `dotme-<name> -f`, then BATS  |
-| Other scripts in `bin/`    | BATS                          |
+| One `bin/dotme-<name>`     | `dotme-<name> -f`, then tests |
+| Other scripts in `bin/`    | Tests                         |
 | `dotfiles/`, stow or shim  | Install test                  |
 | `test/` packages or config | `pnpm lint`, `pnpm exec jest` |
 | Markdown                   | `pnpm --dir test lint:md:fix` |
