@@ -64,11 +64,13 @@ When the PR already has a review from this skill and the user asks to re-review
 it, or to check that findings are resolved:
 
 1. **Gather what changed.** Read every earlier review on the PR, with all
-   threads, replies and PR comments, and the PR description. Diff from the `commit_id` of the last review to the
-   current head. If that commit is unavailable or the branch was rebased or
-   force-pushed since, review the full `gh pr diff` instead.
-2. **Check each finding from every earlier review** against the code, not just the reply or the
-   resolved state of its thread. Then review the new commits for new issues.
+   threads, replies and PR comments, and the PR description. Diff from the
+   `commit_id` of the last review to the current head. If that commit is
+   unavailable or the branch was rebased or force-pushed since, review the full
+   `gh pr diff` instead.
+2. **Check each finding from every earlier review** against the code, not just
+   the reply or the resolved state of its thread. Then review the new commits
+   for new issues.
 3. **Always post a new review** on the current head, as in step 7 above
    (`event` `COMMENT`), even when nothing is left. Start the body with one of:
    - `**Re-review: no findings remaining**` when no findings are left.
@@ -76,11 +78,14 @@ it, or to check that findings are resolved:
 
    The number left is the total across all reviews. Follow with the Verdict,
    the status of each earlier finding (fixed, declined by a human, or still
-   open) and Verification. Then set the `review`
-   status as in step 8. A finding is declined by a human only when the user says
-   so in this conversation, or a reply to it starts with
-   `**Declined by a human:**`. Any other reply that declines it, or a resolved
-   thread, leaves it open.
+   open) and Verification. Then set the `review` status as in step 8.
+
+   A finding is declined by a human only when the user says so in this
+   conversation, or a comment starts with `**Declined by a human:**`. That
+   comment is a reply to the finding or, if it has no thread, a PR comment that
+   names it. Its `author_association` must be `OWNER`, `MEMBER` or
+   `COLLABORATOR`. Any other comment that declines it, or a resolved thread,
+   leaves it open.
 4. **New findings** get an inline comment as usual. For an earlier finding that
    is still open, reply on its thread saying what is left instead of adding a
    duplicate, and if that thread is resolved, reopen it (GraphQL
