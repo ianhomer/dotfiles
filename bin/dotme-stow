@@ -50,11 +50,12 @@ for DIR in `ls -d */` ; do
     find . -mindepth 1 -type d -exec mkdir -p $HOME/{} \;
     if [[ -z $DRY ]] ; then
       links::remove_old .
-    elif [[ -n $oldLinks ]] ; then
-      log:: "Would remove old link" "$oldLinks"
+      stow -v --ignore=.swp --ignore=.bak -t $HOME .
+    else
+      [[ -n $oldLinks ]] && log:: "Would remove old link" "$oldLinks"
+      # A conflict, such as from a link not yet removed, mustn't stop the report
+      stow --simulate -v --ignore=.swp --ignore=.bak -t $HOME . || true
     fi
-    [[ -z $DRY ]] && stow -v --ignore=.swp --ignore=.bak -t $HOME .
-    [[ -n $DRY ]] && stow --simulate -v --ignore=.swp --ignore=.bak -t $HOME .
   elif [[ -n $VERBOSE ]] ; then
     echo "skipped stowing of $DIR"
   fi
@@ -74,4 +75,7 @@ else
   fi
 fi
 
-should-run -fu $SHOULD_RUN_ARGS $0
+# A dry run stows nothing, so the real run still has to happen
+if [[ -z $DRY ]] ; then
+  should-run -fu $SHOULD_RUN_ARGS $0
+fi

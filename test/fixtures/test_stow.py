@@ -78,9 +78,16 @@ class StowTest(ScriptTestCase):
         self.stow(1, "-f")
         self.assertEqual(file.read_text(), "mine")
 
-    def test_dry_run_only_reports_old_links(self):
-        self.add_file("aaa", ".aaarc")
-        link = self.link(".aaarc", ".dotfiles/dotfiles/aaa/.aaarc")
-        output = self.stow(1, "-r")
-        self.assertIn("Would remove old link", output)
-        self.assertTrue(link.is_symlink())
+    def test_dry_run_reports_every_old_link_and_keeps_them(self):
+        links = []
+        for name in ("aaa", "bbb"):
+            self.add_file(name, "." + name + "rc")
+            target = ".dotfiles/dotfiles/{0}/.{0}rc".format(name)
+            links.append(self.link("." + name + "rc", target))
+        output = self.stow(0, "-r")
+        for link in links:
+            self.assertIn("Would remove old link", output)
+            self.assertIn(str(link), output)
+            self.assertIn(".dotfiles", os.readlink(link))
+        record = self.home / ".config/dotme/should-run/last-run-dotme-stow"
+        self.assertEqual(record.stat().st_mtime, 1000)
