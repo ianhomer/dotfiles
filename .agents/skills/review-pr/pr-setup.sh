@@ -61,11 +61,12 @@ else
   echo "Too big to print ($(wc -l <"$dir/pr.diff") lines). Read the file."
 fi
 
-# The script from this checkout, not the PR's, as this one runs outside review
+# The script from this checkout, not the PR's, as this one runs outside review.
+# Only the shell check, as ESLint would run the PR's own config
 root=$(cd "$(dirname "$0")" && pwd -P)/../../..
 echo
 echo "== Script checks"
-(cd "$dir/wt" && bash "$root/test/scripts/check-scripts.sh" 2>&1) |
+(cd "$dir/wt" && bash "$root/test/scripts/lint.sh" shell 2>&1) |
   awk 'NR <= 40 { print } { last = $0 }
     END {
       if (NR > 41) print "... " NR - 41 " more lines cut"

@@ -68,10 +68,10 @@ before verifying a change.
      awareness"), or it is already fixed. Reply and, if nothing is left to do,
      resolve.
 6. **Make the clear changes.** Keep each one minimal. Don't touch anything the
-   findings don't cover. Run the safe checks that apply (`bash -n`,
-   `shellcheck`, `git grep` for leftovers, script tests per TESTING.md). Don't
-   run `dotme` components or anything that changes the machine unless the user
-   asks.
+   findings don't cover. Run the safe checks that apply
+   (`bash test/scripts/lint.sh --changed`, `git grep` for leftovers, script
+   tests per TESTING.md). Don't run `dotme` components or anything that changes
+   the machine unless the user asks.
 7. **Commit and push** if anything changed: one commit (or one per finding if
    they are unrelated) with a conventional message that names the findings
    addressed, then `git push`. If the push is rejected, merge the remote branch

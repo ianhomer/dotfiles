@@ -107,8 +107,9 @@ MY_NOTES=my-notes
 ## Pre-commit Hooks
 
 The repository has pre-commit and pre-push hooks in `.hooks/`, installed by
-`dotme-hooks -f`. They block commits and pushes on `main`, and the pre-commit
-hook lints what is being committed. Fix what it reports, don't skip it.
+`dotme` or `dotme-hooks -f`. They block commits and pushes on `main`, and the
+pre-commit hook runs the [lint script](TESTING.md#lint-ci-job-lint) on what the
+branch changes. Fix what it reports, don't skip it.
 
 ## Environment Notes
 

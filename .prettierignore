@@ -1,4 +1,7 @@
-# Markdown left out of `pnpm lint:md` in test/
+# Left out of the format check in test/scripts/lint.sh
 
-# Test fixtures
-test/scratch*
+# Generated
+*-lock.yaml
+
+# Has long lines and odd formatting on purpose
+test/scratch.md

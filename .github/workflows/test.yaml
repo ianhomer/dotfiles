@@ -31,30 +31,25 @@ jobs:
           . $HOME/.bashrc
           ./bin/dotme verify
 
-  lint-markdown:
+  lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@ac593985615ec2ede58e132d2e21d2b1cbd6127c # v3.3.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24.12.0
-      - name: lint
-        working-directory: ./test
+      - name: Install tools
         run: |
+          sudo apt-get update
+          xargs sudo apt-get install -y < config/apt/lint.txt
           corepack enable
-          pnpm install --frozen-lockfile
-          pnpm lint:md
-
-  check-scripts:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@ac593985615ec2ede58e132d2e21d2b1cbd6127c # v3.3.0
-      - name: check
-        run: bash test/scripts/check-scripts.sh
+          pnpm --dir test install --frozen-lockfile
+      - name: lint
+        run: bash test/scripts/lint.sh
 
   # The one check to require before merging. Add new jobs to "needs".
   test:
-    needs: [check-scripts, test-scripts, test-dotme, lint-markdown]
+    needs: [lint, test-scripts, test-dotme]
     # A skipped required check counts as passing, so run even after a failure
     if: always()
     runs-on: ubuntu-latest

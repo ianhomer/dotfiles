@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env bash
 
 #
 # Main branch protection, always go via branch
@@ -11,8 +11,8 @@ if [[ "$branch" == "main" ]] ; then
 fi
 
 #
-# Lint what is being committed, not what is in the working tree. CI runs the
-# same checks
+# Lint the files that this branch changes, as they will be committed and not as
+# they are in the working tree. CI runs the same script on every file
 #
 # Any failure to set up the check must block the commit, not skip it
 set -e
@@ -20,31 +20,28 @@ root=$(git rev-parse --show-toplevel)
 git_dir=$(git rev-parse --absolute-git-dir)
 # Git can give a relative path, which would break once the directory changes
 index=$(git rev-parse --path-format=absolute --git-path index)
-# The main checkout's lint script, as a branch may have an older one
 main_checkout=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
 
 staged=$(mktemp -d)
 trap 'rm -rf "$staged"' EXIT
 git checkout-index -a --prefix="$staged/"
-# Lend the copy this checkout's packages, so it uses the same Prettier
-if [ -d "$root/test/node_modules" ] && [ -d "$staged/test" ]; then
-  ln -s "$root/test/node_modules" "$staged/test/node_modules"
+# Lend the copy some packages. A new worktree has none, so use the main
+# checkout's
+for modules in {"$root","$main_checkout"}/test/node_modules ; do
+  if [[ -d "$modules" && -d "$staged/test" ]] ; then
+    ln -s "$modules" "$staged/test/node_modules"
+    break
+  fi
+done
+
+# The branch's own script, as in CI. Older branches don't have one
+lint="$staged/test/scripts/lint.sh"
+[[ -f "$lint" ]] || lint="$main_checkout/test/scripts/lint.sh"
+
+cd "$staged"
+export GIT_DIR="$git_dir" GIT_WORK_TREE="$staged" GIT_INDEX_FILE="$index"
+if ! bash "$lint" --changed ; then
+  echo "To fix formatting, run this and stage the changes:"
+  echo "  bash test/scripts/lint.sh --changed --fix"
+  exit 1
 fi
-
-(
-  cd "$staged"
-  export GIT_DIR="$git_dir" GIT_WORK_TREE="$staged" GIT_INDEX_FILE="$index"
-
-  if [ -n "$(git diff --cached --name-only --diff-filter=ACMR -- '*.md')" ]; then
-    if ! bash "$main_checkout/test/scripts/lint-md.sh"; then
-      echo "Markdown lint failed. To fix, then stage the changes:"
-      echo "  bash $main_checkout/test/scripts/lint-md.sh --write"
-      exit 1
-    fi
-  fi
-
-  # Shell and fish scripts
-  if [ -f test/scripts/check-scripts.sh ]; then
-    bash test/scripts/check-scripts.sh || exit 1
-  fi
-)

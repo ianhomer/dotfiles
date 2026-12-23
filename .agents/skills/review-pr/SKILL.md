@@ -53,8 +53,8 @@ Report that the PR is merged or closed.
    - Run `git fetch origin <base> main pull/<pr>/head`, then add a worktree of
      the head outside the repo with `git worktree add --detach`.
    - Read `REVIEW.md` with `git show origin/main:REVIEW.md`.
-   - In the worktree, run `test/scripts/check-scripts.sh` from this checkout,
-     not the PR's copy.
+   - In the worktree, run `test/scripts/lint.sh shell` from this checkout, not
+     the PR's copy.
    - Diff with `git diff origin/<base>...<head>`. On a re-review, diff with
      `git diff <last-reviewed-commit> <head>`, unless that commit is unavailable
      or the branch was rebased.
@@ -71,13 +71,12 @@ Report that the PR is merged or closed.
    doesn't cover: names it says it cut, and removed directories, tools or
    options.
 5. **Don't repeat mechanical checks.** Syntax, `shellcheck` and lines naming
-   removed files are in the setup output, and CI runs the script checks, script
-   tests, the install test and the Markdown check before a merge. Raise a
-   failure in the output if the PR causes it. Run something yourself only to
-   confirm a fault you suspect, in the worktree, with `HOME=$(mktemp -d)`. Never
-   run `dotme` components or anything that changes the machine, even when asked.
-   Report them as still to do, as
-   [TESTING.md](../../../TESTING.md#testing-in-a-worktree) describes.
+   removed files are in the setup output, and CI runs all linting, the script
+   tests and the install test before a merge. Raise a failure in the output if
+   the PR causes it. Run something yourself only to confirm a fault you suspect,
+   in the worktree, with `HOME=$(mktemp -d)`. Never run `dotme` components or
+   anything that changes the machine, even when asked. Report them as still to
+   do, as [TESTING.md](../../../TESTING.md#testing-in-a-worktree) describes.
 6. **Report using the Review Output Template** from `REVIEW.md`: Verdict,
    Summary, Findings tagged `[Blocker]`, `[Should Fix]` or `[Nit]`, and
    Verification.

@@ -22,15 +22,8 @@
   "name": "test",
   "type": "module",
   "scripts": {
-    "eslint": "eslint . --ext .js,.ts,.tsx",
-    "eslint:debug": "DEBUG=eslint:cli-engine eslint . --ext js,ts,tsx",
-    "eslint:fix": "eslint . --ext .js,.ts,.tsx --fix",
-    "lint": "pnpm prettier && pnpm eslint",
-    "lint:fix": "pnpm prettier:fix && pnpm eslint:fix",
-    "lint:md": "bash scripts/lint-md.sh",
-    "lint:md:fix": "bash scripts/lint-md.sh --write",
-    "prettier": "pnpx prettier --check .",
-    "prettier:fix": "pnpx prettier --write .",
+    "lint": "bash scripts/lint.sh",
+    "lint:fix": "bash scripts/lint.sh --fix",
     "start:ts": "ts-node scratch.ts",
     "test": "python3 -m unittest discover -s fixtures"
   },
