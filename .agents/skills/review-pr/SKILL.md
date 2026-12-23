@@ -29,16 +29,31 @@ Review a pull request using the checklist in [REVIEW.md](../../../REVIEW.md).
 6. **Report using the Review Output Template** from `REVIEW.md`: Verdict,
    Summary, Findings tagged `[Blocker]`, `[Should Fix]` or `[Nit]`, and
    Verification.
-7. **Post the findings to the PR** as one review with `event` `COMMENT`
-   (never `APPROVE` or `REQUEST_CHANGES`; the verdict goes in the body):
-   - Body: Verdict, Summary and Verification.
-   - One inline comment per finding that has a `file:line` in the PR diff,
-     starting with its tag (`**[Nit]**`). Use `path`, `line` and `side`
-     `RIGHT`, and pin the review to the reviewed commit with `commit_id`.
-   - A finding with no line in the diff goes in the body.
-   - Post with `gh api repos/{owner}/{repo}/pulls/<pr>/reviews --input <json>`.
-   - Post nothing if there are no findings, other than the body-only review.
-   - Give the user the review URL.
+7. **Post the findings to the PR.** Every finding gets its own comment. Never
+   write a finding into a review body. First post one review with `event`
+   `COMMENT` (never `APPROVE` or `REQUEST_CHANGES`; the verdict goes in the
+   body):
+   - Body: Verdict, Summary, the number of findings by tag and Verification.
+   - One inline comment per finding that has a `file:line` in the PR diff. Use
+     `path`, `line` and `side` `RIGHT`.
+   - Pin the review to the reviewed commit with `commit_id`, and post with
+     `gh api repos/{owner}/{repo}/pulls/<pr>/reviews --input <json>`.
+
+   Then post each finding that has no line in the diff on its own:
+   - About a file in the diff: a file comment, which has its own thread.
+
+     ```bash
+     gh api repos/{owner}/{repo}/pulls/<pr>/comments \
+       -f commit_id=<reviewed-sha> -f path=<file> -f subject_type=file \
+       -f body='<finding>'
+     ```
+
+   - Anything else, such as a file outside the diff or the PR description: a PR
+     comment, one per finding, with `gh pr comment <pr> --body '<finding>'`.
+     Name the `file:line` or the part of the description it is about.
+
+   Start every finding comment with its tag (`**[Nit]**`). With no findings,
+   post only the review. Give the user the review URL.
 8. **Set the `review` status** on the reviewed commit, after the review is
    posted. It is how approval is enforced at merge time.
 
@@ -86,9 +101,9 @@ it, or to check that findings are resolved:
    names it. Its `author_association` must be `OWNER`, `MEMBER` or
    `COLLABORATOR`. Any other comment that declines it, or a resolved thread,
    leaves it open.
-4. **New findings** get an inline comment as usual. For an earlier finding that
-   is still open, reply on its thread saying what is left instead of adding a
-   duplicate, and if that thread is resolved, reopen it (GraphQL
+4. **New findings** each get their own comment, as in step 7. For an earlier
+   finding that is still open, reply on its thread saying what is left instead
+   of adding a duplicate, and if that thread is resolved, reopen it (GraphQL
    `unresolveReviewThread`) so `address-findings` picks it up. Don't resolve
    threads.
 5. **Report** the same result in the conversation, with the review URL.
@@ -102,5 +117,6 @@ it, or to check that findings are resolved:
 - Don't wait for, watch or poll CI checks, on a first review or a re-review.
   They are enforced at merge time, so pending checks don't affect the verdict.
 - Post once per review run. Don't repeat findings already commented on the PR
-  (check `gh api repos/{owner}/{repo}/pulls/<pr>/comments`).
+  (check `gh api repos/{owner}/{repo}/pulls/<pr>/comments` and
+  `gh pr view <pr> --comments`).
 - Findings are addressed with the `address-findings` skill.
