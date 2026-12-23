@@ -110,7 +110,6 @@ Files that load dependencies outside a manifest:
 | `bin/dotme-fisher`                                         | `fisher` bootstrap (repeats the SHA)             | Yes          |
 | `bin/dotme-gem`                                            | Ruby toolchain, `neovim` gem                     | Ruby only    |
 | `bin/dotme-lua`                                            | `magick` and `busted` rocks                      | No           |
-| `bin/dotme-nnn`                                            | `nnn` clone and `git pull`                       | No           |
 | `bin/dotme-node`                                           | `pnpm@latest`                                    | No           |
 | `bin/dotme-pip`                                            | `poetry` through `pipx`                          | No           |
 | `bin/dotme-termux`                                         | Nerd font from `master`                          | No           |
