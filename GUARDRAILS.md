@@ -118,6 +118,3 @@ Files that load dependencies outside a manifest:
 
 `test/package.json` also runs `pnpx prettier` in its `prettier` scripts, which
 loads a version outside the lockfile.
-
-`archive/` is not installed or run, so it is out of scope. Anything restored
-from it MUST meet this guardrail.

@@ -97,8 +97,7 @@ Is it easy to understand, verify and maintain?
   - No duplicated logic that belongs in `bin/functions/`.
   - No hardcoded user-specific paths or machine names. Local overrides go in
     `~/.config/dotme/.env`.
-  - No dead or commented-out config left behind. Old config goes to `archive/`
-    only on purpose.
+  - No dead or commented-out config left behind.
 - **Testing:**
   - Changes to `bin/` scripts have a BATS test in `test/fixtures` where
     practical.
