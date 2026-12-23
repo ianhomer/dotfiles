@@ -26,14 +26,18 @@ before verifying a change.
    - Never commit to or push `main`.
 3. **Collect the open findings** with
    [pr-data.sh](../review-pr/pr-data.sh), which gives each thread's id,
-   resolved state and comment ids, plus review bodies and PR comments:
+   resolved state and comment ids, plus review bodies and PR comments. Run it
+   from this skill's base directory (`<skill-dir>`), staying in the repo, as the
+   PR's branch may not have the script:
 
    ```bash
-   bash .agents/skills/review-pr/pr-data.sh <pr>
+   bash <skill-dir>/../review-pr/pr-data.sh <pr>
    ```
 
    Skip threads already resolved. Also check `reviews` and `comments` for
-   findings that have no thread.
+   findings that have no thread. If it stops with `too much to fetch`, page
+   through the same data with `gh api graphql --paginate`, which keeps the
+   thread ids.
 4. **Triage each finding** into one of:
    - **Declined by a human:** the user, or a collaborator on the PR, has
      explicitly said not to make the change. A collaborator's comment has an

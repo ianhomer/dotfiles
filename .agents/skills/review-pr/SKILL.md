@@ -21,11 +21,17 @@ PR's files in your own worktree (step 3), even if the branch already has one.
 1. **Pick the PR.** Use the number or URL the user gave. If none, use the PR for
    the current branch (`gh pr view`). If there isn't one, stop and report that.
    Then fetch it with [pr-data.sh](pr-data.sh), which gives the head, the
-   description, the files and what has been said, in one trimmed request:
+   description, the files and what has been said, in one trimmed request. Run
+   it from this skill's base directory (`<skill-dir>`), staying in the repo, and
+   pass the number, not a URL:
 
    ```bash
-   bash .agents/skills/review-pr/pr-data.sh <pr> --new
+   bash <skill-dir>/pr-data.sh <pr> --new
    ```
+
+   If it stops with `too much to fetch`, use `gh api --paginate` on
+   `pulls/<pr>/reviews`, `pulls/<pr>/comments` and `issues/<pr>/comments`
+   instead.
 
    If `lastReview` isn't `null`, the PR already has a review from this skill:
    follow [Re-review](#re-review) instead of the steps below. It says which of
@@ -114,10 +120,13 @@ the last review, not the whole PR again.
    from step 1 has all you need, so don't fetch reviews or comments again.
 
    The findings to check are those `lastReview` left open and those raised
-   since. If one it lists as open isn't in the output, run the script without
-   `--new` to get it. Don't recheck findings it reports as fixed or declined.
-2. **Check those findings and the new commits.** In a worktree of the current
-   head (step 3 above), check each finding against the code, not just the reply
+   since. A finding it reports as fixed or declined is checked again only if its
+   thread is unresolved, or a reply or comment since disputes it. If a finding
+   to check isn't in the output, run the script without `--new` to get it.
+2. **Check those findings and the new commits.** Add a worktree of the current
+   head as in step 3 above, but don't run `gh pr diff`. Steps 4, 5 and 6 still
+   apply to the new commits, including never running `dotme` components. Check
+   each finding against the code, not just the reply
    or the resolved state of its thread. Then diff from the `commit_id` of the
    last review to the current head, and review that diff for new issues,
    including anything it breaks that was fixed earlier. Read other files only as
@@ -130,9 +139,10 @@ the last review, not the whole PR again.
    - `**Re-review: findings remaining**` with the number left, by tag.
 
    The number left is the total across all reviews. Follow with the Verdict,
-   the status of each finding checked in this run (fixed, declined by a human,
-   or still open, with its `file:line` and a line on what it is) and
-   Verification. Then set the `review` status as in step 8.
+   the status of each finding checked in this run (fixed, declined by a human
+   or still open) and Verification. List every finding left open, including
+   those raised in this run, with its `file:line` and a line on what it is, as
+   the next re-review works from this list. Then set the `review` status as in step 8.
 
    A finding is declined by a human when the arguments say the user declined
    it, or when a comment from the implementing agent or a person says a user
@@ -158,5 +168,7 @@ the last review, not the whole PR again.
 - Don't wait for, watch or poll CI checks, on a first review or a re-review.
   They are enforced at merge time, so pending checks don't affect the verdict.
 - Post one review per run, and each finding once. Don't repeat findings
-  already commented on the PR, as listed by `pr-data.sh`.
+  already commented on the PR, as listed by `pr-data.sh`. On a re-review, run
+  it without `--new` before posting a new finding, as `--new` leaves out older
+  ones.
 - Findings are addressed with the `address-findings` skill.

@@ -33,7 +33,7 @@ query($owner:String!,$repo:String!,$pr:Int!){
       files(first:100){ pageInfo{hasNextPage} nodes{ path } }
       reviews(last:100){ pageInfo{hasPreviousPage} nodes{
         databaseId submittedAt authorAssociation author{login}
-        commit{oid} body } }
+        commit{oid committedDate} body } }
       reviewThreads(first:100){ pageInfo{hasNextPage} nodes{
         id isResolved isOutdated path line
         comments(first:50){ pageInfo{hasNextPage} nodes{
@@ -47,7 +47,7 @@ query($owner:String!,$repo:String!,$pr:Int!){
 
 # shellcheck disable=SC2016 # jq variables, not shell
 filter='
-def entry: {createdAt, role: .authorAssociation, author: .author.login, body};
+def entry: {createdAt, author_association: .authorAssociation, author: .author.login, body};
 .data.repository.pullRequest
 | if ([.. | objects | .pageInfo? // empty | .hasNextPage, .hasPreviousPage]
       | any)
@@ -58,6 +58,9 @@ def entry: {createdAt, role: .authorAssociation, author: .author.login, body};
         | . == "OWNER" or . == "MEMBER" or . == "COLLABORATOR")
     | select(.body | test("^\\*\\*(Verdict|Re-review)"))] | last) as $last
 | (env.ONLY_NEW == "1" and $last != null) as $new
+# The reviewed commit, not the post time, so that nothing said while that run
+# was in progress is missed.
+| $last.commit.committedDate as $since
 | {
     state, head: .headRefOid, branch: .headRefName, base: .baseRefName,
     title, body, files: [.files.nodes[].path],
@@ -66,13 +69,14 @@ def entry: {createdAt, role: .authorAssociation, author: .author.login, body};
         + (if $new then {body} else {} end) end),
     reviews: [.reviews.nodes[]
       | select(.body != "")
-      | select(($new | not) or .submittedAt > $last.submittedAt)
-      | {submittedAt, role: .authorAssociation, author: .author.login,
+      | select(($new | not)
+          or (.submittedAt > $since and .databaseId != $last.databaseId))
+      | {submittedAt, author_association: .authorAssociation, author: .author.login,
          commit: .commit.oid, body}],
     threads: [.reviewThreads.nodes[]
       | select(($new | not) or (.isResolved | not)
           or any(.comments.nodes[];
-            .createdAt > $last.submittedAt
+            .createdAt > $since
             or .pullRequestReview.databaseId == $last.databaseId))
       | {id, isResolved, isOutdated, path, line,
          comments: [.comments.nodes[] | {id: .databaseId} + entry]}],
