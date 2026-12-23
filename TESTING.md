@@ -11,102 +11,46 @@ sets up the dotfiles from scratch in an Ubuntu container.
 
 Run from the root of the checkout, with Docker running (`colima start`).
 
-1. Install test packages
-
-   ```bash
-   (cd test && pnpm install --frozen-lockfile)
-   ```
-
+1. Install test packages\
+   `(cd test && pnpm install --frozen-lockfile)`\
    runs in: 10s
-
-2. Lint every file
-
-   ```bash
-   bash test/scripts/lint.sh
-   ```
-
+2. Lint every file\
+   `bash test/scripts/lint.sh`\
    runs in: 10s
-
-3. Test the scripts
-
-   ```bash
-   python3 -m unittest discover -s test/fixtures
-   ```
-
+3. Test the scripts\
+   `python3 -m unittest discover -s test/fixtures`\
    runs in: 20s
-
-4. Run Jest
-
-   ```bash
-   (cd test && pnpm exec jest)
-   ```
-
+4. Run Jest\
+   `(cd test && pnpm exec jest)`\
    runs in: 2s
-
-5. Build the install test image
-
-   ```bash
-   docker build -t local/ubuntu-dotfiles -f test/os/ubuntu/Dockerfile .
-   ```
-
+5. Build the install test image\
+   `docker build -t local/ubuntu-dotfiles -f test/os/ubuntu/Dockerfile .`\
    runs in: 2m
-
-6. Verify the install
-
-   ```bash
-   docker run --rm local/ubuntu-dotfiles bash -c \
-     '. ~/.bash_profile; . ~/.bashrc; ~/dotfiles/bin/dotme verify'
-   ```
-
+6. Verify the install\
+   `docker run --rm local/ubuntu-dotfiles bash -c '. ~/.bash_profile; . ~/.bashrc; ~/dotfiles/bin/dotme verify'`\
    runs in: 10s
 
 ## Selective
 
 Run step 1, then any that match your change.
 
-1. Lint changed files (`--fix` to fix)
-
-   ```bash
-   bash test/scripts/lint.sh --changed
-   ```
-
+1. Lint changed files (`--fix` to fix)\
+   `bash test/scripts/lint.sh --changed`\
    runs in: 1s
-
-2. `bin/` changed: test the scripts
-
-   ```bash
-   python3 -m unittest discover -s test/fixtures
-   ```
-
+2. `bin/` changed: test the scripts\
+   `python3 -m unittest discover -s test/fixtures`\
    runs in: 20s
-
-3. One test file only
-
-   ```bash
-   python3 -m unittest discover -s test/fixtures -p test_clean_brew.py
-   ```
-
+3. One test file only\
+   `python3 -m unittest discover -s test/fixtures -p test_clean_brew.py`\
    runs in: 1s
-
 4. One component. **Changes your machine**, and uses `~/dotfiles`, not a
-   [worktree](#testing-in-a-worktree)
-
-   ```bash
-   dotme-node -f # or dotme-brew, dotme-osx, dotme-test
-   ```
-
+   [worktree](#testing-in-a-worktree)\
+   `dotme-node -f # or dotme-brew, dotme-osx, dotme-test`\
    runs in: 1m
-
-5. `dotfiles/`, stow or shims changed: steps 5 and 6 of [Full](#full)
-
+5. `dotfiles/`, stow or shims changed: steps 5 and 6 of [Full](#full)\
    runs in: 2m
-
-6. `test/` changed: run Jest, after step 1 of [Full](#full)
-
-   ```bash
-   (cd test && pnpm exec jest)
-   ```
-
+6. `test/` changed: run Jest, after step 1 of [Full](#full)\
+   `(cd test && pnpm exec jest)`\
    runs in: 2s
 
 ## Troubleshooting
