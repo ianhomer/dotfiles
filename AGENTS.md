@@ -24,7 +24,7 @@ dotfiles/
 │   └── ...           # Other tool configs
 ├── docs/             # Documentation
 ├── test/             # Test suite and fixtures
-│   ├── fixtures/     # BATS test files
+│   ├── fixtures/     # Script tests
 │   └── os/           # OS-specific installation tests
 ├── start              # Initial installation script
 └── README.md

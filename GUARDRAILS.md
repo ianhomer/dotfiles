@@ -93,7 +93,7 @@ Files that load dependencies outside a manifest:
 
 | File                                                       | Loads                                            | Pinned       |
 | ---------------------------------------------------------- | ------------------------------------------------ | ------------ |
-| `.github/workflows/test.yaml`                              | CI actions, `stow`, `ubuntu-latest` runner       | No (tags)    |
+| `.github/workflows/test.yaml`                              | `stow`, `ubuntu-latest` runner                   | No           |
 | `Dockerfile`                                               | `archlinux` image and packages                   | No           |
 | `test/os/alpine-base/Dockerfile`                           | `alpine` image                                   | No           |
 | `test/os/arch-base/Dockerfile`                             | `archlinux` image and packages                   | No           |
@@ -101,7 +101,6 @@ Files that load dependencies outside a manifest:
 | `test/os/ubuntu/Dockerfile`                                | `ubuntu` image and packages                      | No           |
 | `test/os/ubuntu/install.sh`                                | Packages, Neovim `stable` download, `vader.vim`  | No           |
 | `docs/manual-osx.md`                                       | Manual `brew` installs and a `brew tap`          | No           |
-| `TESTING.md`                                               | BATS tap and packages                            | No           |
 | `bin/dotme-apk`                                            | Alpine packages                                  | OS exception |
 | `bin/dotme-apt`                                            | Ubuntu packages                                  | OS exception |
 | `bin/dotme-pkg`                                            | Termux packages                                  | OS exception |

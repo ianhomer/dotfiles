@@ -32,7 +32,7 @@
     "prettier": "pnpx prettier --check .",
     "prettier:fix": "pnpx prettier --write .",
     "start:ts": "ts-node scratch.ts",
-    "test": "bats -T fixtures"
+    "test": "python3 -m unittest discover -s fixtures"
   },
   "version": "1.0.0",
   "pnpm": {
