@@ -9,3 +9,34 @@ if [[ "$branch" == "main" ]] ; then
   echo "Please create a branch from main before committing"
   exit 1
 fi
+
+#
+# Lint what is being committed. CI runs the same checks
+#
+root=$(git rev-parse --show-toplevel)
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+main_checkout=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
+
+# Markdown formatting
+if printf '%s\n' "$staged" | grep -q '\.md$'; then
+  # Agents and GUI clients may not have node on PATH, so fall back to nvm
+  if ! command -v node >/dev/null; then
+    for bin in "$HOME"/.nvm/versions/node/*/bin; do
+      [ -x "$bin/node" ] && nvm_bin=$bin
+    done
+    [ -n "$nvm_bin" ] && PATH="$PATH:$nvm_bin"
+  fi
+  # A new worktree has no test/node_modules, so use the main checkout's
+  PRETTIER="$root/test/node_modules/.bin/prettier"
+  [ -x "$PRETTIER" ] || PRETTIER="$main_checkout/test/node_modules/.bin/prettier"
+  export PRETTIER
+  if ! bash "$root/test/scripts/lint-md.sh"; then
+    echo "Markdown lint failed. To fix: bash test/scripts/lint-md.sh --write"
+    exit 1
+  fi
+fi
+
+# Shell and fish scripts
+if [ -f "$root/test/scripts/check-scripts.sh" ]; then
+  bash "$root/test/scripts/check-scripts.sh" || exit 1
+fi

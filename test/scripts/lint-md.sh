@@ -10,7 +10,7 @@ case "${1:-}" in
 esac
 
 cd "$(dirname "$0")/../.."
-prettier=test/node_modules/.bin/prettier
+prettier=${PRETTIER:-test/node_modules/.bin/prettier}
 if [ ! -x "$prettier" ]; then
   echo "Run: pnpm --dir test install --frozen-lockfile" >&2
   exit 1
