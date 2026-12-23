@@ -10,15 +10,31 @@ Every change goes through its own branch and pull request. Follow
 [TESTING.md](../../../TESTING.md) before verifying. Asking for a change is
 permission to commit, push and open the PR without asking again.
 
+## One change, one PR
+
+Each PR does one well bounded thing, so it can be reviewed, merged and reverted
+on its own.
+
+- Give every independent change its own branch and PR, even when it arrives in
+  the same conversation or message as another, or while another PR is open.
+- A change is a follow-up, not independent, when it fixes, adjusts or completes
+  what an open PR does. Add it to that PR.
+- If the user says to combine changes, or to split them differently, do that.
+- If it's unclear whether a change is independent, ask.
+- Branch each independent change from `main`. If it needs another unmerged PR,
+  branch from that PR's branch, use it as the `--base`, and say so in the
+  description.
+
 ## Steps
 
 1. **Check the starting point.** Run `git status` and
    `git branch --show-current`.
-   - If the request follows up on an open PR (check with `gh pr view`), stay on
-     or switch to its branch, and add to that PR instead of opening another.
+   - For a follow-up, check the PR is still open (`gh pr view`), then stay on or
+     switch to its branch. If it was merged or closed, start a new branch.
    - If there are uncommitted changes you didn't make, leave them out of the
      commit. Ask if they overlap with the change or block switching branch.
-2. **Create a branch** from the latest `main`, before editing:
+2. **Create a branch** for an independent change from the latest `main`, before
+   editing:
 
    ```bash
    git fetch origin
