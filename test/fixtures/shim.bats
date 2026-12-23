@@ -9,7 +9,7 @@ setup() {
 
 @test "shim : should output correct number of variables" {
   run shim
-  assert_equal ${#lines[@]} 13
+  assert_equal ${#lines[@]} 12
 }
 
 @test "shim : should update without error" {
