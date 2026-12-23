@@ -1,6 +1,6 @@
 ---
 name: review-pr
-description: Review a pull request against this repository's REVIEW.md. Use when the user says "review PR", "review this PR", "review PR 93" or similar, and when the user asks to re-review or check a PR again after findings are addressed. Pass as arguments only the PR number or URL, plus any findings the user has declined and any request by the user to run `dotme` components.
+description: Review a pull request against this repository's REVIEW.md. Use when the user says "review PR", "review this PR", "review PR 93" or similar, and when the user asks to re-review or check a PR again after findings are addressed. Pass as arguments only the PR number or URL (look it up first if the user didn't give one), plus any findings the user has declined and any request by the user to run `dotme` components.
 context: fork
 ---
 
@@ -10,6 +10,11 @@ Review a pull request using the checklist in [REVIEW.md](../../../REVIEW.md).
 
 This runs in a subagent that can't see the conversation or ask the user
 questions. All it has from the conversation is the skill's arguments.
+
+It runs in the background while the main session keeps using the same checkout,
+which is also the live config. Never check out or switch branches there. Its
+branch and files can change during the review, so read and check the PR's files
+in your own worktree (step 3).
 
 ## Steps
 
@@ -21,13 +26,20 @@ questions. All it has from the conversation is the skill's arguments.
 3. **Gather the change.** Note the head first, with
    `gh pr view <pr> --json headRefOid`. This is the reviewed commit. Then run
    `gh pr view <pr>` for the description and `gh pr diff <pr>` for the diff.
-   Don't check out the branch or switch branches unless needed to run a check,
-   and tell the user if you do.
+   Add a worktree of the reviewed commit, outside the repo:
+
+   ```bash
+   git fetch origin pull/<pr>/head
+   mktemp -d # prints <dir>
+   git worktree add --detach <dir> <reviewed-sha>
+   ```
+
+   Remove it with `git worktree remove --force <dir>` once the checks are done.
 4. **Review against all three sections** of `REVIEW.md`: Aligned with Intent,
    Safe, High Quality. For renames and moves, run `git grep` for the old name
-   on the PR branch to find leftovers.
+   in the worktree to find leftovers.
 5. **Run the safe checks** from "Quick checks before approving" that apply to
-   the changed files, for example `bash -n` on changed scripts. Don't run
+   the changed files, in the worktree, for example `bash -n` on changed scripts. Don't run
    `dotme` components or anything that changes the machine unless the arguments
    say the user asked.
    Report anything not run as still to do.
@@ -89,7 +101,8 @@ When the PR already has a review from this skill:
    `commit_id` of the last review to the current head. If that commit is
    unavailable or the branch was rebased or force-pushed since, review the full
    `gh pr diff` instead.
-2. **Check each finding from every earlier review** against the code, not just
+2. **Check each finding from every earlier review** against the code in a
+   worktree of the current head (step 3 above), not just
    the reply or the resolved state of its thread. Then review the new commits
    for new issues.
 3. **Always post a new review** on the current head, as in step 7 above
