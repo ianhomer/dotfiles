@@ -30,7 +30,8 @@ on its own.
 1. **Check the starting point.** Run `git status` and
    `git branch --show-current`.
    - For a follow-up, check the PR is still open (`gh pr view`), then stay on or
-     switch to its branch. If it was merged or closed, start a new branch.
+     switch to its branch and run `git pull --no-rebase` to pick up remote
+     commits. If it was merged or closed, start a new branch.
    - If there are uncommitted changes you didn't make, leave them out of the
      commit. Ask if they overlap with the change or block switching branch.
 2. **Create a branch** for an independent change from the latest `main`, before
@@ -41,7 +42,8 @@ on its own.
    git switch -c <type>/<short-name> --no-track origin/main
    ```
 
-   `<type>` is `fix`, `feat`, `refactor`, `docs` or `chore`.
+   `<type>` is `fix`, `feat`, `refactor`, `docs` or `chore`. If the change needs
+   an unmerged PR, use `origin/<that-branch>` in place of `origin/main`.
 3. **Make the change.** Keep it to what was asked. Mention other problems you
    notice rather than fixing them.
 4. **Verify** as [TESTING.md](../../../TESTING.md) describes for the files
@@ -57,7 +59,8 @@ on its own.
      already pushed. If a push is rejected, merge the remote branch and push
      again.
 7. **Open the PR** with `gh pr create --base main`, using the commit style for
-   the title and the description below. If the branch already has a PR, update
+   the title and the description below. If the change needs an unmerged PR, use
+   its branch as the `--base` instead of `main`. If the branch already has a PR, update
    its description with `gh pr edit` when it no longer matches.
 8. **Report** the PR URL, what changed, what was verified and what wasn't. Don't
    merge.
