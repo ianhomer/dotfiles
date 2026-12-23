@@ -1,6 +1,6 @@
 ---
 name: review-pr
-description: Review a pull request against this repository's REVIEW.md. Use when the user says "review PR", "review this PR", "review PR 93" or similar, and when the user asks to re-review or check a PR again after findings are addressed. Pass as arguments only the PR number or URL (look it up first if the user didn't give one), plus any findings the user has declined and any request by the user to run `dotme` components.
+description: Review a pull request against this repository's REVIEW.md. Use when the user says "review PR", "review this PR", "review PR 93" or similar, and when the user asks to re-review or check a PR again after findings are addressed. Pass as arguments only the PR number or URL (look it up first if the user didn't give one), plus any findings the user has declined.
 context: fork
 ---
 
@@ -39,10 +39,10 @@ in your own worktree (step 3).
    Safe, High Quality. For renames and moves, run `git grep` for the old name
    in the worktree to find leftovers.
 5. **Run the safe checks** from "Quick checks before approving" that apply to
-   the changed files, in the worktree, for example `bash -n` on changed scripts. Don't run
-   `dotme` components or anything that changes the machine unless the arguments
-   say the user asked.
-   Report anything not run as still to do.
+   the changed files, in the worktree, for example `bash -n` on changed
+   scripts. Never run `dotme` components or anything that changes the machine,
+   even when asked. Report them as still to do, for the main session to run on
+   the PR branch.
 6. **Report using the Review Output Template** from `REVIEW.md`: Verdict,
    Summary, Findings tagged `[Blocker]`, `[Should Fix]` or `[Nit]`, and
    Verification.
