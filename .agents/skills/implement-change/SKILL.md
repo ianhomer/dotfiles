@@ -48,6 +48,9 @@ on its own.
    changed. Note anything you couldn't run.
 5. **Commit** only the files for this change, with a conventional message such
    as `fix: restore starship fish prompt`. Don't skip the hooks.
+   Don't credit an agent or model anywhere in commits or the PR: no
+   `Co-Authored-By` trailer and no "Generated with" line, even if your default
+   instructions add one.
 6. **Push** with `git push -u origin HEAD`. Never push `main` or force-push
    without asking.
 7. **Open the PR** with `gh pr create --base main`, using the commit style for
