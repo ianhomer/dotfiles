@@ -1,5 +1,16 @@
 # Troubleshoot
 
+## Commits are not signed
+
+Install GnuPG, then link its config and the git config.
+
+    brew install gnupg pinentry-mac
+    dotme-gpg
+
+This needs your secret key in `~/.gnupg` and `user.signingkey` set in
+`~/.gitconfig`. Linking the git config also turns on the global git hooks, which
+reject pushes of unsigned commits.
+
 ## Known issues
 
 My Mac keyboard got it's ~ character mapped incorrectly I had to reset the
