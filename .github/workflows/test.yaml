@@ -42,8 +42,12 @@ jobs:
         run: |
           sudo apt-get update
           xargs sudo apt-get install -y < config/apt/lint.txt
+      - name: Install node packages
+        # Where corepack finds the pnpm version to use
+        working-directory: ./test
+        run: |
           corepack enable
-          pnpm --dir test install --frozen-lockfile
+          pnpm install --frozen-lockfile
       - name: lint
         run: bash test/scripts/lint.sh
 
