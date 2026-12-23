@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+
+#
+# Set up GPG commit signing
+#
+
+set -e
+
+usage() {
+  cat <<USAGE
+Usage: dotme-gpg [-h]
+
+Set up GPG commit signing. It links the GPG agent config, checks that your
+signing key works and then links the git config, which signs every commit.
+
+First install GnuPG (macOS: brew install gnupg pinentry-mac) and set the key
+
+  git config --global user.signingkey <key-id>
+USAGE
+}
+
+case "${1:-}" in
+  "") ;;
+  -h | --help) usage && exit 0 ;;
+  *) usage && exit 1 ;;
+esac
+
+binDir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+dotfilesDir="${binDir}/../dotfiles"
+. "${binDir}/functions/log.sh"
+
+fail() {
+  log::error "$@"
+  exit 1
+}
+
+# Link a stow package into $HOME, first removing broken links left over from the
+# old ~/.dotfiles install location, which stow would report as conflicts.
+link_package() {
+  local dir=$1 package=$2 file target
+  while IFS= read -r file; do
+    target="${HOME}/${file#./}"
+    if [[ -L $target && ! -e $target && $(readlink "$target") == *.dotfiles/* ]]; then
+      log::info "Removing broken link $target"
+      rm "$target"
+    fi
+  done < <(cd "${dir}/${package}" && find . -type f)
+  stow --no-folding -d "$dir" -t "$HOME" "$package"
+}
+
+for command in gpg gpgconf stow; do
+  command -v "$command" >/dev/null ||
+    fail "$command not found. On macOS: brew install gnupg pinentry-mac stow"
+done
+
+# Read config from $HOME so that the settings of the current repo are ignored
+key=$(git -C "$HOME" config user.signingkey) ||
+  fail "No signing key. Set one: git config --global user.signingkey <key-id>"
+
+gpg --list-secret-keys "$key" >/dev/null 2>&1 ||
+  fail "No secret key found for $key"
+
+mkdir -p -m 700 "${HOME}/.gnupg"
+link_package "${dotfilesDir}/platform/$("${binDir}/get-platform")" gnupg
+gpgconf --kill gpg-agent
+
+if [[ -z ${GPG_TTY:-} && -t 0 ]]; then
+  GPG_TTY=$(tty)
+  export GPG_TTY
+fi
+echo test | gpg --local-user "$key" --clearsign >/dev/null ||
+  fail "Signing with $key failed, so the git config has not been linked"
+
+link_package "$dotfilesDir" git
+
+[[ $(git -C "$HOME" config --type=bool commit.gpgsign) == true ]] ||
+  fail "commit.gpgsign is not on, check: git config --show-origin commit.gpgsign"
+
+log::info "Commits are now signed with $key"
