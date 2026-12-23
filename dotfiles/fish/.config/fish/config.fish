@@ -125,7 +125,6 @@ end
 
 # Created by `pipx` on 2025-06-07 05:31:00
 set PATH $PATH ~/.local/bin
-set PATH $PATH ~/.luarocks/bin
 
 # pnpm
 set -gx PNPM_HOME "/Users/ian/Library/pnpm"
