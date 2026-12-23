@@ -132,7 +132,6 @@ command_inner() {
     [ $DRY -eq 0 ] && dotme-zsh
   fi
   [ $DRY -eq 0 ] && is-dotme-full && is-pc && dotme-node
-  [ $DRY -eq 0 ] && is-dotme-full && is-pc && dotme-nnn
   [ $DRY -eq 0 ] && is-dotme-full && is-pc && dotme-vale
   if is-dotme-full ; then
     [ $DRY -eq 0 ] && dotme-backup
@@ -143,8 +142,6 @@ command_inner() {
     [ $DRY -eq 0 ] && is-pc && dotme-test
   fi
   [ $DRY -eq 0 ] && is-pc && dotme-final
-  # Not using nnn for now
-  # [ $DRY -eq 0 ] && is-pc && dotme-nnn
   command_clean
 }
 
