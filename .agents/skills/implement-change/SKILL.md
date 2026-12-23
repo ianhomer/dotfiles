@@ -91,9 +91,17 @@ only change to make there is bringing `main` up to date (step 2).
    the title and the description below. If the change needs an unmerged PR, use
    its branch as the `--base` instead of `main`. If the branch already has a PR,
    update its description with `gh pr edit` when it no longer matches.
-9. **Start a review** as soon as a new PR is open, with the `review-pr` skill,
-   passing only the PR number. Don't wait for the user to ask. If they asked not
-   to have it reviewed, skip this.
+9. **Start a review** of a new PR, with the `review-pr` skill, passing only the
+   PR number, only once you think the change is done. Each review costs tokens,
+   so don't start one on work you expect to change. It is done when:
+   - everything asked for on this PR is in it, with no further commits planned,
+     including for requests that arrived while you were working
+   - verification has run and nothing it found is left to fix
+   - you aren't waiting on an answer from the user that could change it
+
+   Don't ask whether it's done. If it isn't, start the review when it is. Skip
+   the review if the user asked not to have one.
+
 10. **Report** the PR URL, the worktree path, what changed, what was verified
     and what wasn't, without waiting for the review to finish. Say that the
     review has started, or that the PR still needs one (`review-pr`) before it
