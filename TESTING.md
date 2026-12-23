@@ -15,7 +15,7 @@ Command Line Tools.
 
 1. Install `git`, `stow`, `fish` and `shellcheck` from the
    [Brewfile](config/brew/Brewfile). **Changes your machine**\
-   `make setup-tools`\
+   `dotme-brew -f`\
    runs in: 2m
 2. Install the Node.js in [`.node-version`](dotfiles/node/.node-version) with
    `nvm`, then `pnpm`. **Changes your machine**\

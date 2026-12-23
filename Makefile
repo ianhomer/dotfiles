@@ -1,14 +1,11 @@
 # Commands for testing this repository, described in TESTING.md
-.PHONY: help setup-tools setup-pnpm setup docker test lint lint-changed \
-	lint-fix test-scripts test-script test-js test-install component
+.PHONY: help setup-pnpm setup docker test lint lint-changed lint-fix \
+	test-scripts test-script test-js test-install component
 
 IMAGE = local/ubuntu-dotfiles
 
 help: ## List the commands
 	@awk -F ':.*## ' '/^[a-z-]+:.*## / {printf "%-14s %s\n", $$1, $$2}' Makefile
-
-setup-tools: ## Install the Brewfile tools (changes your machine)
-	bin/dotme-brew -f
 
 setup-pnpm: ## Install the pinned pnpm (changes your machine)
 	npm add -g "$$(node -p 'require("./test/package.json").packageManager')"
