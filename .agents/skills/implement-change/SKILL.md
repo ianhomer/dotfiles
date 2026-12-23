@@ -1,0 +1,73 @@
+---
+name: implement-change
+description: Make a change to this repository on a new branch and open a pull request. Use whenever the user asks for a fix, feature, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, even if they don't mention a branch or PR. Not for questions, reviews (review-pr) or review comments (address-findings).
+---
+
+# Implement Change
+
+Every change goes through its own branch and pull request. Follow
+[AGENTS.md](../../../AGENTS.md) and [REVIEW.md](../../../REVIEW.md), and read
+[TESTING.md](../../../TESTING.md) before verifying. Asking for a change is
+permission to commit, push and open the PR without asking again.
+
+## Steps
+
+1. **Check the starting point.** Run `git status` and
+   `git branch --show-current`.
+   - If the request follows up on an open PR (check with `gh pr view`), stay on
+     or switch to its branch, and add to that PR instead of opening another.
+   - If there are uncommitted changes you didn't make, leave them out of the
+     commit. Ask if they overlap with the change or block switching branch.
+2. **Create a branch** from the latest `main`, before editing:
+
+   ```bash
+   git fetch origin
+   git switch -c <type>/<short-name> --no-track origin/main
+   ```
+
+   `<type>` is `fix`, `feat`, `refactor`, `docs` or `chore`.
+3. **Make the change.** Keep it to what was asked. Mention other problems you
+   notice rather than fixing them.
+4. **Verify** as [TESTING.md](../../../TESTING.md) describes for the files
+   changed. Note anything you couldn't run.
+5. **Commit** only the files for this change, with a conventional message such
+   as `fix: restore starship fish prompt`. Don't skip the hooks.
+6. **Push** with `git push -u origin HEAD`. Never push `main` or force-push
+   without asking.
+7. **Open the PR** with `gh pr create --base main`, using the commit style for
+   the title and the description below. If the branch already has a PR, update
+   its description with `gh pr edit` when it no longer matches.
+8. **Report** the PR URL, what changed, what was verified and what wasn't. Don't
+   merge.
+
+## PR description
+
+Write for someone who hasn't seen the conversation. Use plain words and short
+sentences, and leave out sections with nothing to say.
+
+```markdown
+## Why
+
+The problem or request, in one to three sentences.
+
+## What
+
+- One bullet per change, saying what is different now.
+
+## Testing
+
+- What was run and the result.
+- What was not run.
+
+## Notes
+
+Anything needed on an existing machine (commands to run), and any risks.
+```
+
+Don't paste the diff, list every file or claim a check that wasn't run.
+
+## Working copy
+
+Files here are symlinked into `$HOME`, so switching branch changes the live
+config. Stay on the new branch after opening the PR, and tell the user which
+branch is checked out.
