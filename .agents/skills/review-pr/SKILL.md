@@ -14,7 +14,7 @@ questions. All it has from the conversation is the skill's arguments.
 It runs in the background while other sessions use the main checkout, which is
 also the live config, and other worktrees. Never check out or switch branches in
 any of them. Their files can change during the review, so read and check the
-PR's files in your own worktree (step 3), even if the branch already has one.
+PR's files in your own worktree (step 1), even if the branch already has one.
 
 Only an open PR is reviewed, first time or again. If `pr-setup.sh` (step 1) says
 the PR isn't `OPEN`, stop: don't post anything or set the `review` status.
@@ -40,13 +40,21 @@ Report that the PR is merged or closed.
    this skill: follow [Re-review](#re-review) instead of the steps below. It
    says which of them still apply.
 
-   If the script fails with `too much to fetch`, do its work by hand. Get the PR
-   with `gh pr view <pr> --json state,headRefOid,title,body` and its files with
-   `gh api --paginate repos/{owner}/{repo}/pulls/<pr>/files -q '.[].filename'`.
-   Page the reviews, threads and comments with `gh api graphql --paginate`, one
-   query for each, asking for the fields `pr-data.sh` does, which include thread
-   ids and resolved state. Then add a worktree of the head outside the repo, and
-   get the diff with `gh pr diff <pr>`.
+   If the script fails with `too much to fetch`, do its work by hand:
+   - Get the PR with
+     `gh pr view <pr> --json state,headRefOid,baseRefName,title,body` and its
+     files with
+     `gh api --paginate repos/{owner}/{repo}/pulls/<pr>/files -q '.[].filename'`.
+     Stop if it isn't `OPEN`.
+   - Page the reviews, threads and comments with `gh api graphql --paginate`,
+     one query for each, asking for the fields `pr-data.sh` does, which include
+     thread ids and resolved state.
+   - Run `git fetch origin <base> main pull/<pr>/head`, then add a worktree of
+     the head outside the repo with `git worktree add --detach`.
+   - Read `REVIEW.md` with `git show origin/main:REVIEW.md`.
+   - Diff with `git diff origin/<base>...<head>`. On a re-review, diff with
+     `git diff <last-reviewed-commit> <head>`, unless that commit is unavailable
+     or the branch was rebased.
 
 2. **Read the guide.** `REVIEW.md` is at the end of the output. `AGENTS.md` is
    already in your context, so don't read it again.
@@ -108,7 +116,7 @@ Report that the PR is merged or closed.
      comment.
    - `failure` otherwise.
    - Never set it on a commit you didn't review. If the head has moved since
-     step 3, still use the reviewed commit and tell the user the new commits
+     step 1, still use the reviewed commit and tell the user the new commits
      need a re-review.
 
 ## Re-review

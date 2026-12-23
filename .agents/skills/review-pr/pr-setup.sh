@@ -22,24 +22,18 @@ case "$pr" in
   '' | *[!0-9]*) usage >&2 && exit 1 ;;
 esac
 
-state=$(gh pr view "$pr" --json state --jq .state)
+# One request, so that the data, worktree and diff are all of the same commit
+out=$(WITH_REFS=1 bash "$(dirname "$0")/pr-data.sh" "$pr" --new)
+read -r state head base last <<<"${out%%$'\n'*}"
 if [ "$state" != "OPEN" ]; then
   echo "PR $pr is $state, not OPEN. Nothing to review."
   exit 0
 fi
 
 echo "== PR data"
-bash "$(dirname "$0")/pr-data.sh" "$pr" --new
+echo "${out#*$'\n'}"
 
-head=$(gh pr view "$pr" --json headRefOid --jq .headRefOid)
-# The commit of the last review from this skill, matching pr-data.sh
-last=$(gh api --paginate "repos/{owner}/{repo}/pulls/$pr/reviews" --jq '.[]
-  | select(.author_association
-      | . == "OWNER" or . == "MEMBER" or . == "COLLABORATOR")
-  | select(.body | test("^\\*\\*(Verdict|Re-review)"))
-  | .commit_id' | tail -n 1)
-
-git fetch -q origin main "pull/$pr/head"
+git fetch -q origin "$base" main "pull/$pr/head"
 dir=$(mktemp -d)
 git worktree add -q --detach "$dir/wt" "$head" >&2
 
@@ -51,7 +45,7 @@ then
   git diff "$last" "$head" >"$dir/pr.diff"
 else
   since="of the whole PR"
-  gh pr diff "$pr" >"$dir/pr.diff"
+  git diff "origin/$base...$head" >"$dir/pr.diff"
 fi
 
 echo

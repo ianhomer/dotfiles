@@ -10,6 +10,9 @@ Usage: pr-data.sh <pr-number> [--new]
   --new  If the PR has a review from review-pr, print only what a re-review
          needs: unresolved threads, threads from or commented on since that
          review, and later review bodies. PR comments are all printed.
+
+With WITH_REFS=1 in the environment, the JSON follows a first line of
+"<state> <head> <base> <commit of the last review, if any>".
 USAGE
 }
 
@@ -61,7 +64,10 @@ def entry: {createdAt, author_association: .authorAssociation, author: .author.l
 # The reviewed commit, not the post time, so that nothing said while that run
 # was in progress is missed.
 | $last.commit.committedDate as $since
-| {
+| (if env.WITH_REFS == "1" then
+    [.state, .headRefOid, .baseRefName, $last.commit.oid // ""] | join(" ")
+  else empty end),
+  {
     state, head: .headRefOid, branch: .headRefName, base: .baseRefName,
     title, body, files: [.files.nodes[].path],
     lastReview: (if $last == null then null else
