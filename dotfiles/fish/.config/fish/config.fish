@@ -26,13 +26,6 @@ if status --is-login
     set -gx JENV_SHELL fish
     set -gx JENV_LOADED 1
 
-    #
-    # rbenv set up
-    #
-    # equivalent of source (rbenv init -|psub) with functions and completions
-    # dotfiled
-    set -gx RBENV_SHELL fish
-
     set -g SHELL (which fish)
 
     # Use fd for fzf by default
