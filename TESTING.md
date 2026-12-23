@@ -26,7 +26,7 @@ Command Line Tools.
    `make setup`\
    runs in: 10s
 4. For the install test, install Docker and start it, for example with Colima\
-   `make docker`\
+   `colima start`\
    runs in: 30s
 
 ## Full

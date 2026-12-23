@@ -1,6 +1,6 @@
 # Commands for testing this repository, described in TESTING.md
-.PHONY: help setup-pnpm setup docker test lint lint-changed lint-fix \
-	test-scripts test-script test-js test-install component
+.PHONY: help setup-pnpm setup test lint lint-changed lint-fix test-scripts \
+	test-script test-js test-install component
 
 IMAGE = local/ubuntu-dotfiles
 
@@ -12,9 +12,6 @@ setup-pnpm: ## Install the pinned pnpm (changes your machine)
 
 setup: ## Install the test packages
 	cd test && pnpm install --frozen-lockfile
-
-docker: ## Start Docker with Colima
-	colima start
 
 test: lint test-scripts test-js test-install ## Run the full test
 
