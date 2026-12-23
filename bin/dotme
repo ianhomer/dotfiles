@@ -117,7 +117,6 @@ command_inner() {
   if is-dotme-full ; then
     [ $DRY -eq 0 ] && is-pc && dotme-notes
     [ $DRY -eq 0 ] && is-pc && dotme-pip
-    [ $DRY -eq 0 ] && is-pc && dotme-gem
     [ $DRY -eq 0 ] && is-pc && dotme-lua
   fi
   if is-dotme-full ; then
@@ -295,7 +294,6 @@ brew
 jenv
 fish
 fisher
-gem
 git
 gitme
 node
