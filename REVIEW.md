@@ -74,11 +74,11 @@ relies on?
 - **Pinned versions & dependencies:**
   - Dependencies are pinned and listed as required by
     [GUARDRAILS.md](GUARDRAILS.md#g1-dependencies-are-pinned-and-listed-in-one-place).
-    Its known gaps are not precedent.
+    Its exclusions are not precedent.
   - Homebrew changes go in `config/brew/Brewfile`, with no hardcoded app
     versions in paths or names.
-  - Ranges in `config/node/global.txt` are deliberate. Don't update them with
-    `--latest`.
+  - Existing ranges in `config/node/global.txt` are excluded until a follow-up
+    PR, and new entries use an exact version. Don't update them with `--latest`.
   - In `test/`, held-back packages and overrides (`glob`, `typescript`) are
     respected.
   - New dependencies are justified and maintained.
