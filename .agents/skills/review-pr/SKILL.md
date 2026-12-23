@@ -36,10 +36,10 @@ is merged or closed.
 
    If it stops with `too much to fetch`, it prints nothing. Get the PR with
    `gh pr view <pr> --json state,headRefOid,title,body` and its files with
-   `gh api --paginate repos/{owner}/{repo}/pulls/<pr>/files`. Page the reviews,
-   threads and comments with `gh api graphql --paginate`, one query for each,
-   asking for the fields `pr-data.sh` does, which include thread ids and
-   resolved state.
+   `gh api --paginate repos/{owner}/{repo}/pulls/<pr>/files -q '.[].filename'`.
+   Page the reviews, threads and comments with `gh api graphql --paginate`, one
+   query for each, asking for the fields `pr-data.sh` does, which include thread
+   ids and resolved state.
 
    If `lastReview` isn't `null`, the PR already has a review from this skill:
    follow [Re-review](#re-review) instead of the steps below. It says which of
