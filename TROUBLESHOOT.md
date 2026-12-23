@@ -32,10 +32,6 @@ Execute
 
     brew cask install keycastr
 
-To debug key presses into kitty terminal
-
-    kitty --debug-keyboard
-
 ## Reset Alfred Preferences
 
 To change Alfred to use local preferences, not synced one :
