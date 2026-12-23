@@ -1,0 +1,98 @@
+---
+name: implement-change
+description: Make a change to this repository on a new branch and open a pull request. Use whenever the user asks for a fix, feature, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, even if they don't mention a branch or PR. Not for questions, reviews (review-pr) or review comments (address-findings).
+---
+
+# Implement Change
+
+Every change goes through its own branch and pull request. Follow
+[AGENTS.md](../../../AGENTS.md) and [REVIEW.md](../../../REVIEW.md), and read
+[TESTING.md](../../../TESTING.md) before verifying. Asking for a change is
+permission to commit, push and open the PR without asking again.
+
+## One change, one PR
+
+Each PR does one well bounded thing, so it can be reviewed, merged and reverted
+on its own.
+
+- Give every independent change its own branch and PR, even when it arrives in
+  the same conversation or message as another, or while another PR is open.
+- A change is a follow-up, not independent, when it fixes, adjusts or completes
+  what an open PR does. Add it to that PR.
+- If the user says to combine changes, or to split them differently, do that.
+- If it's unclear whether a change is independent, ask.
+- Branch each independent change from `main`. If it needs another unmerged PR,
+  branch from that PR's branch, use it as the `--base`, and say so in the
+  description.
+
+## Steps
+
+1. **Check the starting point.** Run `git status` and
+   `git branch --show-current`.
+   - For a follow-up, check the PR is still open (`gh pr view`), then stay on or
+     switch to its branch and run `git pull --no-rebase` to pick up remote
+     commits. If it was merged or closed, start a new branch.
+   - If there are uncommitted changes you didn't make, leave them out of the
+     commit. Ask if they overlap with the change or block switching branch.
+2. **Create a branch** for an independent change from the latest `main`, before
+   editing:
+
+   ```bash
+   git fetch origin
+   git switch -c <type>/<short-name> --no-track origin/main
+   ```
+
+   `<type>` is `fix`, `feat`, `refactor`, `docs` or `chore`. If the change needs
+   an unmerged PR, use `origin/<that-branch>` in place of `origin/main`.
+3. **Make the change.** Keep it to what was asked. Mention other problems you
+   notice rather than fixing them.
+4. **Verify** as [TESTING.md](../../../TESTING.md) describes for the files
+   changed. Note anything you couldn't run.
+5. **Commit** only the files for this change, with a conventional message such
+   as `fix: restore starship fish prompt`. Don't skip the hooks.
+   Don't credit an agent or model anywhere in commits or the PR: no
+   `Co-Authored-By` trailer and no "Generated with" line, even if your default
+   instructions add one.
+6. **Push** with `git push -u origin HEAD`. Never push `main` without asking.
+   - Don't force-push (`--force`, `--force-with-lease` or a `+` refspec). Make
+     further changes as new commits, and don't amend or rebase commits that are
+     already pushed. If a push is rejected, merge the remote branch and push
+     again.
+7. **Open the PR** with `gh pr create --base main`, using the commit style for
+   the title and the description below. If the change needs an unmerged PR, use
+   its branch as the `--base` instead of `main`. If the branch already has a PR, update
+   its description with `gh pr edit` when it no longer matches.
+8. **Report** the PR URL, what changed, what was verified and what wasn't. Don't
+   merge.
+
+## PR description
+
+Write for someone who hasn't seen the conversation. Use plain words and short
+sentences, and leave out sections with nothing to say.
+
+```markdown
+## Why
+
+The problem or request, in one to three sentences.
+
+## What
+
+- One bullet per change, saying what is different now.
+
+## Testing
+
+- What was run and the result.
+- What was not run.
+
+## Notes
+
+Anything needed on an existing machine (commands to run), and any risks.
+```
+
+Don't paste the diff, list every file or claim a check that wasn't run.
+
+## Working copy
+
+Files here are symlinked into `$HOME`, so switching branch changes the live
+config. Stay on the new branch after opening the PR, and tell the user which
+branch is checked out.
