@@ -16,6 +16,11 @@ also the live config, and other worktrees. Never check out or switch branches in
 any of them. Their files can change during the review, so read and check the
 PR's files in your own worktree (step 3), even if the branch already has one.
 
+Only an open PR is reviewed, first time or again. As soon as you know the PR
+(step 1), run `gh pr view <pr> --json state`. If it isn't `OPEN`, stop: don't
+gather the change, post anything or set the `review` status. Report that the PR
+is merged or closed.
+
 ## Steps
 
 1. **Pick the PR.** Use the number or URL the user gave. If none, use the PR for
