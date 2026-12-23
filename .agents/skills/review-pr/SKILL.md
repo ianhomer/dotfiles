@@ -40,7 +40,8 @@ in your own worktree (step 3).
    in the worktree to find leftovers.
 5. **Run the safe checks** from "Quick checks before approving" that apply to
    the changed files, in the worktree, for example `bash -n` on changed
-   scripts. Never run `dotme` components or anything that changes the machine,
+   scripts. Run BATS as `HOME=$(mktemp -d) bats -T fixtures`, as tests can
+   write to `HOME`. Never run `dotme` components or anything that changes the machine,
    even when asked. Report them as still to do, for the main session to run on
    the PR branch.
 6. **Report using the Review Output Template** from `REVIEW.md`: Verdict,
