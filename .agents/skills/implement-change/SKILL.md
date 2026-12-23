@@ -121,9 +121,14 @@ The problem or request, in one to three sentences.
 - What was run and the result.
 - What was not run.
 
+## Manual steps
+
+Commands the user needs to run themselves, such as cleaning up an existing
+machine, in a `bash` block with a line on when and why.
+
 ## Notes
 
-Anything needed on an existing machine (commands to run), and any risks.
+Anything else to know, such as risks.
 ```
 
 Don't paste the diff, list every file or claim a check that wasn't run.
