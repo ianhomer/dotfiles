@@ -87,6 +87,7 @@ exception above covers unpinned installs, not upgrades):
 | `bin/dotme-brew`   | `brew upgrade`                       |
 | `bin/dotme-node`   | `pnpm self-update` and global update |
 | `bin/dotme-pacman` | `pacman -Syu`                        |
+| `bin/dotme-rust`   | `rustup -q update`                   |
 | `bin/dotme-test`   | `pnpm update --latest` in `test/`    |
 
 Files that load dependencies outside a manifest:
