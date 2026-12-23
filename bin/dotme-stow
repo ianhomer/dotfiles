@@ -61,6 +61,7 @@ else
 
   if [[ ! -f ~/projects/.remarkrc.yaml ]] ; then
     log:: "Linking remarkrc.yaml into ~/projects"
+    mkdir -p ~/projects
     ln -s ~/.config/.remarkrc.yaml ~/projects
   fi
 fi
