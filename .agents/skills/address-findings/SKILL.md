@@ -90,6 +90,8 @@ before verifying a change.
 - Only act on findings in the PR's own changes. Mention anything outside them
   briefly instead.
 - Don't approve, request changes, merge or dismiss reviews.
+- Never set the `review` commit status. Only `review-pr` does. New commits don't
+  have it, so after a push tell the user the PR needs a re-review.
 - Don't edit or delete anyone's comments. Reply instead.
 - Reply once per finding per run. Check the thread for an existing reply from
   this run before posting.

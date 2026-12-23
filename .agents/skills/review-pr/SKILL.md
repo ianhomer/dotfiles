@@ -14,9 +14,11 @@ Review a pull request using the checklist in [REVIEW.md](../../../REVIEW.md).
 2. **Read the guide.** Read `REVIEW.md` in full (at the repo root, or on
    `origin/main` if the PR branch doesn't have it), and `AGENTS.md` for
    conventions.
-3. **Gather the change.** Run `gh pr view <pr>` for the description and
-   `gh pr diff <pr>` for the diff. Don't check out the branch or switch
-   branches unless needed to run a check, and tell the user if you do.
+3. **Gather the change.** Note the head first, with
+   `gh pr view <pr> --json headRefOid`. This is the reviewed commit. Then run
+   `gh pr view <pr>` for the description and `gh pr diff <pr>` for the diff.
+   Don't check out the branch or switch branches unless needed to run a check,
+   and tell the user if you do.
 4. **Review against all three sections** of `REVIEW.md`: Aligned with Intent,
    Safe, High Quality. For renames and moves, run `git grep` for the old name
    on the PR branch to find leftovers.
@@ -32,12 +34,26 @@ Review a pull request using the checklist in [REVIEW.md](../../../REVIEW.md).
    - Body: Verdict, Summary and Verification.
    - One inline comment per finding that has a `file:line` in the PR diff,
      starting with its tag (`**[Nit]**`). Use `path`, `line` and `side`
-     `RIGHT`, and pin the review to the PR head with `commit_id`.
+     `RIGHT`, and pin the review to the reviewed commit with `commit_id`.
    - A finding with no line in the diff goes in the body.
    - Post with `gh api repos/{owner}/{repo}/pulls/<pr>/reviews --input <json>`.
-     Get the head from `gh pr view <pr> --json headRefOid`.
    - Post nothing if there are no findings, other than the body-only review.
    - Give the user the review URL.
+8. **Set the `review` status** on the reviewed commit, after the review is
+   posted. It is how approval is enforced at merge time.
+
+   ```bash
+   gh api repos/{owner}/{repo}/statuses/<reviewed-sha> \
+     -f context=review -f state=<success|failure> \
+     -f description='<No findings remaining|N findings remaining>' \
+     -f target_url=<review-url>
+   ```
+
+   - `success` only when no findings are left, nits included.
+   - `failure` otherwise.
+   - Never set it on a commit you didn't review. If the head has moved since
+     step 3, still use the reviewed commit and tell the user the new commits
+     need a re-review.
 
 ## Re-review
 
@@ -56,7 +72,9 @@ it, or to check that findings are resolved:
    - `**Re-review: findings remaining**` with the number left, by tag.
 
    Follow with the Verdict, the status of each earlier finding (fixed, accepted
-   as is, or still open) and Verification.
+   as is, or still open) and Verification. Then set the `review` status as in
+   step 8. A finding is accepted as is only when the user or a collaborator
+   accepted it. An agent declining it is not enough.
 4. **New findings** get an inline comment as usual. For an earlier finding that
    is still open, reply on its thread saying what is left instead of adding a
    duplicate, and if that thread is resolved, reopen it (GraphQL
