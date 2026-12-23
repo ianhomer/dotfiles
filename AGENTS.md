@@ -66,7 +66,6 @@ including verifying a change.
 - `dotme` - Main administration command
 - `dotme-start` - Bootstrap script
 - `dotme-brew` - Homebrew package management
-- `dotme-apps` - Application installation
 - `backup-me` - Backup script
 - Various utility functions in `bin/functions/`
 
