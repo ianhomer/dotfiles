@@ -11,32 +11,33 @@ if [[ "$branch" == "main" ]] ; then
 fi
 
 #
-# Lint what is being committed. CI runs the same checks
+# Lint what is being committed, not what is in the working tree. CI runs the
+# same checks
 #
-root=$(git rev-parse --show-toplevel)
-staged=$(git diff --cached --name-only --diff-filter=ACMR)
+git_dir=$(git rev-parse --absolute-git-dir)
+# Git can give a relative path, which would break once the directory changes
+index=$(git rev-parse --path-format=absolute --git-path index)
+# The main checkout's lint script, as a branch may have an older one
 main_checkout=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
 
-# Markdown formatting
-if printf '%s\n' "$staged" | grep -q '\.md$'; then
-  # Agents and GUI clients may not have node on PATH, so fall back to nvm
-  if ! command -v node >/dev/null; then
-    for bin in "$HOME"/.nvm/versions/node/*/bin; do
-      [ -x "$bin/node" ] && nvm_bin=$bin
-    done
-    [ -n "$nvm_bin" ] && PATH="$PATH:$nvm_bin"
-  fi
-  # A new worktree has no test/node_modules, so use the main checkout's
-  PRETTIER="$root/test/node_modules/.bin/prettier"
-  [ -x "$PRETTIER" ] || PRETTIER="$main_checkout/test/node_modules/.bin/prettier"
-  export PRETTIER
-  if ! bash "$root/test/scripts/lint-md.sh"; then
-    echo "Markdown lint failed. To fix: bash test/scripts/lint-md.sh --write"
-    exit 1
-  fi
-fi
+staged=$(mktemp -d)
+trap 'rm -rf "$staged"' EXIT
+git checkout-index -a --prefix="$staged/"
 
-# Shell and fish scripts
-if [ -f "$root/test/scripts/check-scripts.sh" ]; then
-  bash "$root/test/scripts/check-scripts.sh" || exit 1
-fi
+(
+  cd "$staged"
+  export GIT_DIR="$git_dir" GIT_WORK_TREE="$staged" GIT_INDEX_FILE="$index"
+
+  if [ -n "$(git diff --cached --name-only --diff-filter=ACMR -- '*.md')" ]; then
+    if ! bash "$main_checkout/test/scripts/lint-md.sh"; then
+      echo "Markdown lint failed. To fix, then stage the changes:"
+      echo "  bash $main_checkout/test/scripts/lint-md.sh --write"
+      exit 1
+    fi
+  fi
+
+  # Shell and fish scripts
+  if [ -f test/scripts/check-scripts.sh ]; then
+    bash test/scripts/check-scripts.sh || exit 1
+  fi
+)

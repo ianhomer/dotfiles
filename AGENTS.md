@@ -107,8 +107,8 @@ MY_NOTES=my-notes
 ## Pre-commit Hooks
 
 The repository has pre-commit and pre-push hooks in `.hooks/`, installed by
-`dotme hooks`. They block commits and pushes on `main`, and the pre-commit hook
-lints what is being committed. Fix what it reports, don't skip it.
+`dotme-hooks -f`. They block commits and pushes on `main`, and the pre-commit
+hook lints what is being committed. Fix what it reports, don't skip it.
 
 ## Environment Notes
 
