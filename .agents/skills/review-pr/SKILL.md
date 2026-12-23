@@ -102,12 +102,14 @@ it, or to check that findings are resolved:
    the status of each earlier finding (fixed, declined by a human, or still
    open) and Verification. Then set the `review` status as in step 8.
 
-   A finding is declined by a human only when the arguments say the user
-   declined it, or a comment starts with `**Declined by a human:**`. That
+   A finding is declined by a human when the arguments say the user declined
+   it, or when a comment from the implementing agent or a person says a user
+   explicitly declined it, for example one starting
+   `**Declined by a human:**`. Trust that statement without further proof. The
    comment is a reply to the finding or, if it has no thread, a PR comment that
    names it. Its `author_association` must be `OWNER`, `MEMBER` or
-   `COLLABORATOR`. Any other comment that declines it, or a resolved thread,
-   leaves it open.
+   `COLLABORATOR`. A comment that declines it without saying a user did, or a
+   resolved thread, leaves it open.
 4. **New findings** each get their own comment, as in step 7. For an earlier
    finding that is still open, reply on its thread saying what is left instead
    of adding a duplicate, and if that thread is resolved, reopen it (GraphQL
