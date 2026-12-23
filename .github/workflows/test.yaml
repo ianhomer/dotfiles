@@ -13,7 +13,7 @@ jobs:
       - name: Install stow
         run: sudo apt-get install -y stow
       - name: tests
-        run: python3 -m unittest discover -s test/fixtures -v
+        run: make test-scripts ARGS=-v
 
   test-dotme:
     runs-on: ubuntu-latest
@@ -47,10 +47,9 @@ jobs:
           sudo apt-get update
           xargs sudo apt-get install -y < config/apt/lint.txt
       - name: Install node packages
-        working-directory: ./test
-        run: pnpm install --frozen-lockfile
+        run: make setup
       - name: lint
-        run: bash test/scripts/lint.sh
+        run: make lint
 
   # The one check to require before merging. Add new jobs to "needs".
   test:
