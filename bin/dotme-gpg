@@ -53,7 +53,8 @@ for command in gpg gpgconf stow; do
     fail "$command not found. On macOS: brew install gnupg pinentry-mac stow"
 done
 
-key=$(git config user.signingkey) ||
+# Read config from $HOME so that the settings of the current repo are ignored
+key=$(git -C "$HOME" config user.signingkey) ||
   fail "No signing key. Set one: git config --global user.signingkey <key-id>"
 
 gpg --list-secret-keys "$key" >/dev/null 2>&1 ||
@@ -63,14 +64,16 @@ mkdir -p -m 700 "${HOME}/.gnupg"
 link_package "${dotfilesDir}/platform/$("${binDir}/get-platform")" gnupg
 gpgconf --kill gpg-agent
 
-GPG_TTY=${GPG_TTY:-$(tty || true)}
-export GPG_TTY
+if [[ -z ${GPG_TTY:-} && -t 0 ]]; then
+  GPG_TTY=$(tty)
+  export GPG_TTY
+fi
 echo test | gpg --local-user "$key" --clearsign >/dev/null ||
   fail "Signing with $key failed, so the git config has not been linked"
 
 link_package "$dotfilesDir" git
 
-[[ $(git config --type=bool commit.gpgsign) == true ]] ||
+[[ $(git -C "$HOME" config --type=bool commit.gpgsign) == true ]] ||
   fail "commit.gpgsign is not on, check: git config --show-origin commit.gpgsign"
 
 log::info "Commits are now signed with $key"
