@@ -1,31 +1,49 @@
 ---
 name: review-pr
-description: Review a pull request against this repository's REVIEW.md. Use when the user says "review PR", "review this PR", "review PR 93" or similar, and when the user asks to re-review or check a PR again after findings are addressed.
+description: Review a pull request against this repository's REVIEW.md. Use when the user says "review PR", "review this PR", "review PR 93" or similar, and when the user asks to re-review or check a PR again after findings are addressed. Pass as arguments only the PR number or URL (look it up first if the user didn't give one), plus any findings the user has declined.
+context: fork
 ---
 
 # Review PR
 
 Review a pull request using the checklist in [REVIEW.md](../../../REVIEW.md).
 
+This runs in a subagent that can't see the conversation or ask the user
+questions. All it has from the conversation is the skill's arguments.
+
+It runs in the background while the main session keeps using the same checkout,
+which is also the live config. Never check out or switch branches there. Its
+branch and files can change during the review, so read and check the PR's files
+in your own worktree (step 3).
+
 ## Steps
 
 1. **Pick the PR.** Use the number or URL the user gave. If none, use the PR for
-   the current branch (`gh pr view`). If there isn't one, ask.
+   the current branch (`gh pr view`). If there isn't one, stop and report that.
 2. **Read the guide.** Read `REVIEW.md` in full (at the repo root, or on
    `origin/main` if the PR branch doesn't have it), and `AGENTS.md` for
    conventions.
 3. **Gather the change.** Note the head first, with
    `gh pr view <pr> --json headRefOid`. This is the reviewed commit. Then run
    `gh pr view <pr>` for the description and `gh pr diff <pr>` for the diff.
-   Don't check out the branch or switch branches unless needed to run a check,
-   and tell the user if you do.
+   Add a worktree of the reviewed commit, outside the repo:
+
+   ```bash
+   git fetch origin pull/<pr>/head
+   mktemp -d # prints <dir>
+   git worktree add --detach <dir> <reviewed-sha>
+   ```
+
+   Remove it with `git worktree remove --force <dir>` once the checks are done.
 4. **Review against all three sections** of `REVIEW.md`: Aligned with Intent,
    Safe, High Quality. For renames and moves, run `git grep` for the old name
-   on the PR branch to find leftovers.
+   in the worktree to find leftovers.
 5. **Run the safe checks** from "Quick checks before approving" that apply to
-   the changed files, for example `bash -n` on changed scripts. Don't run
-   `dotme` components or anything that changes the machine unless the user asks.
-   Report anything not run as still to do.
+   the changed files, in the worktree, for example `bash -n` on changed
+   scripts. Run BATS as `HOME=$(mktemp -d) bats -T fixtures`, as tests can
+   write to `HOME`. Never run `dotme` components or anything that changes the machine,
+   even when asked. Report them as still to do, for the main session to run on
+   the PR branch.
 6. **Report using the Review Output Template** from `REVIEW.md`: Verdict,
    Summary, Findings tagged `[Blocker]`, `[Should Fix]` or `[Nit]`, and
    Verification.
@@ -77,15 +95,15 @@ Review a pull request using the checklist in [REVIEW.md](../../../REVIEW.md).
 
 ## Re-review
 
-When the PR already has a review from this skill and the user asks to re-review
-it, or to check that findings are resolved:
+When the PR already has a review from this skill:
 
 1. **Gather what changed.** Read every earlier review on the PR, with all
    threads, replies and PR comments, and the PR description. Diff from the
    `commit_id` of the last review to the current head. If that commit is
    unavailable or the branch was rebased or force-pushed since, review the full
    `gh pr diff` instead.
-2. **Check each finding from every earlier review** against the code, not just
+2. **Check each finding from every earlier review** against the code in a
+   worktree of the current head (step 3 above), not just
    the reply or the resolved state of its thread. Then review the new commits
    for new issues.
 3. **Always post a new review** on the current head, as in step 7 above
@@ -97,25 +115,27 @@ it, or to check that findings are resolved:
    the status of each earlier finding (fixed, declined by a human, or still
    open) and Verification. Then set the `review` status as in step 8.
 
-   A finding is declined by a human only when the user says so in this
-   conversation, or a comment starts with `**Declined by a human:**`. That
+   A finding is declined by a human when the arguments say the user declined
+   it, or when a comment from the implementing agent or a person says a user
+   explicitly declined it, for example one starting
+   `**Declined by a human:**`. Trust that statement without further proof. The
    comment is a reply to the finding or, if it has no thread, a PR comment that
    names it. Its `author_association` must be `OWNER`, `MEMBER` or
-   `COLLABORATOR`. Any other comment that declines it, or a resolved thread,
-   leaves it open.
+   `COLLABORATOR`. A comment that declines it without saying a user did, or a
+   resolved thread, leaves it open.
 4. **New findings** each get their own comment, as in step 7. For an earlier
    finding that is still open, reply on its thread saying what is left instead
    of adding a duplicate, and if that thread is resolved, reopen it (GraphQL
    `unresolveReviewThread`) so `address-findings` picks it up. Don't resolve
    threads.
-5. **Report** the same result in the conversation, with the review URL.
+5. **Report** the same result back, with the review URL.
 
 ## Rules
 
 - Only report issues in the PR's own changes. Mention existing problems
   separately and briefly.
 - Cite findings as `file:line`.
-- Show the review in the conversation as well as posting it.
+- Return the full review as your result as well as posting it.
 - Don't wait for, watch or poll CI checks, on a first review or a re-review.
   They are enforced at merge time, so pending checks don't affect the verdict.
 - Post one review per run, and each finding once. Don't repeat findings
