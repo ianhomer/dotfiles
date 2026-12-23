@@ -1,6 +1,6 @@
 # Commands for testing this repository, described in TESTING.md
 .PHONY: help setup-pnpm setup test lint changed lint-fix test-scripts \
-	test-script test-js test-install component
+	test-script test-js test-install
 
 IMAGE = local/ubuntu-dotfiles
 
@@ -39,7 +39,3 @@ test-install: ## Install from scratch in a container and verify
 	docker build -t $(IMAGE) -f test/os/ubuntu/Dockerfile .
 	docker run --rm $(IMAGE) bash -c \
 		'. ~/.bash_profile; . ~/.bashrc; ~/dotfiles/bin/dotme verify'
-
-component: ## Run one component, with NAME=node (changes your machine)
-	@test -n "$(NAME)" || { echo "Set NAME, for example NAME=node"; exit 1; }
-	dotme-$(NAME) -f

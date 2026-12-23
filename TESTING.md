@@ -59,9 +59,9 @@ Run step 1, then any that match your change.
 3. One test file only\
    `make test-script FILE=test_clean_brew.py`\
    runs in: 1s
-4. One component. **Changes your machine**, and uses `~/dotfiles`, not a
-   [worktree](#testing-in-a-worktree)\
-   `make component NAME=node`\
+4. One component, for example node. **Changes your machine**, and uses
+   `~/dotfiles`, not a [worktree](#testing-in-a-worktree)\
+   `dotme-node -f`\
    runs in: 1m
 5. `dotfiles/`, stow or shims changed: run the install test\
    `make test-install`\
