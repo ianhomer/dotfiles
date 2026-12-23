@@ -1,9 +1,8 @@
 # Testing
 
 CI is defined in [`.github/workflows/test.yaml`](.github/workflows/test.yaml).
-It runs on Ubuntu on every push, with two test jobs, `test-scripts` and
-`test-dotme`, and two check jobs, `check-scripts` and `lint-markdown`. A fifth
-job, `test`, passes only if all of them pass.
+It runs on Ubuntu on every push, with three jobs, `lint`, `test-scripts` and
+`test-dotme`. A fourth job, `test`, passes only if all of them pass.
 
 ## Quick check while working on one component
 
@@ -14,35 +13,51 @@ dotme-node -f   # also dotme-brew -f, dotme-osx -f, dotme-test -f
 ```
 
 `-f` forces a run even if nothing has changed. These commands change your
-machine, so read the output for warnings as well as errors. For a syntax check
-that changes nothing:
-
-```bash
-bash -n bin/dotme-node
-```
+machine, so read the output for warnings as well as errors. For a check that
+changes nothing, use [lint](#lint-ci-job-lint).
 
 ## Testing in a worktree
 
 Changes are made in
 [worktrees](.agents/skills/implement-change/SKILL.md#worktrees).
 
-- `bash -n`, `shellcheck`, lint, the script tests and the container install test
-  run from the worktree and check its files. Lint needs its own `pnpm install`
-  there.
+- Lint, the script tests and the container install test run from the worktree
+  and check its files. ESLint needs its own `pnpm install` there.
 - `dotme` and `dotme-<name>` use the files in `~/dotfiles`, so they don't test a
   worktree. Report them as still to do. To run them, the user can use
   `git -C ~/dotfiles switch --detach <branch>`, then switch back to `main`
   afterwards.
 
-## Script checks (CI job `check-scripts`)
+## Lint (CI job `lint`)
 
-Syntax checks the shell, zsh and fish scripts and runs `shellcheck` on errors,
-without running them. A tool that isn't installed is skipped, and CI has no
-`fish` or `zsh`.
+There is one way to lint, [`test/scripts/lint.sh`](test/scripts/lint.sh). It
+checks shell, zsh and fish syntax, `shellcheck` errors, formatting with
+Prettier, and JavaScript and TypeScript with ESLint.
 
 ```bash
-bash test/scripts/check-scripts.sh
+bash test/scripts/lint.sh --changed        # files that differ from main
+bash test/scripts/lint.sh --changed --fix  # and fix what can be fixed
+bash test/scripts/lint.sh                  # every file, as CI does
+bash test/scripts/lint.sh -h               # run only some of the checks
 ```
+
+| Where             | What it runs                                |
+| ----------------- | ------------------------------------------- |
+| By hand           | Any of the above, or `pnpm lint` in `test/` |
+| Pre-commit hook   | `--changed`, on what is being committed     |
+| CI                | Every file                                  |
+| `review-pr` setup | The `shell` check on every file             |
+
+- `--changed` compares with `origin/main`, so run `git fetch` first if it is
+  old. It checks every file if the lint configuration changed.
+- Prettier and ESLint need their packages installed. Run it from `test/`, as
+  Corepack only finds the pinned `pnpm` version there:
+  `(cd test && pnpm install --frozen-lockfile)`.
+- A missing `shellcheck`, `fish` or `zsh` is reported and skipped locally, but
+  fails in CI. `dotme brew` installs `shellcheck`.
+- `dotme` installs the hook, or run `dotme-hooks -f`.
+- Prettier wraps Markdown, so don't wrap by hand. `.prettierignore` lists what
+  is left out.
 
 ## Script tests (CI job `test-scripts`)
 
@@ -75,26 +90,6 @@ docker run --rm local/ubuntu-dotfiles bash -c \
   '. ~/.bash_profile; . ~/.bashrc; ~/dotfiles/bin/dotme verify'
 ```
 
-## Markdown lint (CI job `lint-markdown`)
-
-Prettier wraps Markdown to the width in `.editorconfig`, so don't wrap by hand.
-Fix, then commit what it changes. Needs `node` on the `PATH`.
-
-```bash
-pnpm --dir test install --frozen-lockfile
-pnpm --dir test lint:md:fix
-```
-
-`pnpm --dir test lint:md` only checks. `.prettierignore` lists what is left out.
-
-## Lint (not run in CI)
-
-```bash
-cd test
-pnpm install
-pnpm lint
-```
-
 ## What to run
 
 | Changed                    | Run                           |
@@ -102,5 +97,5 @@ pnpm lint
 | One `bin/dotme-<name>`     | `dotme-<name> -f`, then tests |
 | Other scripts in `bin/`    | Tests                         |
 | `dotfiles/`, stow or shim  | Install test                  |
-| `test/` packages or config | `pnpm lint`, `pnpm exec jest` |
-| Markdown                   | `pnpm --dir test lint:md:fix` |
+| `test/` packages or config | Lint, `pnpm exec jest`        |
+| Anything                   | Lint with `--changed`         |

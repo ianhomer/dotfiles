@@ -51,15 +51,16 @@ manifest, and third-party taps or repositories SHOULD NOT be added.
 - A new manifest SHOULD NOT be added if an existing one can hold the entry.
 - A new or renamed manifest MUST be added to this table in the same change.
 
-| Manifest                                                                             | Lists                       |
-| ------------------------------------------------------------------------------------ | --------------------------- |
-| [`config/brew/Brewfile`](config/brew/Brewfile)                                       | Homebrew formulae and casks |
-| [`config/pacman/pkglist.txt`](config/pacman/pkglist.txt)                             | Arch packages               |
-| [`config/node/global.txt`](config/node/global.txt)                                   | Global node packages        |
-| [`config/python/requirements.txt`](config/python/requirements.txt)                   | Python packages             |
-| [`dotfiles/fish/.config/fish/fish_plugins`](dotfiles/fish/.config/fish/fish_plugins) | Fish plugins                |
-| [`test/package.json`](test/package.json)                                             | Test node packages          |
-| [`test/pnpm-lock.yaml`](test/pnpm-lock.yaml)                                         | Test node lockfile          |
+| Manifest                                                                             | Lists                          |
+| ------------------------------------------------------------------------------------ | ------------------------------ |
+| [`config/brew/Brewfile`](config/brew/Brewfile)                                       | Homebrew formulae and casks    |
+| [`config/apt/lint.txt`](config/apt/lint.txt)                                         | Ubuntu packages for lint in CI |
+| [`config/pacman/pkglist.txt`](config/pacman/pkglist.txt)                             | Arch packages                  |
+| [`config/node/global.txt`](config/node/global.txt)                                   | Global node packages           |
+| [`config/python/requirements.txt`](config/python/requirements.txt)                   | Python packages                |
+| [`dotfiles/fish/.config/fish/fish_plugins`](dotfiles/fish/.config/fish/fish_plugins) | Fish plugins                   |
+| [`test/package.json`](test/package.json)                                             | Test node packages             |
+| [`test/pnpm-lock.yaml`](test/pnpm-lock.yaml)                                         | Test node lockfile             |
 
 ### Exclusions
 
@@ -111,6 +112,3 @@ Files that load dependencies outside a manifest:
 | `bin/dotme-pip`                                            | `poetry` through `pipx`                          | No           |
 | `bin/dotme-termux`                                         | Nerd font from `master`                          | No           |
 | `dotfiles/vale/Library/Application Support/vale/.vale.ini` | Vale style packages, fetched by `bin/dotme-vale` | No           |
-
-`test/package.json` also runs `pnpx prettier` in its `prettier` scripts, which
-loads a version outside the lockfile.

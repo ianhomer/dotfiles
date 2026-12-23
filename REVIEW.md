@@ -101,9 +101,8 @@ Is it easy to understand, verify and maintain?
 - **Testing:**
   - Changes to `bin/` scripts have a test in `test/fixtures` where practical.
   - Tests are deterministic, and existing tests were not weakened to get green.
-  - CI job `test` covers `check-scripts`, `test-scripts`, `test-dotme` and
-    `lint-markdown`. It is enforced at merge time, so don't hold a review for
-    it.
+  - CI job `test` covers `lint`, `test-scripts` and `test-dotme`. It is enforced
+    at merge time, so don't hold a review for it.
 - **Verification of warnings:** For housekeeping, the original warning is gone
   when the command that raised it is re-run. Transitive deprecations are left
   alone unless the PR says otherwise.
@@ -116,7 +115,7 @@ CI and `review-pr`'s setup script run these, so a reviewer doesn't repeat them
 by hand.
 
 ```bash
-bash test/scripts/check-scripts.sh    # syntax and shellcheck, changes nothing
+bash test/scripts/lint.sh             # all linting, changes nothing
 python3 -m unittest discover -s test/fixtures  # script tests
 git grep -n '<old-path-or-name>'      # leftovers after a rename
 ```

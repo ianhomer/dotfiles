@@ -58,7 +58,7 @@ export default defineConfig([
   },
   {
     // placeholder test used to check editor integration
-    files: ["scratch.test.js"],
+    files: ["**/scratch.test.js"],
 
     rules: {
       "sonarjs/no-trivial-assertions": "off",

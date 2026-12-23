@@ -7,6 +7,12 @@ should-run -m 14 $@ $0 || exit 0
 $(shim) && cd ${ME} && . ./bin/i.sh
 
 cd ${ME}
+# A copy without git, such as in a container image, has nowhere to put them
+if [[ ! -d .git ]] ; then
+  log:: skip dotme-hooks not a git checkout
+  exit 0
+fi
+mkdir -p .git/hooks
 .hooks/install
 
 should-run -fu $0
