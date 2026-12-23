@@ -91,11 +91,16 @@ only change to make there is bringing `main` up to date (step 2).
    the title and the description below. If the change needs an unmerged PR, use
    its branch as the `--base` instead of `main`. If the branch already has a PR,
    update its description with `gh pr edit` when it no longer matches.
-9. **Report** the PR URL, the worktree path, what changed, what was verified and
-   what wasn't. Don't merge. Say that the PR needs a review (`review-pr`) before
-   it can be merged, and never set the `review` commit status yourself. Report
-   as soon as the PR is open. Don't wait for, watch or poll CI checks, as they
-   are enforced at merge time.
+9. **Start a review** as soon as a new PR is open, with the `review-pr` skill,
+   passing only the PR number. Don't wait for the user to ask. If they asked not
+   to have it reviewed, skip this.
+10. **Report** the PR URL, the worktree path, what changed, what was verified
+    and what wasn't, without waiting for the review to finish. Say that the
+    review has started, or that the PR still needs one (`review-pr`) before it
+    can be merged. Pass on the result when it arrives, and don't address its
+    findings unless the user asks. Don't merge, and never set the `review`
+    commit status yourself. Don't wait for, watch or poll CI checks, as they are
+    enforced at merge time.
 
 ## PR description
 
