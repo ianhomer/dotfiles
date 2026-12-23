@@ -2,8 +2,8 @@
 
 CI is defined in [`.github/workflows/test.yaml`](.github/workflows/test.yaml).
 It runs on Ubuntu on every push, with two test jobs, `test-scripts` and
-`test-dotme`, and `lint-markdown`. A fourth job, `test`, passes only if all of
-them pass.
+`test-dotme`, and two check jobs, `check-scripts` and `lint-markdown`. A fifth
+job, `test`, passes only if all of them pass.
 
 ## Quick check while working on one component
 
@@ -34,6 +34,16 @@ Changes are made in
   worktree. Report them as still to do. To run them, the user can use
   `git -C ~/dotfiles switch --detach <branch>`, then switch back to `main`
   afterwards.
+
+## Script checks (CI job `check-scripts`)
+
+Syntax checks the shell, zsh and fish scripts and runs `shellcheck` on errors,
+without running them. A tool that isn't installed is skipped, and CI has no
+`fish` or `zsh`.
+
+```bash
+bash test/scripts/check-scripts.sh
+```
 
 ## Script tests (CI job `test-scripts`)
 

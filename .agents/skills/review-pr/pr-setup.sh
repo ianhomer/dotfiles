@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Everything review-pr needs to start a review, in one step: the PR data, a
-# worktree of the reviewed commit, the diff and the review guide.
+# worktree of the reviewed commit, the diff, mechanical checks and the review
+# guide.
 set -eo pipefail
 
 # Larger diffs are only written to a file, so the output isn't cut off
@@ -59,6 +60,39 @@ if [ "$(wc -c <"$dir/pr.diff")" -le "$MAX_DIFF_BYTES" ]; then
 else
   echo "Too big to print ($(wc -l <"$dir/pr.diff") lines). Read the file."
 fi
+
+# The script from this checkout, not the PR's, as this one runs outside review
+root=$(cd "$(dirname "$0")" && pwd -P)/../../..
+echo
+echo "== Script checks"
+(cd "$dir/wt" && bash "$root/test/scripts/check-scripts.sh" 2>&1) |
+  awk 'NR <= 40 { print } { last = $0 }
+    END {
+      if (NR > 41) print "... " NR - 41 " more lines cut"
+      if (NR > 40) print last
+    }' || true
+
+echo
+echo "== Lines naming a file the PR removes or renames"
+git diff --name-status --diff-filter=DR "origin/$base...$head" |
+  cut -f 2 |
+  while IFS= read -r old; do
+    name=${old##*/}
+    terms=(-e "$name")
+    # A dotme-<name> script is also run as "dotme <name>"
+    case "$name" in dotme-*) terms+=(-e "dotme ${name#dotme-}") ;; esac
+    git -C "$dir/wt" grep -nIF "${terms[@]}" -- . \
+      ':!test/pnpm-lock.yaml' ':!dotfiles/dictionaries' |
+      awk -v name="$name" 'NR <= 5 { print }
+        END { if (NR > 5) print "... " NR - 5 " more lines name " name }' ||
+      true
+  done | cut -c 1-200 |
+  awk 'NR <= 60 { print }
+    END {
+      if (!NR) print "none"
+      if (NR > 60) print "... list cut: search for the other names with git grep"
+    }'
+
 echo
 echo "== REVIEW.md on origin/main"
 git show origin/main:REVIEW.md

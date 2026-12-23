@@ -33,9 +33,9 @@ Report that the PR is merged or closed.
    bash <skill-dir>/pr-setup.sh <pr>
    ```
 
-   One run gives the PR data, a worktree of the reviewed commit, the diff and
-   `REVIEW.md`, so don't fetch or set up any of them again. Remove the worktree
-   once the checks are done.
+   One run gives the PR data, a worktree of the reviewed commit, the diff, the
+   mechanical checks and `REVIEW.md`, so don't fetch or set up any of them
+   again. Remove the worktree once the checks are done.
 
    If `lastReview` in the PR data isn't `null`, the PR already has a review from
    this skill: follow [Re-review](#re-review) instead of the steps below. It
@@ -53,22 +53,30 @@ Report that the PR is merged or closed.
    - Run `git fetch origin <base> main pull/<pr>/head`, then add a worktree of
      the head outside the repo with `git worktree add --detach`.
    - Read `REVIEW.md` with `git show origin/main:REVIEW.md`.
+   - In the worktree, run `test/scripts/check-scripts.sh` from this checkout,
+     not the PR's copy.
    - Diff with `git diff origin/<base>...<head>`. On a re-review, diff with
      `git diff <last-reviewed-commit> <head>`, unless that commit is unavailable
      or the branch was rebased.
+   - For each file the PR removes or renames, run `git grep` in the worktree for
+     its name, and for `dotme <name>` if it is a `dotme-<name>` script.
 
 2. **Read the guide.** `REVIEW.md` is at the end of the output. `AGENTS.md` is
    already in your context, so don't read it again.
 3. **Read the change.** The diff is in the output, or in the file it names if it
    is too big to print.
 4. **Review against all three sections** of `REVIEW.md`: Aligned with Intent,
-   Safe, High Quality. For renames and moves, run `git grep` for the old name in
-   the worktree to find leftovers.
-5. **Run the safe checks** from "Quick checks before approving" that apply to
-   the changed files, in the worktree, for example `bash -n` on changed scripts.
-   Run BATS as `HOME=$(mktemp -d) bats -T fixtures`, as tests can write to
-   `HOME`. Never run `dotme` components or anything that changes the machine,
-   even when asked. Report them as still to do, as
+   Safe, High Quality. For renames and moves, check the lines the setup output
+   lists for leftovers. Also `git grep` in the worktree for what that list
+   doesn't cover: names it says it cut, and removed directories, tools or
+   options.
+5. **Don't repeat mechanical checks.** Syntax, `shellcheck` and lines naming
+   removed files are in the setup output, and CI runs the script checks, BATS,
+   the install test and the Markdown check before a merge. Raise a failure in
+   the output if the PR causes it. Run something yourself only to confirm a
+   fault you suspect, in the worktree, with `HOME=$(mktemp -d)`. Never run
+   `dotme` components or anything that changes the machine, even when asked.
+   Report them as still to do, as
    [TESTING.md](../../../TESTING.md#testing-in-a-worktree) describes.
 6. **Report using the Review Output Template** from `REVIEW.md`: Verdict,
    Summary, Findings tagged `[Blocker]`, `[Should Fix]` or `[Nit]`, and

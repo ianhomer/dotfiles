@@ -46,9 +46,16 @@ jobs:
           pnpm install --frozen-lockfile
           pnpm lint:md
 
+  check-scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@ac593985615ec2ede58e132d2e21d2b1cbd6127c # v3.3.0
+      - name: check
+        run: bash test/scripts/check-scripts.sh
+
   # The one check to require before merging. Add new jobs to "needs".
   test:
-    needs: [test-scripts, test-dotme, lint-markdown]
+    needs: [check-scripts, test-scripts, test-dotme, lint-markdown]
     # A skipped required check counts as passing, so run even after a failure
     if: always()
     runs-on: ubuntu-latest
