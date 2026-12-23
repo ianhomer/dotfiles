@@ -112,10 +112,8 @@ if [[ "$FORCE" == "y" ]] || [[ ! -f "$LOCAL_SHIM" ]] ; then
 
   if [[ "$SHIM_OS" = "macos" ]] ; then
     SHIM_SED="gsed"
-    SHIM_STAT="gstat"
   else
     SHIM_SED="sed"
-    SHIM_STAT="stat"
   fi
 
   if command -v dotme &> /dev/null ; then
@@ -145,7 +143,6 @@ export MY_RECIPIENT=$MY_RECIPIENT
 export SHIM_LOADED=1
 export SHIM_OS=$SHIM_OS
 export SHIM_SED=$SHIM_SED
-export SHIM_STAT=$SHIM_STAT
 export THINGS_DIR=$THINGS_DIR
 export REMOTE_DIR=$REMOTE_DIR
 EOF
