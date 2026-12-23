@@ -9,82 +9,105 @@ sets up the dotfiles from scratch in an Ubuntu container.
 
 ## Full
 
-Run these in order from the root of the checkout. Start Docker before step 5,
-for example with `colima start`.
+Run from the root of the checkout, with Docker running (`colima start`).
 
-1. Install the test packages.
+1. Install test packages
 
    ```bash
    (cd test && pnpm install --frozen-lockfile)
    ```
 
-2. Lint every file.
+   runs in: 10s
+
+2. Lint every file
 
    ```bash
    bash test/scripts/lint.sh
    ```
 
-3. Run the script tests.
+   runs in: 10s
+
+3. Test the scripts
 
    ```bash
    python3 -m unittest discover -s test/fixtures
    ```
 
-4. Run Jest.
+   runs in: 20s
+
+4. Run Jest
 
    ```bash
    (cd test && pnpm exec jest)
    ```
 
-5. Build the install test image.
+   runs in: 2s
+
+5. Build the install test image
 
    ```bash
    docker build -t local/ubuntu-dotfiles -f test/os/ubuntu/Dockerfile .
    ```
 
-6. Verify the install.
+   runs in: 2m
+
+6. Verify the install
 
    ```bash
    docker run --rm local/ubuntu-dotfiles bash -c \
      '. ~/.bash_profile; . ~/.bashrc; ~/dotfiles/bin/dotme verify'
    ```
 
+   runs in: 10s
+
 ## Selective
 
-Lint what you changed (step 1), then add the steps that match the change.
+Run step 1, then any that match your change.
 
-1. Any change: lint the files that differ from `main`. Add `--fix` to fix what
-   can be fixed, or `-h` to see how to run only some of the checks.
+1. Lint changed files (`--fix` to fix)
 
    ```bash
    bash test/scripts/lint.sh --changed
    ```
 
-2. Scripts in `bin/`: run the script tests, or name one test file.
+   runs in: 1s
+
+2. `bin/` changed: test the scripts
 
    ```bash
    python3 -m unittest discover -s test/fixtures
+   ```
+
+   runs in: 20s
+
+3. One test file only
+
+   ```bash
    python3 -m unittest discover -s test/fixtures -p test_clean_brew.py
    ```
 
-3. One `bin/dotme-<name>` component: also run it directly, which is much quicker
-   than a full `dotme` run. `-f` forces a run even if nothing has changed.
-   **This changes your machine**, so read the output for warnings as well as
-   errors. It uses the files in `~/dotfiles`, so it doesn't test a change in a
-   [worktree](#testing-in-a-worktree).
+   runs in: 1s
+
+4. One component. **Changes your machine**, and uses `~/dotfiles`, not a
+   [worktree](#testing-in-a-worktree)
 
    ```bash
-   dotme-node -f # or dotme-brew -f, dotme-osx -f, dotme-test -f
+   dotme-node -f # or dotme-brew, dotme-osx, dotme-test
    ```
 
-4. `dotfiles/`, stow or shims: run the install test, which is steps 5 and 6 of
-   [Full](#full).
+   runs in: 1m
 
-5. Packages or config in `test/`: run Jest, after step 1 of Full.
+5. `dotfiles/`, stow or shims changed: steps 5 and 6 of [Full](#full)
+
+   runs in: 2m
+
+6. `test/` changed: run Jest, after step 1 of [Full](#full)
 
    ```bash
    (cd test && pnpm exec jest)
    ```
+
+   runs in: 2s
 
 ## Troubleshooting
 
