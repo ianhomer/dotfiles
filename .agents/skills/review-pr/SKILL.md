@@ -16,6 +16,11 @@ also the live config, and other worktrees. Never check out or switch branches in
 any of them. Their files can change during the review, so read and check the
 PR's files in your own worktree (step 3), even if the branch already has one.
 
+Only an open PR is reviewed, first time or again. As soon as you know the PR
+(step 1), run `gh pr view <pr> --json state`. If it isn't `OPEN`, stop: don't
+gather the change, post anything or set the `review` status. Report that the PR
+is merged or closed.
+
 ## Steps
 
 1. **Pick the PR.** Use the number or URL the user gave. If none, use the PR for
@@ -29,9 +34,11 @@ PR's files in your own worktree (step 3), even if the branch already has one.
    bash <skill-dir>/pr-data.sh <pr> --new
    ```
 
-   If it stops with `too much to fetch`, use `gh api --paginate` on
-   `pulls/<pr>/reviews`, `pulls/<pr>/comments` and `issues/<pr>/comments`
-   instead.
+   If it stops with `too much to fetch`, it prints nothing. Get the PR with
+   `gh pr view <pr> --json state,headRefOid,title,body,files`. Page the reviews,
+   threads and comments with `gh api graphql --paginate`, one query for each,
+   asking for the fields `pr-data.sh` does, which include thread ids and
+   resolved state.
 
    If `lastReview` isn't `null`, the PR already has a review from this skill:
    follow [Re-review](#re-review) instead of the steps below. It says which of
@@ -54,9 +61,9 @@ PR's files in your own worktree (step 3), even if the branch already has one.
    Safe, High Quality. For renames and moves, run `git grep` for the old name
    in the worktree to find leftovers.
 5. **Run the safe checks** from "Quick checks before approving" that apply to
-   the changed files, in the worktree, for example `bash -n` on changed
-   scripts. Run BATS as `HOME=$(mktemp -d) bats -T fixtures`, as tests can
-   write to `HOME`. Never run `dotme` components or anything that changes the machine,
+   the changed files, in the worktree, for example `bash -n` on changed scripts.
+   Run BATS as `HOME=$(mktemp -d) bats -T fixtures`, as tests can write to
+   `HOME`. Never run `dotme` components or anything that changes the machine,
    even when asked. Report them as still to do, as
    [TESTING.md](../../../TESTING.md#testing-in-a-worktree) describes.
 6. **Report using the Review Output Template** from `REVIEW.md`: Verdict,
@@ -126,23 +133,23 @@ the last review, not the whole PR again.
 2. **Check those findings and the new commits.** Add a worktree of the current
    head as in step 3 above, but don't run `gh pr diff`. Steps 4, 5 and 6 still
    apply to the new commits, including never running `dotme` components. Check
-   each finding against the code, not just the reply
-   or the resolved state of its thread. Then diff from the `commit_id` of the
-   last review to the current head, and review that diff for new issues,
-   including anything it breaks that was fixed earlier. Read other files only as
-   far as the findings and the diff need. If that commit is unavailable or the
-   branch was rebased or force-pushed since, review the full `gh pr diff`
-   instead.
+   each finding against the code, not just the reply or the resolved state of
+   its thread. Then diff from the `commit_id` of the last review to the current
+   head, and review that diff for new issues, including anything it breaks that
+   was fixed earlier. Read other files only as far as the findings and the diff
+   need. If that commit is unavailable or the branch was rebased or force-pushed
+   since, review the full `gh pr diff` instead.
 3. **Always post a new review** on the current head, as in step 7 above
    (`event` `COMMENT`), even when nothing is left. Start the body with one of:
    - `**Re-review: no findings remaining**` when no findings are left.
    - `**Re-review: findings remaining**` with the number left, by tag.
 
-   The number left is the total across all reviews. Follow with the Verdict,
-   the status of each finding checked in this run (fixed, declined by a human
-   or still open) and Verification. List every finding left open, including
-   those raised in this run, with its `file:line` and a line on what it is, as
-   the next re-review works from this list. Then set the `review` status as in step 8.
+   The number left is the total across all reviews. Follow with the Verdict, the
+   status of each finding checked in this run (fixed, declined by a human or
+   still open) and Verification. List every finding left open, including those
+   raised in this run, with its `file:line` and a line on what it is, as the
+   next re-review works from this list. Then set the `review` status as in step
+   8.
 
    A finding is declined by a human when the arguments say the user declined
    it, or when a comment from the implementing agent or a person says a user
