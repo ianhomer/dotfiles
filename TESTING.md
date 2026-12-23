@@ -43,14 +43,16 @@ bash test/scripts/lint.sh -h               # run only some of the checks
 
 | Where             | What it runs                                |
 | ----------------- | ------------------------------------------- |
-| By hand           | Any of the above, or `pnpm --dir test lint` |
+| By hand           | Any of the above, or `pnpm lint` in `test/` |
 | Pre-commit hook   | `--changed`, on what is being committed     |
 | CI                | Every file                                  |
 | `review-pr` setup | The `shell` check on every file             |
 
 - `--changed` compares with `origin/main`, so run `git fetch` first if it is
   old. It checks every file if the lint configuration changed.
-- Prettier and ESLint need `pnpm --dir test install --frozen-lockfile`.
+- Prettier and ESLint need their packages installed. Run it from `test/`, as
+  Corepack only finds the pinned `pnpm` version there:
+  `(cd test && pnpm install --frozen-lockfile)`.
 - A missing `shellcheck`, `fish` or `zsh` is reported and skipped locally, but
   fails in CI. `dotme brew` installs `shellcheck`.
 - `dotme` installs the hook, or run `dotme-hooks -f`.

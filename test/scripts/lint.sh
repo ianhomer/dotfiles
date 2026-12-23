@@ -148,7 +148,9 @@ node_tool() {
     [ "${tool##*/}" != prettier ] || tool=${main_checkout%/.git}/$tool
   fi
   if [ ! -x "$tool" ]; then
-    echo "${tool##*/} not found. Run: pnpm --dir test install --frozen-lockfile"
+    # Not "pnpm --dir test", as Corepack would miss the pnpm version pinned there
+    echo "${tool##*/} not found. Run:"
+    echo "  (cd test && pnpm install --frozen-lockfile)"
     return 1
   fi
   "$tool" "$@"
