@@ -8,16 +8,20 @@ import argparse
 import datetime
 import os
 import re
+import shlex
 import sys
 from subprocess import call, getoutput, PIPE, run as run_process, STDOUT
 
 # Seconds to wait for an SSH host, which may be on a network we aren't on
 CONNECT_TIMEOUT = 5
 
-# What ssh says when it can't get to a host, as opposed to being refused access
+# What ssh says when it can't get to a host, as opposed to being refused access.
+# Only lines from ssh, as hooks and the server write to the same output.
 UNREACHABLE = re.compile(
-    "timed out|Could not resolve hostname|No route to host"
-    "|Network is unreachable|Host is down|Connection refused"
+    "^ssh: .*(timed out|Could not resolve hostname|No route to host"
+    "|Network is unreachable|Host is down|Connection refused)"
+    "|^Connection timed out during banner exchange",
+    re.MULTILINE,
 )
 
 # Hosts that could not be reached in this run, so that each is only tried once
@@ -70,10 +74,11 @@ def get_ssh_host(remote_name):
 def git_remote(command, host):
     if host in unreachable_hosts:
         return False
+    # The same order as git. GIT_SSH is a program and the others are commands
     ssh = (
         os.environ.get("GIT_SSH_COMMAND")
         or getoutput("git config core.sshCommand")
-        or "ssh"
+        or shlex.quote(os.environ.get("GIT_SSH") or "ssh")
     )
     env = {
         **os.environ,

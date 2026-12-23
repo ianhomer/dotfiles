@@ -87,3 +87,41 @@ class GitSynkTest(ScriptTestCase):
         )
         self.synk("-w", "-1")
         self.assertIn("-i my-key", self.ssh_calls()[0])
+
+    def test_shows_a_hook_failure_that_looks_like_a_timeout(self):
+        remotes = self.tmp / "remotes"
+        for name in ("one", "two"):
+            self.add_repo(name)
+            self.assert_status(
+                0, "git", "init", "-q", "--bare", remotes / (name + ".git")
+            )
+            hook = self.things / name / ".git/hooks/pre-push"
+            hook.parent.mkdir(exist_ok=True)
+            hook.write_text(
+                "#!/bin/sh\necho {}: request timed out >&2\nexit 1\n".format(name)
+            )
+            hook.chmod(0o755)
+        # A reachable host. The last argument is the command to run there
+        self.stub(
+            "ssh",
+            'for last; do :; done\ncd "{}" && eval "git ${{last#git-}}"'.format(
+                remotes
+            ),
+        )
+        output = self.synk()
+        self.assertIn("one: request timed out", output)
+        self.assertIn("two: request timed out", output)
+        self.assertNotIn("not reachable", output)
+
+    def test_recognises_a_host_that_stops_answering(self):
+        self.stub_ssh("Connection timed out during banner exchange")
+        self.add_repo("one")
+        self.assertIn("angus not reachable", self.synk("-w", "-1"))
+
+    def test_keeps_the_program_set_in_git_ssh(self):
+        self.stub_ssh(TIMED_OUT)
+        (self.stubs / "ssh").rename(self.stubs / "my ssh")
+        self.env["GIT_SSH"] = str(self.stubs / "my ssh")
+        self.add_repo("one")
+        self.synk("-w", "-1")
+        self.assertIn("ConnectTimeout=", self.ssh_calls()[0])
