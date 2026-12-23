@@ -30,9 +30,6 @@ Supported commands are as follows:
 **install** (default)
 : install all configurations
 
-**man**
-: view the user guide as a man page
-
 **pull**
 : update local configuration files from git source
 

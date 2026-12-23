@@ -52,28 +52,6 @@ restore() {
   fi
 }
 
-docfiles() {
-  DOCS="bin/dotme.md README.md"
-  for doc in $DOCS ; do
-    cat ~/dotfiles/${doc}
-    # Empty line between markdown files so that first title not lost
-    echo
-  done
-}
-
-#
-# View the man files on the fly
-#
-command_man() {
-  docfiles | pandoc -s -t man | groff -T utf8 -man | less
-}
-
-command_pdf() {
-  outfile="${TMPDIR}/dotme.pdf"
-  docfiles | pandoc -s -o $outfile
-  open $outfile
-}
-
 #
 # Show the user guide
 #
