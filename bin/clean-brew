@@ -15,6 +15,6 @@ brew cleanup
 
 # Clean up manually installed brew commands not
 # registered in the Brewfile
-brew bundle cleanup --file=../../config/brew/Brewfile
+brew bundle cleanup --file="${DOTFILES_DIR}/config/brew/Brewfile"
 
 should-run -fu $0
