@@ -61,9 +61,9 @@ before verifying a change.
      changes (a typo, a missing quote, a stale reference, a wording fix that the
      comment spells out, a link the comment names). Do it.
    - **Unclear:** more than one reasonable fix, a design or scope decision, a
-     change outside the PR, a finding you disagree with, or one tagged
-     `[Blocker]` whose fix isn't obvious. Don't guess. Ask the human with the
-     finding, the options and a recommendation, and wait for the answer.
+     change outside the PR, a finding you disagree with, or one tagged `MUST`
+     whose fix isn't obvious. Don't guess. Ask the human with the finding, the
+     options and a recommendation, and wait for the answer.
    - **No change needed:** the comment says so itself ("no change needed", "for
      awareness"), or it is already fixed. Reply and, if nothing is left to do,
      resolve.

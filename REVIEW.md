@@ -9,8 +9,7 @@ in `bin/` change the machine they run on (installs, updates, removals). Review
 with that in mind. See [AGENTS.md](AGENTS.md) for conventions and
 [TESTING.md](TESTING.md) for how to verify.
 
-Every change MUST meet [GUARDRAILS.md](GUARDRAILS.md). A breach is a
-**[Blocker]**.
+Every change MUST meet [GUARDRAILS.md](GUARDRAILS.md). A breach is a **MUST**.
 
 ---
 
@@ -131,10 +130,10 @@ Also confirm:
 - **Verdict:** `Approve` | `Approve with minor notes` | `Request changes`
 - **Summary:** 1–2 sentences on what the change does and the overall assessment.
 - **Findings:**
-  - **[Blocker]** Must be fixed before merging (breaks a machine, loses user
-    data, leaks a secret, wrong intent).
-  - **[Should Fix]** Important quality, portability or edge-case concern.
-  - **[Nit]** Optional polish. It still blocks the merge until it is fixed or a
+  - **MUST** Must be fixed before merging (breaks a machine, loses user data,
+    leaks a secret, wrong intent).
+  - **SHOULD** Important quality, portability or edge-case concern.
+  - **COULD** Optional polish. It still blocks the merge until it is fixed or a
     human explicitly declines it.
 - **Verification:** Which checks were run (syntax, script tests, a
   `dotme-<component> -f` run on which OS) and which still need to be run.
