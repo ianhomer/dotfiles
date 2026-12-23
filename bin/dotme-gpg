@@ -28,23 +28,17 @@ esac
 binDir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 dotfilesDir="${binDir}/../dotfiles"
 . "${binDir}/functions/log.sh"
+. "${binDir}/functions/links.sh"
 
 fail() {
   log::error "$@"
   exit 1
 }
 
-# Link a stow package into $HOME, first removing broken links left over from the
-# old ~/.dotfiles install location, which stow would report as conflicts.
+# Link a stow package into $HOME
 link_package() {
-  local dir=$1 package=$2 file target
-  while IFS= read -r file; do
-    target="${HOME}/${file#./}"
-    if [[ -L $target && ! -e $target && $(readlink "$target") == *.dotfiles/* ]]; then
-      log::info "Removing broken link $target"
-      rm "$target"
-    fi
-  done < <(cd "${dir}/${package}" && find . -type f)
+  local dir=$1 package=$2
+  links::remove_old "${dir}/${package}"
   stow --no-folding -d "$dir" -t "$HOME" "$package"
 }
 
