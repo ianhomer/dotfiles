@@ -19,11 +19,11 @@ Command Line Tools.
    `dotme-brew -f`\
    runs in: 2m
 2. Install the Node.js in [`.node-version`](dotfiles/node/.node-version) with
-   `nvm`, then `pnpm` and the global packages. **Changes your machine**, and
-   removes your other global `npm` packages\
-   `nvm install "$(cat dotfiles/node/.node-version)"`\
-   `dotme-node -f`\
-   runs in: 1m
+   `nvm`, and `pnpm` if missing. **Changes your machine**\
+   `make setup-node`\
+   runs in: 30s\
+   then switch your shell to it, as `make` can't\
+   `nvm use (cat dotfiles/node/.node-version)`
 3. Install test packages, in each new checkout or worktree\
    `make setup`\
    runs in: 10s

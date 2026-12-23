@@ -1,11 +1,17 @@
 # Commands for testing this repository, described in TESTING.md
-.PHONY: help setup test lint changed lint-fix test-scripts test-script \
+.PHONY: help setup-node setup test lint changed lint-fix test-scripts test-script \
 	test-js test-install
 
 IMAGE = local/ubuntu-dotfiles
 
 help: ## List the commands
 	@awk -F ':.*## ' '/^[a-z-]+:.*## / {printf "%-14s %s\n", $$1, $$2}' Makefile
+
+# nvm is a fish function, so it has to run in fish
+setup-node: ## Install the pinned Node.js with nvm, and pnpm if missing
+	fish -c 'nvm install (cat dotfiles/node/.node-version); and begin; \
+		command -q pnpm; or npm add -g (node -p "require(\"./test/package.json\").packageManager"); \
+		end'
 
 setup: ## Install the test packages
 	cd test && pnpm install --frozen-lockfile
