@@ -77,8 +77,9 @@ pnpm --dir test install --frozen-lockfile
 pnpm --dir test lint:md:fix
 ```
 
-`pnpm --dir test lint:md` only checks. `.prettierignore` lists what is left out,
-including the pandoc sources.
+`pnpm --dir test lint:md` only checks. `.prettierignore` lists what is left out.
+In a pandoc definition list, keep a blank line between the term and its `:`
+line, or Prettier joins them.
 
 ## Lint (not run in CI)
 

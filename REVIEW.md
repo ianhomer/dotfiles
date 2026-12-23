@@ -86,8 +86,8 @@ relies on?
 
 Is it easy to understand, verify and maintain?
 
-- **Line length and formatting:** CI checks Markdown (see
-  [TESTING.md](TESTING.md)). Don't raise findings about wrapping or formatting.
+- **Formatting:** not part of review, as tools check it. Don't raise findings
+  about it.
 - **Readability:**
   - Names say what they do, and non-obvious decisions have a short "why"
     comment.
