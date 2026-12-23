@@ -43,6 +43,7 @@ before verifying a change.
 
    Skip threads already resolved. Also read review bodies and PR comments
    (`gh pr view <pr> --comments`) for findings that have no thread.
+
 4. **Triage each finding** into one of:
    - **Declined by a human:** the user, or a collaborator on the PR, has
      explicitly said not to make the change. A collaborator's comment has an
@@ -56,18 +57,17 @@ before verifying a change.
      change outside the PR, a finding you disagree with, or one tagged
      `[Blocker]` whose fix isn't obvious. Don't guess. Ask the human with the
      finding, the options and a recommendation, and wait for the answer.
-   - **No change needed:** the comment says so itself ("no change needed",
-     "for awareness"), or it is already fixed. Reply and, if nothing is left to
-     do, resolve.
+   - **No change needed:** the comment says so itself ("no change needed", "for
+     awareness"), or it is already fixed. Reply and, if nothing is left to do,
+     resolve.
 5. **Make the clear changes.** Keep each one minimal. Don't touch anything the
    findings don't cover. Run the safe checks that apply (`bash -n`,
    `shellcheck`, `git grep` for leftovers, BATS per TESTING.md). Don't run
-   `dotme` components or anything that changes the machine unless the user
-   asks.
-6. **Commit and push** if anything changed: one commit
-   (or one per finding if they are unrelated) with a conventional message that
-   names the findings addressed, then `git push`. If the push is rejected, merge
-   the remote branch and push again. Never force-push.
+   `dotme` components or anything that changes the machine unless the user asks.
+6. **Commit and push** if anything changed: one commit (or one per finding if
+   they are unrelated) with a conventional message that names the findings
+   addressed, then `git push`. If the push is rejected, merge the remote branch
+   and push again. Never force-push.
 7. **Reply on each finding** in its thread:
 
    ```bash
@@ -82,6 +82,7 @@ before verifying a change.
      finding with no thread, put it in a PR comment that names the finding.
    - Waiting on the human: say what is being asked. Don't claim it is fixed.
    - Not done: say why.
+
 8. **Resolve a thread if and only if it is resolved**, meaning the fix is
    pushed, the comment needs no change (as in step 4) or a human explicitly
    declined it. Leave it open when the fix is unpushed, partial, not verified,
@@ -93,8 +94,9 @@ before verifying a change.
      resolveReviewThread(input:{threadId:$id}){thread{isResolved}}}' -f id=<thread-id>
    ```
 
-   Don't resolve threads started by someone else's finding that you only
-   partly addressed, and never resolve to make the list look finished.
+   Don't resolve threads started by someone else's finding that you only partly
+   addressed, and never resolve to make the list look finished.
+
 9. **Report** in the conversation: what was fixed (with commit), what was
    replied to, what was resolved, and what is open and why, with the questions
    for the human.
@@ -109,6 +111,6 @@ before verifying a change.
 - Don't edit or delete anyone's comments. Reply instead.
 - Reply once per finding per run. Check the thread for an existing reply from
   this run before posting.
-- If a fix changes behavior beyond what the comment asked for, treat the
-  finding as unclear.
+- If a fix changes behavior beyond what the comment asked for, treat the finding
+  as unclear.
 - Report anything not verified as still to do.

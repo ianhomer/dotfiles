@@ -26,10 +26,10 @@ It'll be good to try out these dotfiles in non-mac environment
 
 Report to indicate what could be improved with the environment
 
-- report on launchtl services on startup / suggest pruning. `launchtl list`, `ls
-  /Library/LaunchAgents`,`ls /Library/LaunchDaemons`. Look at errors in start up
-  logs to report which are zombies
-- Report on what's running that I may have started but don't need, e.g.  vim
+- report on launchtl services on startup / suggest pruning. `launchtl list`,
+  `ls /Library/LaunchAgents`,`ls /Library/LaunchDaemons`. Look at errors in
+  start up logs to report which are zombies
+- Report on what's running that I may have started but don't need, e.g. vim
   instances, mysqld, docker, bluetooth
 
 ## watch

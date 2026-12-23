@@ -27,6 +27,8 @@
     "eslint:fix": "eslint . --ext .js,.ts,.tsx --fix",
     "lint": "pnpm prettier && pnpm eslint",
     "lint:fix": "pnpm prettier:fix && pnpm eslint:fix",
+    "lint:md": "bash scripts/lint-md.sh",
+    "lint:md:fix": "bash scripts/lint-md.sh --write",
     "prettier": "pnpx prettier --check .",
     "prettier:fix": "pnpx prettier --write .",
     "start:ts": "ts-node scratch.ts",

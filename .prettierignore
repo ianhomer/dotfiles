@@ -1,0 +1,11 @@
+# Markdown left out of `pnpm lint:md` in test/
+
+# Read by pandoc (man page and cheat sheets). Prettier doesn't know pandoc's
+# definition lists and would join each term to its definition.
+README.md
+bin/dotme.md
+docs/cheats/
+
+# Not maintained, or test fixtures
+archive/
+test/scratch*
