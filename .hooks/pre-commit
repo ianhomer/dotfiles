@@ -14,6 +14,9 @@ fi
 # Lint what is being committed, not what is in the working tree. CI runs the
 # same checks
 #
+# Any failure to set up the check must block the commit, not skip it
+set -e
+root=$(git rev-parse --show-toplevel)
 git_dir=$(git rev-parse --absolute-git-dir)
 # Git can give a relative path, which would break once the directory changes
 index=$(git rev-parse --path-format=absolute --git-path index)
@@ -23,6 +26,10 @@ main_checkout=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir
 staged=$(mktemp -d)
 trap 'rm -rf "$staged"' EXIT
 git checkout-index -a --prefix="$staged/"
+# Lend the copy this checkout's packages, so it uses the same Prettier
+if [ -d "$root/test/node_modules" ] && [ -d "$staged/test" ]; then
+  ln -s "$root/test/node_modules" "$staged/test/node_modules"
+fi
 
 (
   cd "$staged"
