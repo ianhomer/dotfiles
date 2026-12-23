@@ -78,8 +78,7 @@ Report that the PR is merged or closed.
    anything that changes the machine, even when asked. Report them as still to
    do, as [TESTING.md](../../../TESTING.md#testing-in-a-worktree) describes.
 6. **Report using the Review Output Template** from `REVIEW.md`: Verdict,
-   Summary, Findings tagged `[Blocker]`, `[Should Fix]` or `[Nit]`, and
-   Verification.
+   Summary, Findings tagged `[MUST]`, `[SHOULD]` or `[COULD]`, and Verification.
 7. **Post the findings to the PR.** Every finding gets its own comment. Never
    write a finding into a review body. First post one review with `event`
    `COMMENT` (never `APPROVE` or `REQUEST_CHANGES`; the verdict goes in the
@@ -105,7 +104,7 @@ Report that the PR is merged or closed.
      `gh pr comment <pr> --body-file <finding-file>`. Name the `file:line` or
      the part of the description it is about.
 
-   Start every finding comment with its tag (`**[Nit]**`). With no findings,
+   Start every finding comment with its tag (`**[COULD]**`). With no findings,
    post only the review. Give the user the review URL.
 
 8. **Set the `review` status** on the reviewed commit, after the review is
@@ -118,10 +117,10 @@ Report that the PR is merged or closed.
      -f target_url=<review-url>
    ```
 
-   - `success` only when no findings are left, nits included. Count the open
-     findings from every review on the PR, not only the last one or this run's.
-     They count whoever raised them, whether in a thread, a review body or a PR
-     comment.
+   - `success` only when no findings are left, `[COULD]` included. Count the
+     open findings from every review on the PR, not only the last one or this
+     run's. They count whoever raised them, whether in a thread, a review body
+     or a PR comment.
    - `failure` otherwise.
    - Never set it on a commit you didn't review. If the head has moved since
      step 1, still use the reviewed commit and tell the user the new commits
