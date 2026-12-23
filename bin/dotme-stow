@@ -34,19 +34,28 @@ fi
 should-run -z $SHOULD_RUN_ARGS $0 $DOTFILES_DOTFILES || exit 0
 
 $(shim) && cd ${ME} && . bin/i.sh
+i:: links
 
 cd $DOTFILES_DOTFILES
 log:: "stowing dotfiles"
 for DIR in `ls -d */` ; do
   # platform is special directory for platform specific configuration
   [[ "$DIR" == "platform/" ]] && continue
-  if should-run -ozs -b ${DIR%/} $SHOULD_RUN_ARGS ${0} $DOTFILES_DOTFILES/$DIR - ; then
+  # A package with old links needs stowing even if its files haven't changed
+  oldLinks=$(links::old "$DOTFILES_DOTFILES/$DIR")
+  if [[ -n $oldLinks ]] || should-run -ozs -b ${DIR%/} $SHOULD_RUN_ARGS ${0} $DOTFILES_DOTFILES/$DIR - ; then
     cd $DOTFILES_DOTFILES/$DIR
     [[ -n $VERBOSE ]] && echo "... stowing $DIR"
     # Copy directory structure so that stow links files NOT directories
     find . -mindepth 1 -type d -exec mkdir -p $HOME/{} \;
-    [[ -z $DRY ]] && stow -v --ignore=.swp --ignore=.bak -t $HOME .
-    [[ -n $DRY ]] && stow --simulate -v --ignore=.swp --ignore=.bak -t $HOME .
+    if [[ -z $DRY ]] ; then
+      links::remove_old .
+      stow -v --ignore=.swp --ignore=.bak -t $HOME .
+    else
+      [[ -n $oldLinks ]] && log:: "Would remove old link" "$oldLinks"
+      # A conflict, such as from a link not yet removed, mustn't stop the report
+      stow --simulate -v --ignore=.swp --ignore=.bak -t $HOME . || true
+    fi
   elif [[ -n $VERBOSE ]] ; then
     echo "skipped stowing of $DIR"
   fi
@@ -66,4 +75,7 @@ else
   fi
 fi
 
-should-run -fu $SHOULD_RUN_ARGS $0
+# A dry run stows nothing, so the real run still has to happen
+if [[ -z $DRY ]] ; then
+  should-run -fu $SHOULD_RUN_ARGS $0
+fi
