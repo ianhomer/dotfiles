@@ -14,52 +14,52 @@ questions. All it has from the conversation is the skill's arguments.
 It runs in the background while other sessions use the main checkout, which is
 also the live config, and other worktrees. Never check out or switch branches in
 any of them. Their files can change during the review, so read and check the
-PR's files in your own worktree (step 3), even if the branch already has one.
+PR's files in your own worktree (step 1), even if the branch already has one.
 
-Only an open PR is reviewed, first time or again. As soon as you know the PR
-(step 1), run `gh pr view <pr> --json state`. If it isn't `OPEN`, stop: don't
-gather the change, post anything or set the `review` status. Report that the PR
-is merged or closed.
+Only an open PR is reviewed, first time or again. If `pr-setup.sh` (step 1) says
+the PR isn't `OPEN`, stop: don't post anything or set the `review` status.
+Report that the PR is merged or closed.
 
 ## Steps
 
-1. **Pick the PR.** Use the number or URL the user gave. If none, use the PR for
-   the current branch (`gh pr view`). If there isn't one, stop and report that.
-   Then fetch it with [pr-data.sh](pr-data.sh), which gives the head, the
-   description, the files and what has been said, in one trimmed request. Run it
-   from this skill's base directory (`<skill-dir>`), staying in the repo, and
-   pass the number, not a URL:
+1. **Pick the PR and set up.** Use the number or URL the user gave. If none, use
+   the PR for the current branch (`gh pr view`). If there isn't one, stop and
+   report that. Then run [pr-setup.sh](pr-setup.sh) from this skill's base
+   directory (`<skill-dir>`), staying in the repo, and pass the number, not a
+   URL:
 
    ```bash
-   bash <skill-dir>/pr-data.sh <pr> --new
+   bash <skill-dir>/pr-setup.sh <pr>
    ```
 
-   If it stops with `too much to fetch`, it prints nothing. Get the PR with
-   `gh pr view <pr> --json state,headRefOid,title,body` and its files with
-   `gh api --paginate repos/{owner}/{repo}/pulls/<pr>/files -q '.[].filename'`.
-   Page the reviews, threads and comments with `gh api graphql --paginate`, one
-   query for each, asking for the fields `pr-data.sh` does, which include thread
-   ids and resolved state.
+   One run gives the PR data, a worktree of the reviewed commit, the diff and
+   `REVIEW.md`, so don't fetch or set up any of them again. Remove the worktree
+   once the checks are done.
 
-   If `lastReview` isn't `null`, the PR already has a review from this skill:
-   follow [Re-review](#re-review) instead of the steps below. It says which of
-   them still apply.
+   If `lastReview` in the PR data isn't `null`, the PR already has a review from
+   this skill: follow [Re-review](#re-review) instead of the steps below. It
+   says which of them still apply.
 
-2. **Read the guide.** Read `REVIEW.md` in full (at the repo root, or on
-   `origin/main` if the PR branch doesn't have it), and `AGENTS.md` for
-   conventions.
-3. **Gather the change.** The `head` from step 1 is the reviewed commit. Get the
-   diff with `gh pr diff <pr>`. Add a worktree of the reviewed commit, outside
-   the repo:
+   If the script fails with `too much to fetch`, do its work by hand:
+   - Get the PR with
+     `gh pr view <pr> --json state,headRefOid,baseRefName,title,body` and its
+     files with
+     `gh api --paginate repos/{owner}/{repo}/pulls/<pr>/files -q '.[].filename'`.
+     Stop if it isn't `OPEN`.
+   - Page the reviews, threads and comments with `gh api graphql --paginate`,
+     one query for each, asking for the fields `pr-data.sh` does, which include
+     thread ids and resolved state.
+   - Run `git fetch origin <base> main pull/<pr>/head`, then add a worktree of
+     the head outside the repo with `git worktree add --detach`.
+   - Read `REVIEW.md` with `git show origin/main:REVIEW.md`.
+   - Diff with `git diff origin/<base>...<head>`. On a re-review, diff with
+     `git diff <last-reviewed-commit> <head>`, unless that commit is unavailable
+     or the branch was rebased.
 
-   ```bash
-   git fetch origin pull/<pr>/head
-   mktemp -d # prints <dir>
-   git worktree add --detach <dir> <reviewed-sha>
-   ```
-
-   Remove it with `git worktree remove --force <dir>` once the checks are done.
-
+2. **Read the guide.** `REVIEW.md` is at the end of the output. `AGENTS.md` is
+   already in your context, so don't read it again.
+3. **Read the change.** The diff is in the output, or in the file it names if it
+   is too big to print.
 4. **Review against all three sections** of `REVIEW.md`: Aligned with Intent,
    Safe, High Quality. For renames and moves, run `git grep` for the old name in
    the worktree to find leftovers.
@@ -116,7 +116,7 @@ is merged or closed.
      comment.
    - `failure` otherwise.
    - Never set it on a commit you didn't review. If the head has moved since
-     step 3, still use the reviewed commit and tell the user the new commits
+     step 1, still use the reviewed commit and tell the user the new commits
      need a re-review.
 
 ## Re-review
@@ -126,24 +126,24 @@ When the PR already has a review from this skill:
 A re-review is narrow. It covers the findings still open and the commits since
 the last review, not the whole PR again.
 
-1. **Gather only what's new.** Read `REVIEW.md`, but not `AGENTS.md` again
-   unless a finding or the new diff depends on it. The output of `pr-data.sh`
-   from step 1 has all you need, so don't fetch reviews or comments again.
+1. **Gather only what's new.** The output of `pr-setup.sh` from step 1 has all
+   you need: don't fetch reviews, comments or the diff again. Its diff is what
+   changed since the last review.
 
    The findings to check are those `lastReview` left open and those raised
    since. A finding it reports as fixed or declined is checked again only if its
    thread is unresolved, or a reply or comment since disputes it. If a finding
-   to check isn't in the output, run the script without `--new` to get it.
+   to check isn't in the output, run `pr-data.sh <pr>`, without `--new`, to get
+   it.
 
-2. **Check those findings and the new commits.** Add a worktree of the current
-   head as in step 3 above, but don't run `gh pr diff`. Steps 4, 5 and 6 still
-   apply to the new commits, including never running `dotme` components. Check
-   each finding against the code, not just the reply or the resolved state of
-   its thread. Then diff from the `commit_id` of the last review to the current
-   head, and review that diff for new issues, including anything it breaks that
-   was fixed earlier. Read other files only as far as the findings and the diff
-   need. If that commit is unavailable or the branch was rebased or force-pushed
-   since, review the full `gh pr diff` instead.
+2. **Check those findings and the new commits.** Steps 4, 5 and 6 still apply to
+   the new commits, including never running `dotme` components. Check each
+   finding against the code in the worktree, not just the reply or the resolved
+   state of its thread. Then review the diff for new issues, including anything
+   it breaks that was fixed earlier. Read other files only as far as the
+   findings and the diff need. If the output says the diff is of the whole PR,
+   the last reviewed commit is unavailable or the branch was rebased, so review
+   all of it.
 3. **Always post a new review** on the current head, as in step 7 above (`event`
    `COMMENT`), even when nothing is left. Start the body with one of:
    - `**Re-review: no findings remaining**` when no findings are left.
