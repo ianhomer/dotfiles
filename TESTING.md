@@ -7,7 +7,7 @@ scripts in `bin/`, Jest covers the sample code in `test/`, and an install test
 sets up the dotfiles from scratch in an Ubuntu container.
 [CI](.github/workflows/test.yaml) runs all of these except Jest on every push.
 
-## Full test
+## Full
 
 Run these in order from the root of the checkout. Start Docker before step 5,
 for example with `colima start`.
@@ -49,7 +49,7 @@ for example with `colima start`.
      '. ~/.bash_profile; . ~/.bashrc; ~/dotfiles/bin/dotme verify'
    ```
 
-## Partial test
+## Selective
 
 Lint what you changed (step 1), then add the steps that match the change.
 
@@ -78,9 +78,9 @@ Lint what you changed (step 1), then add the steps that match the change.
    ```
 
 4. `dotfiles/`, stow or shims: run the install test, which is steps 5 and 6 of
-   the [full test](#full-test).
+   [Full](#full).
 
-5. Packages or config in `test/`: run Jest, after step 1 of the full test.
+5. Packages or config in `test/`: run Jest, after step 1 of Full.
 
    ```bash
    (cd test && pnpm exec jest)
@@ -99,9 +99,9 @@ switch back to `main` afterwards.
 
 ### Lint problems
 
-- **Prettier or ESLint not found:** install the packages (step 1 of the full
-  test) in the checkout you are testing. Run it from `test/`, as Corepack only
-  finds the pinned `pnpm` version there.
+- **Prettier or ESLint not found:** install the packages (step 1 of
+  [Full](#full)) in the checkout you are testing. Run it from `test/`, as
+  Corepack only finds the pinned `pnpm` version there.
 - **`shellcheck`, `fish` or `zsh` not installed:** the check is skipped locally
   but fails in CI. `dotme brew` installs `shellcheck`.
 - **`--changed` lists unexpected files:** it compares with `origin/main`, so run
