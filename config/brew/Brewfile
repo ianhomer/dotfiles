@@ -3,10 +3,7 @@
 # stow is the one bootstrap dependency, dotme can't link the dotfiles without it.
 brew "stow"
 
-brew "colima"
 brew "coreutils"
-# The docker CLI, which colima does not include
-brew "docker"
 brew "duti"
 brew "fd"
 brew "fish"
