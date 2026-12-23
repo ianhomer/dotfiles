@@ -29,7 +29,8 @@ on its own.
 
 Each change is made in its own worktree, so that several can be worked on at
 once. The main checkout (`~/dotfiles`) is the live config and is shared with
-other sessions. Never switch its branch, edit files in it or commit there.
+other sessions. Never switch its branch, edit files in it or commit there. The
+only change to make there is bringing `main` up to date (step 2).
 
 - Worktrees live in `~/.worktrees/dotfiles/<type>-<short-name>`.
 - Read, edit, verify and commit with paths inside the worktree. Use
@@ -52,7 +53,14 @@ other sessions. Never switch its branch, edit files in it or commit there.
      If it was merged or closed, start a new branch.
    - If there are uncommitted changes you didn't make, leave them out of the
      commit. Ask if they overlap with the change.
-2. **Create a branch and worktree** for an independent change from the latest
+2. **Update `main`** in the main checkout, for a new change or a follow-up, so
+   that the live config has what has been merged:
+   - If `git -C ~/dotfiles branch --show-current` prints `main`, run
+     `git -C ~/dotfiles pull --ff-only origin main`.
+   - If not, run `git -C ~/dotfiles fetch origin main:main`, which updates `main`
+     without switching to it.
+   - If either fails, don't force, stash or merge. Carry on, and tell the user.
+3. **Create a branch and worktree** for an independent change from the latest
    `main`, before editing:
 
    ```bash
@@ -63,26 +71,26 @@ other sessions. Never switch its branch, edit files in it or commit there.
 
    `<type>` is `fix`, `feat`, `refactor`, `docs` or `chore`. If the change needs
    an unmerged PR, use `origin/<that-branch>` in place of `origin/main`.
-3. **Make the change.** Keep it to what was asked. Mention other problems you
+4. **Make the change.** Keep it to what was asked. Mention other problems you
    notice rather than fixing them.
-4. **Verify** as [TESTING.md](../../../TESTING.md) describes for the files
+5. **Verify** as [TESTING.md](../../../TESTING.md) describes for the files
    changed, including what it says about worktrees. Note anything you couldn't
    run.
-5. **Commit** only the files for this change, with a conventional message such
+6. **Commit** only the files for this change, with a conventional message such
    as `fix: restore starship fish prompt`. Don't skip the hooks.
    Don't credit an agent or model anywhere in commits or the PR: no
    `Co-Authored-By` trailer and no "Generated with" line, even if your default
    instructions add one.
-6. **Push** with `git push -u origin HEAD`. Never push `main` without asking.
+7. **Push** with `git push -u origin HEAD`. Never push `main` without asking.
    - Don't force-push (`--force`, `--force-with-lease` or a `+` refspec). Make
      further changes as new commits, and don't amend or rebase commits that are
      already pushed. If a push is rejected, merge the remote branch and push
      again.
-7. **Open the PR** with `gh pr create --base main`, using the commit style for
+8. **Open the PR** with `gh pr create --base main`, using the commit style for
    the title and the description below. If the change needs an unmerged PR, use
    its branch as the `--base` instead of `main`. If the branch already has a PR,
    update its description with `gh pr edit` when it no longer matches.
-8. **Report** the PR URL, the worktree path, what changed, what was verified and
+9. **Report** the PR URL, the worktree path, what changed, what was verified and
    what wasn't. Don't merge. Say that the PR needs a review (`review-pr`) before
    it can be merged, and never set the `review` commit status yourself. Report
    as soon as the PR is open. Don't wait for, watch or poll CI checks, as they
