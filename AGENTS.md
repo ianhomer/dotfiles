@@ -50,7 +50,7 @@ dotme
 dotme -h
 
 # Run specific components
-dotme brew    # Install/update brew packages
+dotme-brew    # Install/update brew packages
 dotme fish    # Configure fish shell
 dotme git     # Configure git
 dotme doctor  # Check system health
@@ -107,8 +107,8 @@ MY_NOTES=my-notes
 
 The repository has pre-commit and pre-push hooks in `.hooks/`, installed by
 `dotme` or `dotme-hooks -f`. They block commits and pushes on `main`, and the
-pre-commit hook runs the [lint script](TESTING.md#lint-ci-job-lint) on what the
-branch changes. Fix what it reports, don't skip it.
+pre-commit hook runs the [lint script](TESTING.md#selective) on what the branch
+changes. Fix what it reports, don't skip it.
 
 ## Environment Notes
 
