@@ -134,6 +134,7 @@ Also confirm:
   - **[Blocker]** Must be fixed before merging (breaks a machine, loses user
     data, leaks a secret, wrong intent).
   - **[Should Fix]** Important quality, portability or edge-case concern.
-  - **[Nit]** Optional polish (non-blocking).
+  - **[Nit]** Optional polish. It still blocks the merge until it is fixed or a
+    human explicitly declines it.
 - **Verification:** Which checks were run (syntax, BATS, a `dotme-<component>
   -f` run on which OS) and which still need to be run.

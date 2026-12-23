@@ -63,8 +63,10 @@ on its own.
    its branch as the `--base` instead of `main`. If the branch already has a PR, update
    its description with `gh pr edit` when it no longer matches.
 8. **Report** the PR URL, what changed, what was verified and what wasn't. Don't
-   merge. Report as soon as the PR is open. Don't wait for, watch or poll CI
-   checks, as they are enforced at merge time.
+   merge. Say that the PR needs a review (`review-pr`) before it can be merged,
+   and never set the `review` commit status yourself. Report as soon as the PR
+   is open. Don't wait for, watch or poll CI checks, as they are enforced at
+   merge time.
 
 ## PR description
 
