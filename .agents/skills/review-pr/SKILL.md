@@ -20,6 +20,9 @@ PR's files in your own worktree (step 3), even if the branch already has one.
 
 1. **Pick the PR.** Use the number or URL the user gave. If none, use the PR for
    the current branch (`gh pr view`). If there isn't one, stop and report that.
+   If the PR already has a review from this skill, one whose body starts
+   `**Verdict:**` or `**Re-review:`, follow [Re-review](#re-review) instead of
+   the steps below. It says which of them still apply.
 2. **Read the guide.** Read `REVIEW.md` in full (at the repo root, or on
    `origin/main` if the PR branch doesn't have it), and `AGENTS.md` for
    conventions.
@@ -97,23 +100,62 @@ PR's files in your own worktree (step 3), even if the branch already has one.
 
 When the PR already has a review from this skill:
 
-1. **Gather what changed.** Read every earlier review on the PR, with all
-   threads, replies and PR comments, and the PR description. Diff from the
-   `commit_id` of the last review to the current head. If that commit is
-   unavailable or the branch was rebased or force-pushed since, review the full
-   `gh pr diff` instead.
-2. **Check each finding from every earlier review** against the code in a
-   worktree of the current head (step 3 above), not just
-   the reply or the resolved state of its thread. Then review the new commits
-   for new issues.
+A re-review is narrow. It covers the findings still open and the commits since
+the last review, not the whole PR again.
+
+1. **Gather only what's new.** Read `REVIEW.md`, but not `AGENTS.md` again
+   unless a finding or the new diff depends on it. Get the last review from
+   this skill:
+
+   ```bash
+   gh api --paginate repos/{owner}/{repo}/pulls/<pr>/reviews \
+     -q '.[] | select(.body | test("^\\*\\*(Verdict|Re-review)"))
+         | {id, commit_id, submitted_at, body}' | jq -s last
+   ```
+
+   Then the threads that are unresolved, came from that review or have a
+   comment since it, and the review bodies and PR comments:
+
+   ```bash
+   gh api graphql -F owner=<owner> -F repo=<repo> -F pr=<pr> -f query='
+     query($owner:String!,$repo:String!,$pr:Int!){
+       repository(owner:$owner,name:$repo){
+         pullRequest(number:$pr){
+           reviewThreads(first:100){ nodes{ id isResolved path line
+             comments(first:20){ nodes{ databaseId createdAt authorAssociation
+               body pullRequestReview{databaseId} } } } }
+           reviews(last:50){ nodes{ submittedAt authorAssociation body } }
+           comments(last:50){ nodes{ createdAt authorAssociation body } }
+         }
+       }
+     }' | jq --arg since <submitted_at> --argjson review <id> '
+       .data.repository.pullRequest
+       | .reviewThreads.nodes |= map(select((.isResolved | not)
+           or any(.comments.nodes[]; .createdAt > $since
+             or .pullRequestReview.databaseId == $review)))
+       | .reviews.nodes |= map(select(.submittedAt > $since and .body != ""))'
+   ```
+
+   The findings to check are those the last review left open and those raised
+   since. If one it lists as open isn't in the output, fetch that one. Don't
+   recheck findings it reports as fixed or declined.
+2. **Check those findings and the new commits.** In a worktree of the current
+   head (step 3 above), check each finding against the code, not just the reply
+   or the resolved state of its thread. Then diff from the `commit_id` of the
+   last review to the current head, and review that diff for new issues,
+   including anything it breaks that was fixed earlier. Read other files only as
+   far as the findings and the diff need. If that commit is unavailable or the
+   branch was rebased or force-pushed since, review the full `gh pr diff`
+   instead.
 3. **Always post a new review** on the current head, as in step 7 above
    (`event` `COMMENT`), even when nothing is left. Start the body with one of:
    - `**Re-review: no findings remaining**` when no findings are left.
    - `**Re-review: findings remaining**` with the number left, by tag.
 
    The number left is the total across all reviews. Follow with the Verdict,
-   the status of each earlier finding (fixed, declined by a human, or still
-   open) and Verification. Then set the `review` status as in step 8.
+   the status of each finding checked in this run (fixed, declined by a human,
+   or still open, with its `file:line` and a line on what it is) and
+   Verification. Then set the `review` status as in step 8.
 
    A finding is declined by a human when the arguments say the user declined
    it, or when a comment from the implementing agent or a person says a user
