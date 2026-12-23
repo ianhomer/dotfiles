@@ -13,8 +13,9 @@ Needed once. Commands run from the root of the checkout, and `make` lists them
 all. macOS already has `zsh`, while `make` and `python3` come with the Xcode
 Command Line Tools.
 
-1. Install `git`, `stow`, `fish` and `shellcheck` from the
-   [Brewfile](config/brew/Brewfile). **Changes your machine**\
+1. Install `git`, `stow`, `fish`, `shellcheck`, `colima`, `docker` and
+   `docker-buildx` from the [Brewfile](config/brew/Brewfile). **Changes your
+   machine**\
    `dotme-brew -f`\
    runs in: 2m
 2. Install the Node.js in [`.node-version`](dotfiles/node/.node-version) with
@@ -26,7 +27,10 @@ Command Line Tools.
 3. Install test packages, in each new checkout or worktree\
    `make setup`\
    runs in: 10s
-4. For the install test, install Docker and start it, for example with Colima\
+4. For the install test, link the `buildx` plugin and start Docker with Colima.
+   **Changes your machine**\
+   `mkdir -p ~/.docker/cli-plugins`\
+   `ln -sfn "$(brew --prefix)/opt/docker-buildx/bin/docker-buildx" ~/.docker/cli-plugins/`\
    `colima start`\
    runs in: 30s
 
