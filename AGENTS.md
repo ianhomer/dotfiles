@@ -76,12 +76,10 @@ switching the main checkout's branch, and open a pull request.
 
 ### Review
 
-When developing this repository, load the `review-pr` skill from
-[ianhomer/stream](https://github.com/ianhomer/stream), and use it to review each
-pull request. It sets the `review` status that merging requires. Read
-`.agents/skills/review-pr/SKILL.md` in the local checkout,
-`~/projects/my/stream`, and follow it from this repository. Where it links to
-`AGENTS.md`, `REVIEW.md` or `TESTING.md`, use the files here.
+The `review-pr` skill must be installed to develop this repository. See
+[ianhomer/stream](https://github.com/ianhomer/stream) for how to install it.
+Review each pull request with it, as it sets the `review` status that merging
+requires.
 
 ## Conventions
 
