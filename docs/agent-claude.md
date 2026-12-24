@@ -129,7 +129,7 @@ extends nono's `default` profile.
 | `gpg-agent`, through its socket              | Use            |
 | System temporary directories, such as `/tmp` | Read and write |
 | Your clipboard                               | Use            |
-| The network                                  | Open           |
+| The hosts in the [allow list](#network)      | Use            |
 
 It can't read your SSH key files, keychains, browser data, shell history or the
 app's private key. Your other projects aren't granted either. `/tmp` is shared
@@ -151,6 +151,24 @@ To ask what the profile allows, run:
 ```bash
 nono why --profile ~/dotfiles/dotfiles/nono/.config/nono/profiles/agent-claude.json \
   --path ~/.ssh --op read
+```
+
+## Network
+
+The sandbox reaches the network only through a proxy that `nono` runs. It allows
+the hosts in `allow_domain` in the
+[`agent-claude` profile](../dotfiles/nono/.config/nono/profiles/agent-claude.json),
+and denies everything else, including SSH. Programs that ignore the
+`HTTPS_PROXY` variable can't connect at all.
+
+The agent can't download CI job logs, as GitHub serves them from a host that
+isn't allowed. Read them on GitHub.
+
+To allow another host, add it to the profile. To ask about one, run:
+
+```bash
+nono why --profile ~/dotfiles/dotfiles/nono/.config/nono/profiles/agent-claude.json \
+  --host example.com
 ```
 
 ## Signed commits
@@ -210,7 +228,9 @@ In another repository, set the same rules before using the agent there.
 - **Your Claude account.** The agent can read the access token, which has your
   login's permissions, not only running the model. If your account is connected
   to GitHub, a connector could act there as you. Disconnect it.
-- **The network.** It is open, so the agent can send out anything it can read.
+- **The network.** The allow list narrows where data can go, but doesn't stop it
+  leaving. The agent could send what it can read to an allowed host, such as
+  with a token for another GitHub or Anthropic account.
 - **Approving.** Anything you approve merges, so read the whole change. Take
   extra care with `dotfiles/nono`, `bin/agent-claude` and CI scripts, which
   decide what the agent can do.
