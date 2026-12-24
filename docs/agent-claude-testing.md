@@ -1,4 +1,4 @@
-# Testing the agent sandbox
+# Testing agent claude
 
 How to check what [`agent-claude`](agent-claude.md) can reach, troubleshoot it
 and find weaknesses. The sandbox is the
