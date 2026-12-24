@@ -1,4 +1,4 @@
-name: test
+name: build
 
 on: [push, workflow_dispatch]
 
@@ -51,9 +51,9 @@ jobs:
       - name: lint
         run: make lint
 
-  # The one check to require before merging. Add new jobs to "needs".
+  # Required before merging, as is lint. Add new test jobs to "needs".
   test:
-    needs: [lint, test-scripts, test-dotme]
+    needs: [test-scripts, test-dotme]
     # A skipped required check counts as passing, so run even after a failure
     if: always()
     runs-on: ubuntu-latest

@@ -102,7 +102,7 @@ Files that load dependencies outside a manifest:
 
 | File                                                       | Loads                                            | Pinned       |
 | ---------------------------------------------------------- | ------------------------------------------------ | ------------ |
-| `.github/workflows/test.yaml`                              | `stow`, `ubuntu-latest` runner                   | No           |
+| `.github/workflows/build.yaml`                             | `stow`, `ubuntu-latest` runner                   | No           |
 | `Dockerfile`                                               | `archlinux` image and packages                   | No           |
 | `test/os/alpine-base/Dockerfile`                           | `alpine` image                                   | No           |
 | `test/os/arch-base/Dockerfile`                             | `archlinux` image and packages                   | No           |

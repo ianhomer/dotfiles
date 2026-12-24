@@ -5,7 +5,7 @@ them, and is tested in four ways: [`lint.sh`](test/scripts/lint.sh) checks
 syntax and formatting, Python `unittest` tests in `test/fixtures/` cover the
 scripts in `bin/`, Jest covers the sample code in `test/`, and an install test
 sets up the dotfiles from scratch in an Ubuntu container.
-[CI](.github/workflows/test.yaml) runs all of these except Jest on every push.
+[CI](.github/workflows/build.yaml) runs all of these except Jest on every push.
 
 ## Setup
 
