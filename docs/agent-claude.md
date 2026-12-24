@@ -3,7 +3,7 @@
 [`agent-claude`](../bin/agent-claude) runs Claude Code in a nono sandbox, on its
 own clone, acting on GitHub as the stream app. To set the app up, see
 [GitHub App](https://github.com/ianhomer/stream/blob/main/docs/github-app.md) in
-`stream`. Run `agent-claude` for the commands that set up its Claude token.
+`stream`. Claude needs to be logged in outside the sandbox.
 
 ## Design decisions
 
@@ -20,15 +20,12 @@ keys, to decrypt as well as sign, subject to any passphrase prompt or caching.
 Your approval of the pull request, not the signature, says you have seen a
 change.
 
-### A token for Claude, not an interactive login
+### Your own Claude login, for now
 
 The sandbox has its own Claude config directory and no keychain, so
-`agent-claude` takes a token from `claude setup-token`, kept in
-`~/agent/claude-token`.
+`agent-claude` reads your login outside it and passes in the access token.
+Separating the agent's Claude account is left for later.
 
-The agent can read the token. One from `claude setup-token` is limited to
-running the model, where an interactive login would likely leave your full
-Claude login within its reach.
-
-The cost is that the token lasts a year, and the sandbox has network access, so
-a leaked one stays usable long after the session unless you revoke it.
+The agent can read the token, and it has your login's permissions, not only
+running the model. It expires within hours, and the refresh token stays outside.
+A session that outlives the token stops working: start `agent-claude` again.
