@@ -21,5 +21,5 @@ and SHOULD are as in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119).
 - Headings SHOULD be in sentence case.
 - Commands, paths and file names SHOULD be in backticks or code blocks.
 - Comments SHOULD say why, not repeat the code.
-- Log messages SHOULD start in lower case, with no full stop.
+- Log messages SHOULD have no full stop.
 - Errors SHOULD say what to do next.

@@ -77,6 +77,8 @@ checkout's branch, open a pull request and ask for a review.
 
 ## Conventions
 
+Write docs, code comments and messages as [VOICE.md](VOICE.md) describes.
+
 ### File Organization
 
 - Each tool's dotfiles live in `dotfiles/<tool>/`
