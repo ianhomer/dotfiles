@@ -1,4 +1,5 @@
 import json
+import subprocess
 import unittest
 
 from helper import BIN, ScriptTestCase
@@ -65,6 +66,33 @@ class AgentClaudeTest(ScriptTestCase):
         )
         # The session's token is removed afterwards
         self.assertEqual(list(self.agent.glob(".session.*")), [])
+
+    def test_lists_directories_after_claude_exits(self):
+        self.stub("nono", "echo claude-ran; exit 7")
+
+        # Apart from stderr, to check that piped output stays clean
+        result = subprocess.run(
+            [str(BIN / "agent-claude")],
+            env=self.env,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            universal_newlines=True,
+            timeout=60,
+        )
+
+        self.assertEqual(result.returncode, 7, result.stderr)
+        self.assertNotIn("Agent home:", result.stdout)
+        self.assertEqual(result.stdout.splitlines()[-1], "claude-ran")
+        summary = result.stderr
+        self.assertIn("someone/thing", summary)
+        for directory in [
+            "~/agent/someone_thing-agent",
+            "~/.worktrees/someone_thing-agent",
+            "~/agent/.claude",
+        ]:
+            self.assertIn(directory, summary)
+        self.assertNotIn("claude-secret", summary)
 
     def test_keeps_preferences_and_drops_sandbox_and_permissions(self):
         config = self.home / ".claude"

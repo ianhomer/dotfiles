@@ -4,6 +4,8 @@
 #
 # Usage: agent-claude [claude arguments]
 #
+# It lists the directories it used when Claude exits.
+#
 # Run it from your checkout of a repository. Claude works in its own clone,
 # ~/agent/<owner>_<repo>-agent, and can't write to yours. Don't run git or scripts in
 # that clone, or its worktrees, outside the sandbox: review its work on GitHub.
@@ -165,8 +167,26 @@ environment+=(
 ) >/dev/null 2>&1 &
 refresher=$!
 
+# Where to find what the session used, with your home written as ~
+summary() {
+  local label dir
+  printf '\n'
+  log::info "agent-claude: $owner/$repo"
+  for label in "Clone:$clone" "Worktrees:$worktrees" "Agent home:$AGENT_HOME" \
+    "Claude config:$config" "gh config:$AGENT_HOME/.gh" \
+    "Temporary files:$AGENT_HOME/tmp"; do
+    dir=${label#*:}
+    [[ "$dir" != "$HOME"/* ]] || dir="~${dir#"$HOME"}"
+    printf '  %-17s%s\n' "${label%%:*}" "$dir"
+  done
+}
+
 cd "$clone"
+status=0
 env -i "${environment[@]}" "$(command -v nono)" run --profile "$PROFILE" \
   --allow-cwd --allow "$worktrees" --allow "$config" --allow "$AGENT_HOME/.gh" \
   --allow "$AGENT_HOME/tmp" --read "$session" --read "$stream_dir" ${reads[@]+"${reads[@]}"} \
-  -- claude --settings "$settings" "$@"
+  -- claude --settings "$settings" "$@" || status=$?
+# To stderr, so that piped output from claude -p stays clean
+summary >&2
+exit "$status"
