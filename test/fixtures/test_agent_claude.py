@@ -35,15 +35,16 @@ class AgentClaudeTest(ScriptTestCase):
         file.chmod(0o755)
         self.env["SECRET"] = "do-not-pass"
 
-    def login(self, expires):
-        credentials = {
-            "claudeAiOauth": {
-                "accessToken": "claude-secret",
-                "refreshToken": "claude-refresh",
-                "expiresAt": expires,
-            }
+    def credentials(self, expires):
+        oauth = {
+            "accessToken": "claude-secret",
+            "refreshToken": "claude-refresh",
+            "expiresAt": expires,
         }
-        self.stub("security", "echo '{}'".format(json.dumps(credentials)))
+        return json.dumps({"claudeAiOauth": oauth})
+
+    def login(self, expires):
+        self.stub("security", "echo '{}'".format(self.credentials(expires)))
 
     def test_clones_and_runs_in_its_own_checkout(self):
         self.assert_status(0, BIN / "agent-claude", "--resume")
@@ -132,6 +133,17 @@ class AgentClaudeTest(ScriptTestCase):
 
         self.assertIn("is a link", output)
         self.assertFalse(self.args.exists())
+
+    def test_reads_the_login_from_a_file_without_a_keychain(self):
+        self.stub("security", "exit 127")
+        config = self.home / ".claude"
+        config.mkdir()
+        (config / ".credentials.json").write_text(self.credentials(4102444800000))
+
+        self.assert_status(0, BIN / "agent-claude")
+
+        environment = self.environment.read_text()
+        self.assertIn("CLAUDE_CODE_OAUTH_TOKEN=claude-secret", environment)
 
     def test_stops_without_a_claude_login(self):
         self.stub("security", "exit 44")

@@ -29,3 +29,6 @@ Separating the agent's Claude account is left for later.
 The agent can read the token, and it has your login's permissions, not only
 running the model. It expires within hours, and the refresh token stays outside.
 A session that outlives the token stops working: start `agent-claude` again.
+
+An earlier version took a year-long token in `~/agent/claude-token`. Nothing
+reads it now: if you made one, delete the file and revoke the token.
