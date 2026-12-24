@@ -65,10 +65,10 @@ if status --is-interactive
     set -g fish_escape_delay_ms 200
 
     #
-    # Tweak colors for me - noise reduction, red/green color blind and
+    # Tweak colours for me - noise reduction, red/green colour blind and
     # long-sighted.
     #
-    # execute `set | grep fish_color` to see colors in use in shell
+    # execute `set | grep fish_color` to see colours in use in shell
     #
     if [ "$BG_MODE" = light ]
         set fish_color_command 000000
@@ -76,7 +76,7 @@ if status --is-interactive
         set theme_color_scheme dark
         # Command in white for clarity on dark background
         set fish_color_command ffffff
-        # red-green color blind friendly, red on dark background not good for me
+        # red-green colour blind friendly, red on dark background not good for me
         set fish_color_error 14b77b
     end
 end
@@ -90,7 +90,7 @@ if status --is-login
     set -x GPG_TTY (tty)
 end
 
-time-me "AFTER colors"
+time-me "AFTER colours"
 
 if [ {$DOT_LOG_LEVEL} -gt 2 ]
     echo "PATH = $PATH"

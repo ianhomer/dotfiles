@@ -25,7 +25,7 @@ hidden section".
 
 ### Alfred
 
-Open Alfred and add powerpack license
+Open Alfred and add powerpack licence
 
 Alfred Preferences -> Advanced -> Set Preferences folder ->
 ~/dotfiles/config/alfred
