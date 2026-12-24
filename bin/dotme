@@ -114,6 +114,7 @@ command_inner() {
   [ $DRY -eq 0 ] && dotme-git
   [ $DRY -eq 0 ] && dotme-hooks
   [ $DRY -eq 0 ] && is-macos && dotme-nono
+  [ $DRY -eq 0 ] && is-macos && dotme-claude
   [ $DRY -eq 0 ] && is-macos && dotme-osx
   [ $DRY -eq 0 ] && is-android && dotme-termux
   if is-dotme-full ; then
@@ -291,6 +292,7 @@ done
 if [[ -n "$LIST_OPTIONS" ]] ; then
   cat << EOF
 brew
+claude
 jenv
 fish
 fisher

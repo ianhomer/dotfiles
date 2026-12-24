@@ -1,0 +1,28 @@
+{
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "autoAllowBashIfSandboxed": false,
+    "excludedCommands": [],
+    "network": { "allowedDomains": [], "strictAllowlist": true }
+  },
+  "permissions": {
+    "defaultMode": "default",
+    "disableAutoMode": "disable",
+    "disableBypassPermissionsMode": "disable",
+    "blockReadsOutsideWorkingDirectories": true,
+    "blockWritesOutsideWorkingDirectories": true,
+    "deny": [
+      "Artifact",
+      "Monitor",
+      "ShareOnboardingGuide",
+      "WebFetch",
+      "WebSearch",
+      "PushNotification",
+      "RemoteTrigger",
+      "SendMessage",
+      "mcp__*"
+    ]
+  }
+}

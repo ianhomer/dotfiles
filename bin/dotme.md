@@ -31,6 +31,16 @@ Supported commands are as follows:
 - **unstow**: reverse of the **stow** operation
 - **update**: update packages already installed, e.g. brew packages
 
+## CLAUDE
+
+On macOS, **install** puts `config/claude/safe-settings.json` into your Claude
+user settings. It replaces the sandbox and permission settings on every run,
+removing any allow rules you have added, and keeps your deny and ask rules and
+other settings. The previous file is saved beside it as `settings.json.bak-*`.
+This means that plain `claude` has no network access for commands, no web or MCP
+tools, no access outside the current folder and no auto mode. Start it in the
+folder to work on, as starting it in your home folder allows all of it.
+
 ## OPTIONS
 
 - `-h`: this help

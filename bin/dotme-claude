@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+#
+# Make plain claude safe by default, with the settings in
+# config/claude/safe-settings.json merged into your user settings
+#
+# Usage: dotme-claude
+#
+# It runs every time, to put back anything that has been changed. agent-claude
+# skips these settings, as nono sandboxes it
+#
+
+set -e
+
+SAFE=~/dotfiles/config/claude/safe-settings.json
+SETTINGS="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json"
+$(shim) && cd ${ME} && . bin/i.sh
+
+mkdir -p "$(dirname "$SETTINGS")"
+[[ -s "$SETTINGS" ]] || echo '{}' > "$SETTINGS"
+
+# The sandbox and permission settings are replaced, so that nothing added to
+# them relaxes the safe ones. Your deny and ask rules, and other settings, stay
+merged=$(jq -s '.[0] as $user | .[1] as $safe | $user
+  | .sandbox = $safe.sandbox
+  | .permissions = $safe.permissions
+    + ($user.permissions // {} | with_entries(select(.key == "ask")))
+  | .permissions.deny =
+    (($user.permissions.deny // []) + $safe.permissions.deny | unique)' \
+  "$SETTINGS" "$SAFE")
+
+if [[ "$(jq -S . "$SETTINGS")" != "$(jq -S . <<<"$merged")" ]] ; then
+  # A new name each time, so that a later run keeps your original
+  backup="$SETTINGS.bak-$(date +%Y%m%d-%H%M%S)"
+  log:: "making claude safe by default, was saved as $backup"
+  cp "$SETTINGS" "$backup"
+  printf '%s\n' "$merged" > "$SETTINGS"
+fi
