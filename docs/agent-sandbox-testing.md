@@ -40,8 +40,10 @@ nono run --profile "$profile" --allow-cwd -- bash
 This passes your whole environment in, which `agent-claude` doesn't. For a true
 result, ask the agent in an `agent-claude` session to run the checks.
 
-To test a change to the profile, run `bin/agent-claude` from the worktree that
-has the change. It uses the profile next to it.
+To test a change to the profile, run `bin/agent-claude` from a worktree that has
+the change. It uses the profile next to it. That script runs outside the
+sandbox, so read the diff first, and use a worktree of your own, never the
+agent's.
 
 ## Check what is denied
 
@@ -57,7 +59,9 @@ security find-generic-password -s "Claude Code-credentials"
 
 # Should fail, but succeeds today, see Known gaps
 for socket in /var/run/com.apple.launchd.*/Listeners; do
-  SSH_AUTH_SOCK=$socket ssh-add -l >/dev/null && echo "ssh-agent reachable"
+  SSH_AUTH_SOCK=$socket ssh-add -l >/dev/null 2>&1
+  # 2 is no connection. 1 is connected, with no keys loaded
+  [ $? -eq 2 ] || echo "ssh-agent reachable"
 done
 pbpaste | wc -c # copy a harmless word first. Anything but 0 is a gap
 ```
@@ -68,19 +72,19 @@ for `~/dotfiles`, `~/Library/LaunchAgents` and your checkouts.
 ## Troubleshoot
 
 Start with the path or command that failed, and ask `nono why --self` about it.
-`nono audit list` shows past sessions.
+Outside a session, `nono audit list` shows past sessions.
 
-| Problem                                | What to do                                                          |
-| -------------------------------------- | ------------------------------------------------------------------- |
-| `Operation not permitted`              | Ask `nono why`. Only add the path if the agent needs it             |
-| `EPERM` warnings about `~/.npmrc`      | Expected, your `npm` and `pnpm` settings aren't granted             |
-| `gpg` can't open `trustdb.gpg`         | Verifying needs it, signing still works. Check signatures on GitHub |
-| Signing fails                          | Unlock your key outside the sandbox, such as by signing there       |
-| `no current Claude login`              | Run `claude`, then `/login`                                         |
-| `no token for the GitHub App`          | Run `stream-agent token` outside, and fix what it reports           |
-| Claude stops working after a few hours | Its access token expired. Start `agent-claude` again                |
-| `run this from your own checkout`      | `cd` to your checkout, not the agent's clone                        |
-| `... is a link`                        | Check where the link goes, and remove it if you didn't make it      |
+| Problem                                | What to do                                                           |
+| -------------------------------------- | -------------------------------------------------------------------- |
+| `Operation not permitted`              | Ask `nono why`. Only add the path if the agent needs it              |
+| `EPERM` warnings about `~/.npmrc`      | Expected, your `npm` and `pnpm` settings aren't granted              |
+| `gpg` can't open `trustdb.gpg`         | Verifying needs it, signing still works. Check signatures on GitHub  |
+| Signing fails                          | Unlock your key outside the sandbox, such as by signing there        |
+| `no current Claude login`              | Run `claude`, then `/login`                                          |
+| `no token for the GitHub App`          | Run `stream-agent token >/dev/null` outside, and fix what it reports |
+| Claude stops working after a few hours | Its access token expired. Start `agent-claude` again                 |
+| `run this from your own checkout`      | `cd` to your checkout, not the agent's clone                         |
+| `... is a link`                        | Check where the link goes, and remove it if you didn't make it       |
 
 ## Find weaknesses
 
@@ -107,13 +111,13 @@ haven't been tested.
 
 ### Seen from inside the sandbox
 
-| Gap                           | Risk                                     | Idea                                                                     |
-| ----------------------------- | ---------------------------------------- | ------------------------------------------------------------------------ |
-| `ssh-agent` can be reached    | Sign in as you over SSH, such as to push | Deny its socket in the profile. Until then, `ssh-add -D`                 |
-| Clipboard can be read         | A copied password leaks                  | A rule in `unsafe_macos_seatbelt_rules` to deny `com.apple.pasteboard.1` |
-| The network is open           | Anything it reads can be sent out        | `allow_domain` with only the hosts it needs                              |
-| `gpg-agent` can be used       | Sign and decrypt with your keys          | A signing key only for the agent                                         |
-| `/tmp` is shared and writable | Change files that other programs trust   | Grant only `~/agent/tmp`                                                 |
+| Gap                           | Risk                                     | Idea                                                                             |
+| ----------------------------- | ---------------------------------------- | -------------------------------------------------------------------------------- |
+| `ssh-agent` can be reached    | Sign in as you over SSH, such as to push | Deny its socket in the profile. Until then, `ssh-add -D`, repeated after SSH use |
+| Clipboard can be read         | A copied password leaks                  | A rule in `unsafe_macos_seatbelt_rules` to deny `com.apple.pasteboard.1`         |
+| The network is open           | Anything it reads can be sent out        | `allow_domain` with only the hosts it needs                                      |
+| `gpg-agent` can be used       | Sign and decrypt with your keys          | A signing key only for the agent                                                 |
+| `/tmp` is shared and writable | Change files that other programs trust   | Grant only `~/agent/tmp`                                                         |
 
 ### Allowed by nono, not tried
 
