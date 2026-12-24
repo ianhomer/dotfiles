@@ -15,8 +15,9 @@ your name and are signed with your GPG key, as `main` requires signed commits.
 The app has no signing key. Committing as the app, verified, would mean creating
 commits through GitHub's API, which isn't worth the extra tooling for now.
 
-The cost is that the sandbox can use your `gpg-agent`, so the agent can sign as
-you. Your approval of the pull request, not the signature, says you have seen a
+The cost is that the sandbox can use your `gpg-agent`, so the agent can use your
+keys, to decrypt as well as sign, subject to any passphrase prompt or caching.
+Your approval of the pull request, not the signature, says you have seen a
 change.
 
 ### A token for Claude, not an interactive login
@@ -28,3 +29,6 @@ The sandbox has its own Claude config directory and no keychain, so
 The agent can read the token. One from `claude setup-token` is limited to
 running the model, where an interactive login would likely leave your full
 Claude login within its reach.
+
+The cost is that the token lasts a year, and the sandbox has network access, so
+a leaked one stays usable long after the session unless you revoke it.
