@@ -1,4 +1,4 @@
-# Manual Configuration OSX
+# Manual configuration OSX
 
 I've not worked out how to automate all configuration. Until I do, this is what
 I manually do on each environment.
@@ -25,12 +25,12 @@ hidden section".
 
 ### Alfred
 
-Open Alfred and add powerpack license
+Open Alfred and add powerpack licence
 
 Alfred Preferences -> Advanced -> Set Preferences folder ->
-~/dotfiles/config/alfred
+`~/dotfiles/config/alfred`
 
-## Login Items
+## Login items
 
 Set the following to start on login
 
@@ -67,7 +67,7 @@ files choosing `~/gdrive` as the location.
 
 - `~/.local/share/buku/`
 
-## Install Apps
+## Install apps
 
 I often use the following, installing them manually as needed
 
@@ -103,7 +103,7 @@ For Android Studio projects generate a .env in your project hierarchy
 cat-dotenv-android > .env
 ```
 
-## Uninstall Apps
+## Uninstall apps
 
 I uninstall the follow apps since they provide no value to me:
 
@@ -121,19 +121,19 @@ Optimise slack performance
 
 Preferences -> Accessibility -> Allow animated images and emoji
 
-### Dock & Menu Bar Configuration - MacOS
+### Dock & menu bar configuration - MacOS
 
 - Show Date - Always
 - Now Playing - Untick Show in Menu Bar
 - Click wallpaper to reveal desktop - Only in stage manager
 
-### Trackpad Configuration - MacOS
+### Trackpad configuration - MacOS
 
 System preferences -> Trackpad -> Point & Click
 
 - Disable Look up & data detectors
 
-### Keyboard Configuration - MacOS
+### Keyboard configuration - MacOS
 
 Disable all keyboard shortcuts I don't use.
 
@@ -214,7 +214,7 @@ for vim like keys in browser. Type `?` in browser for help.
 
 Settings -> Keyboard Shortcuts -> Keyboard shortcuts on
 
-### M1 Tweaks
+### M1 tweaks
 
 #### .NET
 

@@ -1,6 +1,6 @@
-# Manual Configuration Termux
+# Manual configuration Termux
 
-## Samsung Keyboard Layout
+## Samsung keyboard layout
 
 - Number keys **off** to give more screen space
 - Alternative characters **on**
