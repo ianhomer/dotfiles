@@ -14,7 +14,7 @@ of unsigned commits.
 
 ## Known issues
 
-My Mac keyboard got it's ~ character mapped incorrectly I had to reset the
+My Mac keyboard got its `~` character mapped incorrectly. I had to reset the
 keyboard with
 
     sudo mv /Library/Preferences/com.apple.keyboardtype.plist ~/tmp

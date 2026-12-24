@@ -11,7 +11,7 @@
 # review the batch before merging. I tend to have one batch open at a time per
 # device, and a batch tends to cover a days work. This allows me to collect my
 # thoughts in a batch and use git to review the changes. It also allows me to
-# jump between devices. This git commmand aims to make this easy for me.
+# jump between devices. This git command aims to make this easy for me.
 #
 
 set -e
@@ -136,7 +136,7 @@ function completeBatch {
       fi
       set -e
       # Squash merge onto trunk with auto commit message. If there
-      # are comflicts then this will fail and the conflict should be resolved
+      # are conflicts then this will fail and the conflict should be resolved
       # manually.
       log::info "Merging batch into trunk"
       git checkout $trunk

@@ -39,7 +39,7 @@ Set the following to start on login
 
 ## Finder
 
-- Show hidden files, by clicking `commannd+shift+.`
+- Show hidden files, by clicking `command+shift+.`
 
 - Settings
   - Keep folders on top when sorting by name

@@ -1,6 +1,6 @@
 FROM alpine:latest
 
-# Commands used for explority testing
+# Commands used for exploratory testing
 RUN echo dotme >> /root/.bash_history
 RUN echo dotme full >> /root/.bash_history
 RUN echo bash >> /root/.ash_history

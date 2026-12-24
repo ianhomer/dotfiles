@@ -101,7 +101,7 @@ command_inner() {
   command_initialise
   [ $DRY -eq 0 ] && dotme-doctor
   if command -v stow &> /dev/null ; then
-    # stow early if stow alreay installed, otherwise we have to wait for package
+    # stow early if stow already installed, otherwise we have to wait for package
     # to be installed
     dotme-stow -d $DOTFILES_DOTFILES
     stowedEarly="y"
@@ -181,7 +181,7 @@ command_clean() {
   return 0
 }
 
-# Unistall dotfiles. Note that this does not (at this time), unstill brew
+# Uninstall dotfiles. Note that this does not (at this time), uninstall brew
 # packages.
 command_uninstall() {
   log::o "uninstalling dotfiles ..."

@@ -141,7 +141,7 @@ function fixUpstream() {
 }
 
 
-[[ -n "${verbose}" ]] && echo "deleting identites from SSH agent"
+[[ -n "${verbose}" ]] && echo "deleting identities from SSH agent"
 ssh-add -q -D
 [[ -n "${verbose}" ]] && ssh-add -l
 

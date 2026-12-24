@@ -59,7 +59,7 @@ def main(argv):
   if not os.path.exists(kataDirectory):
     if not os.path.exists(DOJO_DIRECTORY):
       if not os.path.exists(PROJECTS_DIRECTORY):
-        # Require projects directry to be previously created as safety guard
+        # Require projects directory to be previously created as safety guard
         print(f"Please create {PROJECTS_DIRECTORY}")
       print(f"Creating dojo directory {DOJO_DIRECTORY}")
       os.mkdir(DOJO_DIRECTORY)

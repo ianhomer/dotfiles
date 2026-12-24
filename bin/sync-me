@@ -35,10 +35,10 @@ if [[ "$1" == *\/* ]] ; then
   fi
 
   if [[ "$1" == */ ]] ; then
-    log::exit "Please remote / from end of source"
+    log::exit "Please remove the trailing / from end of source"
   fi
   if [[ "$2" == */ ]] ; then
-    log::exit "Please remote / from end of destination"
+    log::exit "Please remove the trailing / from end of destination"
   fi
 
   from="$1"
@@ -86,7 +86,7 @@ rsync ${args} "$from"/* "$to"
 log:: "sync down"
 rsync ${args} "$to"/* "$from"
 
-# Eyes on thing cound in case something going odd with syncing
+# Eyes on thing count in case something goes odd with syncing
 thingCount=`find ~/Dropbox/things -type f | wc -l`
 log:: "thing count : ${thingCount}"
 
