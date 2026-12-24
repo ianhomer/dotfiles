@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+#
+# Make plain claude safe by default, with the settings in
+# config/claude/safe-settings.json merged into your user settings
+#
+# Usage: dotme-claude
+#
+# It runs every time, to put back anything that has been changed. agent-claude
+# skips these settings, as nono sandboxes it
+#
+
+set -e
+
+SAFE=~/dotfiles/config/claude/safe-settings.json
+SETTINGS="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json"
+$(shim) && cd ${ME} && . bin/i.sh
+
+mkdir -p "$(dirname "$SETTINGS")"
+[[ -s "$SETTINGS" ]] || echo '{}' > "$SETTINGS"
+
+# Safe values win, and your other settings and deny rules are kept
+merged=$(jq -s '.[0] as $user | .[1] as $safe | $user * $safe
+  | .permissions.deny =
+    (($user.permissions.deny // []) + $safe.permissions.deny | unique)' \
+  "$SETTINGS" "$SAFE")
+
+if [[ "$(jq -S . "$SETTINGS")" != "$(jq -S . <<<"$merged")" ]] ; then
+  log:: "making claude safe by default, was saved as $SETTINGS.bak"
+  cp "$SETTINGS" "$SETTINGS.bak"
+  printf '%s\n' "$merged" > "$SETTINGS"
+fi

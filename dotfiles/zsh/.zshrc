@@ -24,3 +24,15 @@ source <(fzf --zsh)
 if [ -f ~/.docker/init-zsh.sh ] ; then
   source ~/.docker/init-zsh.sh || true # Added by Docker Desktop
 fi
+
+# Claude's safe defaults stop scripts reading your home directory, and user
+# settings can't name the current directory, so allow it here
+claude() {
+  # Not from the home directory or above it, which would allow all of it
+  if [[ "$HOME/" == "${PWD%/}"/* ]] ; then
+    command claude "$@"
+  else
+    command claude --settings "$(jq -nc --arg dir "$PWD" \
+      '{sandbox: {filesystem: {allowRead: [$dir]}}}')" "$@"
+  fi
+}
