@@ -86,6 +86,7 @@ class AgentClaudeTest(ScriptTestCase):
         self.assertEqual(result.stdout.splitlines()[-1], "claude-ran")
         summary = result.stderr
         self.assertIn("someone/thing", summary)
+        self.assertIn("agent-claude --resume", summary)
         for directory in [
             "~/agent/someone_thing-agent",
             "~/.worktrees/someone_thing-agent",
