@@ -31,8 +31,15 @@ class DotmeClaudeTest(ScriptTestCase):
             json.dumps(
                 {
                     "model": "sonnet",
-                    "sandbox": {"enabled": False},
-                    "permissions": {"defaultMode": "auto", "deny": ["Task"]},
+                    "sandbox": {
+                        "enabled": False,
+                        "filesystem": {"allowWrite": ["~/"]},
+                    },
+                    "permissions": {
+                        "defaultMode": "auto",
+                        "allow": ["Bash(curl *)"],
+                        "deny": ["Task"],
+                    },
                 }
             )
         )
@@ -42,6 +49,8 @@ class DotmeClaudeTest(ScriptTestCase):
         self.assertTrue(settings["sandbox"]["enabled"])
         self.assertEqual(settings["permissions"]["defaultMode"], "default")
         self.assertIn("Task", settings["permissions"]["deny"])
+        self.assertNotIn("allow", settings["permissions"])
+        self.assertNotIn("filesystem", settings["sandbox"])
 
     def test_leaves_safe_settings_alone(self):
         backup = self.settings.with_name("settings.json.bak")

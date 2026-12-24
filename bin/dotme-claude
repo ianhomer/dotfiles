@@ -18,8 +18,12 @@ $(shim) && cd ${ME} && . bin/i.sh
 mkdir -p "$(dirname "$SETTINGS")"
 [[ -s "$SETTINGS" ]] || echo '{}' > "$SETTINGS"
 
-# Safe values win, and your other settings and deny rules are kept
-merged=$(jq -s '.[0] as $user | .[1] as $safe | $user * $safe
+# The sandbox and permission settings are replaced, so that nothing added to
+# them relaxes the safe ones. Your deny and ask rules, and other settings, stay
+merged=$(jq -s '.[0] as $user | .[1] as $safe | $user
+  | .sandbox = $safe.sandbox
+  | .permissions = $safe.permissions
+    + ($user.permissions // {} | with_entries(select(.key == "ask")))
   | .permissions.deny =
     (($user.permissions.deny // []) + $safe.permissions.deny | unique)' \
   "$SETTINGS" "$SAFE")
