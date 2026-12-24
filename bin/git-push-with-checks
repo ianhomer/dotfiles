@@ -41,7 +41,7 @@ fi
 
 COUNT=$(git rev-list --count $RANGE)
 if [[ $COUNT -eq 0 ]]; then
-  echo "✅ No commits to push."
+  echo "✅ No commits to push"
   exit 0
 fi
 
@@ -55,20 +55,20 @@ for commit in $(git rev-list "$RANGE"); do
   if ! git verify-commit "$commit" >/dev/null 2>&1; then
     ((UNSIGNED_COUNT++))
     git log $commit -n 1
-    echo "❌ Unsigned commit: $commit."
+    echo "❌ Unsigned commit: $commit"
   fi
 done
 
 # 4. Final Decision
 if [[ $UNSIGNED_COUNT -gt 0 ]]; then
   echo "---------------------------------------------------------------"
-  echo "ABORTED: $UNSIGNED_COUNT unsigned commit(s) found."
-  echo "Run 'git sign' to fix them before pushing."
+  echo "ABORTED: $UNSIGNED_COUNT unsigned commit(s) found"
+  echo "Run 'git sign' to fix them before pushing"
   echo "---------------------------------------------------------------"
   exit 1
 elif [ "$DRY_RUN" = true ]; then
-  echo "✅ DRY RUN: All unpushed commits are signed. No push executed."
+  echo "✅ DRY RUN: All unpushed commits are signed. No push executed"
 else
-  echo "✅ All unpushed commits are signed."
+  echo "✅ All unpushed commits are signed"
   git push
 fi

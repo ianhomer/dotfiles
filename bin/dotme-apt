@@ -32,7 +32,7 @@ if [ $(sudo -n -l apt) = "/usr/bin/apt" ] ; then
     unzip
 
 else
-  log::warn "user does not have permission to run apt."
+  log::warn "user does not have permission to run apt"
   log::info "consider adding an entry in /etc/sudoers"
   exit
 fi
