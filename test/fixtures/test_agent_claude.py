@@ -38,7 +38,7 @@ class AgentClaudeTest(ScriptTestCase):
     def test_clones_and_runs_in_its_own_checkout(self):
         self.assert_status(0, BIN / "agent-claude", "--resume")
 
-        clone = self.agent / "someone-thing-agent"
+        clone = self.agent / "someone_thing-agent"
         self.assertIn(
             "https://github.com/someone/thing.git {}".format(clone),
             self.cloned.read_text(),
@@ -115,7 +115,7 @@ class AgentClaudeTest(ScriptTestCase):
         self.assertIn("CLAUDE_CODE_OAUTH_TOKEN=claude-secret", environment)
 
     def test_refuses_a_link_in_place_of_the_clone(self):
-        (self.agent / "someone-thing-agent").symlink_to(self.home)
+        (self.agent / "someone_thing-agent").symlink_to(self.home)
 
         output = self.assert_status(1, BIN / "agent-claude")
 

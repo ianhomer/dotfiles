@@ -5,7 +5,7 @@
 # Usage: agent-claude [claude arguments]
 #
 # Run it from your checkout of a repository. Claude works in its own clone,
-# ~/agent/<owner>-<repo>-agent, and can't write to yours. Don't run git or scripts in
+# ~/agent/<owner>_<repo>-agent, and can't write to yours. Don't run git or scripts in
 # that clone, or its worktrees, outside the sandbox: review its work on GitHub.
 #
 # Needs stream-agent set up, see docs/github-app.md in ianhomer/stream, and a
@@ -50,9 +50,10 @@ done
 # Stop here, rather than start an agent that can't sign in
 "$STREAM_AGENT" token >/dev/null || fail "no token for the GitHub App"
 
-# Named by owner too, as a fork and its upstream must not share a clone
-clone="$AGENT_HOME/$owner-$repo-agent"
-worktrees="$HOME/.worktrees/$owner-$repo-agent"
+# Named by owner too, as a fork and its upstream must not share a clone. Owner
+# names can't contain _, so no two repositories get the same folder
+clone="$AGENT_HOME/${owner}_${repo}-agent"
+worktrees="$HOME/.worktrees/${owner}_${repo}-agent"
 config="$AGENT_HOME/.claude"
 # A link left by an earlier session would widen what the sandbox is given
 for dir in "$AGENT_HOME" "$clone" "$worktrees" "$config" "$AGENT_HOME/.gh" \
