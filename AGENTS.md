@@ -71,9 +71,17 @@ including verifying a change.
 
 ## Making Changes
 
-Make each change on its own branch and open a pull request. The agent skills
-that implement and review changes are in
-[ianhomer/stream](https://github.com/ianhomer/stream).
+Make each change on its own branch, in a worktree outside `~/dotfiles` without
+switching the main checkout's branch, and open a pull request.
+
+### Review
+
+When developing this repository, load the `review-pr` skill from
+[ianhomer/stream](https://github.com/ianhomer/stream), and use it to review each
+pull request. It sets the `review` status that merging requires. Read
+`.agents/skills/review-pr/SKILL.md` in the local checkout,
+`~/projects/my/stream`, and follow it from this repository. Where it links to
+`AGENTS.md`, `REVIEW.md` or `TESTING.md`, use the files here.
 
 ## Conventions
 

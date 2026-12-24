@@ -110,8 +110,9 @@ Is it easy to understand, verify and maintain?
 
 ## Quick checks before approving
 
-CI and `review-pr`'s setup script run these, so a reviewer doesn't repeat them
-by hand.
+CI and the setup script of `review-pr`, from
+[ianhomer/stream](https://github.com/ianhomer/stream), run these, so a reviewer
+doesn't repeat them by hand.
 
 ```bash
 bash test/scripts/lint.sh             # all linting, changes nothing
