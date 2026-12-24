@@ -17,7 +17,6 @@ fi
 cd ${ME}/test
 # packages must be installed in test so that LSP completion works on test files
 
-pnpm install
-pnpm update --latest
+pnpm install --frozen-lockfile
 
 should-run -fu $0

@@ -97,7 +97,6 @@ installs, not upgrades):
 | `bin/dotme-brew`   | `brew upgrade`                     |
 | `bin/dotme-node`   | Global update                      |
 | `bin/dotme-pacman` | `pacman -Syu`                      |
-| `bin/dotme-test`   | `pnpm update --latest` in `test/`  |
 
 Files that load dependencies outside a manifest:
 

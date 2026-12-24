@@ -135,8 +135,9 @@ Fixing warnings and upgrades from `dotme` runs.
   entries use an exact version. Don't update with `--latest`. Each global
   package is installed in isolation, so linter plugins belong in a project's own
   `package.json`.
-- `test/`: `dotme-test` runs `pnpm update --latest`. Hold back a package with
-  `pnpm.updateConfig.ignoreDependencies` in `test/package.json`.
+- `test/`: `dotme-test` installs from the lockfile and doesn't upgrade. Upgrade
+  with `pnpm update --latest` in `test/` and commit the result. Hold back a
+  package with `pnpm.updateConfig.ignoreDependencies` in `test/package.json`.
 - `typescript` in `test/` is the 6.0 compatibility package, as
   `typescript-eslint` can't use 7 yet. `@typescript/native` provides `tsc` 7.
 - `test/package.json` overrides `glob` to silence deprecations. Try removing the
