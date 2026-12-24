@@ -76,10 +76,10 @@ switching the main checkout's branch, and open a pull request.
 
 ### Review
 
-The `review-pr` skill must be installed to develop this repository. See
-[ianhomer/stream](https://github.com/ianhomer/stream) for how to install it.
-Review each pull request with it, as it sets the `review` status that merging
-requires.
+The agent skills must be installed to develop this repository, as described in
+the [ianhomer/stream README](https://github.com/ianhomer/stream#readme). Review
+each pull request with the `review-pr` skill, as it sets the `review` status
+that merging requires.
 
 ## Conventions
 
