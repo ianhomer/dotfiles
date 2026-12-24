@@ -57,6 +57,17 @@ Claude login isn't ready.
 When Claude exits, it lists the repository and the directories that the session
 used, described in [A separate file space](#a-separate-file-space).
 
+To restart an earlier session, run this from a checkout of the same repository:
+
+```bash
+agent-claude --resume
+```
+
+It lists the sessions to pick from. Add a session ID to go straight to one, or
+use `--continue` for the latest. When Claude exits, it suggests
+`claude --resume`, but plain `claude` can't see the agent's sessions, so use
+`agent-claude`.
+
 ## The GitHub App
 
 The agent is a separate actor on GitHub, so that GitHub can tell its work from

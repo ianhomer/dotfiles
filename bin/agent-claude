@@ -4,6 +4,8 @@
 #
 # Usage: agent-claude [claude arguments]
 #
+# For example, agent-claude --resume to restart an earlier session.
+#
 # It lists the directories it used when Claude exits.
 #
 # Run it from your checkout of a repository. Claude works in its own clone,
@@ -181,6 +183,8 @@ summary() {
     [[ "$dir" != "$HOME"/* ]] || dir="~${dir#"$HOME"}"
     printf '  %-17s%s\n' "${label%%:*}" "$dir"
   done
+  # Claude suggests claude --resume, which can't see the sessions kept here
+  printf '\nTo resume, run from this checkout: agent-claude --resume [session id]\n'
 }
 
 cd "$clone"
