@@ -25,3 +25,9 @@ and SHOULD are as in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119).
 - Comments SHOULD say why, not repeat the code.
 - Log messages SHOULD have no full stop.
 - Errors SHOULD say what to do next.
+
+## Documentation
+
+- SHOULD NOT copy what a configuration file holds, such as allowed hosts,
+  package lists or settings. Link to the file as the source of truth.
+- SHOULD explain what the configuration is for and how to change it.
