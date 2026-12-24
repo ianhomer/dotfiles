@@ -67,7 +67,7 @@ The key stays outside the sandbox. For each session, `agent-claude`:
    only read
 2. refreshes it from outside, checking every minute
 3. gives the sandbox a `gh` and a `git` credential helper that read it
-4. rewrites SSH GitHub URLs to HTTPS, as the sandbox has no SSH keys
+4. rewrites SSH GitHub URLs to HTTPS, so that `git` pushes as the app
 5. deletes the directory when Claude exits
 
 The app can push branches, open and review pull requests, set commit statuses
