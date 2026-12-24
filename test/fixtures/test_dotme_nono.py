@@ -36,10 +36,10 @@ class DotmeNonoTest(ScriptTestCase):
             self.calls(), ["pull example/pack@1.2.3", "pin example/pack"]
         )
 
-    def test_failed_pull_is_retried(self):
+    def test_failed_pull_is_retried_without_stopping_dotme(self):
         self.stub("nono", 'echo "$@" >> "{}"; exit 1'.format(self.log))
-        self.assert_status(1, BIN / "dotme-nono")
-        self.assert_status(1, BIN / "dotme-nono")
+        self.assert_status(0, BIN / "dotme-nono")
+        self.assert_status(0, BIN / "dotme-nono")
         self.assertEqual(self.calls(), ["pull example/pack@1.2.3"] * 2)
 
 

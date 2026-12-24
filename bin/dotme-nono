@@ -20,9 +20,12 @@ fi
 
 for pack in $(grep -v '^#' "$NONO_PACKS") ; do
   log:: "installing nono pack $pack"
-  nono pull "$pack"
-  # Stop "nono update" moving the version
-  nono pin "${pack%@*}"
+  # Stop "nono update" moving the version once pulled
+  if ! { nono pull "$pack" && nono pin "${pack%@*}" ; } ; then
+    # Leave the run unmarked so it is retried, without stopping dotme
+    log::info "failed to install nono pack $pack"
+    exit 0
+  fi
 done
 
 should-run -fu $0
