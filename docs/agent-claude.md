@@ -1,0 +1,30 @@
+# agent-claude
+
+[`agent-claude`](../bin/agent-claude) runs Claude Code in a nono sandbox, on its
+own clone, acting on GitHub as the stream app. To set the app up, see
+[GitHub App](https://github.com/ianhomer/stream/blob/main/docs/github-app.md) in
+`stream`. Run `agent-claude` for the commands that set up its Claude token.
+
+## Design decisions
+
+### Commits are yours, pull requests are the app's
+
+The app pushes and opens pull requests, so you can approve them. Commits keep
+your name and are signed with your GPG key, as `main` requires signed commits.
+
+The app has no signing key. Committing as the app, verified, would mean creating
+commits through GitHub's API, which isn't worth the extra tooling for now.
+
+The cost is that the sandbox can use your `gpg-agent`, so the agent can sign as
+you. Your approval of the pull request, not the signature, says you have seen a
+change.
+
+### A token for Claude, not an interactive login
+
+The sandbox has its own Claude config directory and no keychain, so
+`agent-claude` takes a token from `claude setup-token`, kept in
+`~/agent/claude-token`.
+
+The agent can read the token. One from `claude setup-token` is limited to
+running the model, where an interactive login would likely leave your full
+Claude login within its reach.
