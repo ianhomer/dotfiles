@@ -31,19 +31,19 @@ fail() {
 }
 
 command -v nono >/dev/null || fail "nono is not installed, run dotme-brew -f"
-[[ -x "$STREAM_AGENT" ]] || fail "$STREAM_AGENT not found"
+[[ -x "$STREAM_AGENT" ]] || fail "$STREAM_AGENT not found, set it up as docs/github-app.md in ianhomer/stream says"
 # Git runs commands named in a repository's config, so never run it here, where
 # the sandbox can write
 case "$PWD/" in
   "$AGENT_HOME"/* | "$HOME"/.worktrees/*-agent/*)
     fail "run this from your own checkout" ;;
 esac
-origin=$(git remote get-url origin 2>/dev/null) || fail "no origin remote here"
-[[ "$origin" =~ github\.com[:/]([^/]+)/([^/]+)$ ]] || fail "not on GitHub"
+origin=$(git remote get-url origin 2>/dev/null) || fail "no origin remote here, run this from a checkout of a GitHub repository"
+[[ "$origin" =~ github\.com[:/]([^/]+)/([^/]+)$ ]] || fail "origin is not on GitHub, run this from a checkout of a GitHub repository"
 owner=${BASH_REMATCH[1]}
 repo=${BASH_REMATCH[2]%.git}
 for name in "$owner" "$repo"; do
-  [[ "$name" =~ ^[A-Za-z0-9_][A-Za-z0-9._-]*$ ]] || fail "unexpected name $name"
+  [[ "$name" =~ ^[A-Za-z0-9_][A-Za-z0-9._-]*$ ]] || fail "unexpected name $name, check the origin URL"
 done
 
 # The access token of your own Claude login, from the keychain on macOS
@@ -57,7 +57,7 @@ claude_token=$(claude_login | jq -r '.claudeAiOauth
   | select(.expiresAt / 1000 > now + 300) | .accessToken // empty') || true
 [[ -n "$claude_token" ]] ||
   fail "no current Claude login, run claude (and /login if asked), then retry"
-"$STREAM_AGENT" token >/dev/null || fail "no token for the GitHub App"
+"$STREAM_AGENT" token >/dev/null || fail "no token for the GitHub App, run $STREAM_AGENT token >/dev/null and fix what it reports"
 
 # Named by owner too, as a fork and its upstream must not share a clone. Owner
 # names can't contain _, so no two repositories get the same folder
@@ -67,7 +67,7 @@ config="$AGENT_HOME/.claude"
 # A link left by an earlier session would widen what the sandbox is given
 for dir in "$AGENT_HOME" "$clone" "$worktrees" "$config" "$AGENT_HOME/.gh" \
   "$AGENT_HOME/tmp"; do
-  [[ ! -L "$dir" ]] || fail "$dir is a link"
+  [[ ! -L "$dir" ]] || fail "$dir is a link, remove it and retry"
 done
 mkdir -p "$worktrees" "$config" "$AGENT_HOME/.gh" "$AGENT_HOME/tmp"
 
@@ -88,12 +88,12 @@ refresh() {
   "$STREAM_AGENT" token >"$session/token.new" &&
     mv -f "$session/token.new" "$session/token"
 }
-refresh || fail "no token for the GitHub App"
+refresh || fail "no token for the GitHub App, run $STREAM_AGENT token >/dev/null and fix what it reports"
 
 # The real gh, not stream-agent's, which needs the key
 path=$(printf '%s' "$PATH" | tr ':' '\n' |
   grep -v '/.config/stream-agent/bin$' | paste -sd: -)
-gh=$(PATH="$path" command -v gh) || fail "gh is not installed"
+gh=$(PATH="$path" command -v gh) || fail "gh is not installed, run dotme-brew -f"
 mkdir "$session/bin"
 printf '#!/bin/sh\nGH_TOKEN="$(cat %q)" exec %q "$@"\n' \
   "$session/token" "$gh" >"$session/bin/gh"
@@ -136,7 +136,7 @@ user_settings="$HOME/.claude/settings.json"
 settings=$(jq -cs '((.[0] // {}) | {model, theme, attribution}
   | with_entries(select(.value))) +
   {sandbox: {enabled: false}, permissions: {defaultMode: "auto"}}' \
-  "$user_settings") || fail "could not read $HOME/.claude/settings.json"
+  "$user_settings") || fail "could not read $HOME/.claude/settings.json, check that it is valid JSON"
 
 # Only these variables reach the sandbox, as your shell may export secrets
 environment=()

@@ -22,17 +22,17 @@ keyboard with
 Then restart my machine, to go through the keyboard re-initialisation. It then
 remapped the ~ AOK. Not sure why it got it wrong first time.
 
-## keyboard troubleshooting
+## Keyboard troubleshooting
 
 In vi -> i -> `Ctrl+v` -> `key` combo => vi prints raw code.
 
-## Reset Alfred Preferences
+## Reset Alfred preferences
 
 To change Alfred to use local preferences, not synced one :
 
     mv ~/Library/Application\ Support/Alfred/prefs.json ~/tmp/alfred-prefs.json
 
-## Troubleshoot Vim Performance
+## Troubleshoot Vim performance
 
     :profile start vim-performance.log
     :profile file *

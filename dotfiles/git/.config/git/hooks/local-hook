@@ -38,7 +38,7 @@ if [ "$HOOK_NAME" = "pre-push" ]; then
       echo "${HOOK_NAME} : ${commit}"
       if ! git verify-commit "$commit" >/dev/null 2>&1; then
         git log $commit -n 1
-        echo "❌ GLOBAL REJECT: Unsigned commit $commit."
+        echo "❌ GLOBAL REJECT: Unsigned commit $commit"
         FAIL=1
       fi
     done

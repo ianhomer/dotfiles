@@ -1,4 +1,4 @@
-# Code Review Guide (`REVIEW.md`)
+# Code review guide (`REVIEW.md`)
 
 Checklist for reviewing any change to this dotfiles repository (pull request,
 patch or commit). A change is ready to merge only when it is **aligned with
@@ -13,7 +13,7 @@ Every change MUST meet [GUARDRAILS.md](GUARDRAILS.md). A breach is a **MUST**.
 
 ---
 
-## 1. Aligned with Intent
+## 1. Aligned with intent
 
 Does the change solve the right problem without unnecessary extras?
 
@@ -81,7 +81,7 @@ relies on?
     respected.
   - New dependencies are justified and maintained.
 
-## 3. High Quality
+## 3. High quality
 
 Is it easy to understand, verify and maintain?
 
@@ -125,7 +125,7 @@ Also confirm:
   it).
 - The diff has no unintended files (`noice.log`, `tmp/`, scratch files).
 
-## Review Output Template
+## Review output template
 
 - **Verdict:** `Approve` | `Approve with minor notes` | `Request changes`
 - **Summary:** 1–2 sentences on what the change does and the overall assessment.

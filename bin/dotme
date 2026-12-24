@@ -338,9 +338,9 @@ fi
 
 COMMAND=${1:-install}
 
-command_${COMMAND} $@
-if [ $? = 127 ]; then
-  echo "'$COMMAND_NAME' is not a known command or has errors." >&2
-  usage
+if ! declare -F "command_${COMMAND}" >/dev/null; then
+  echo "'$COMMAND' is not a known command, run dotme -h" >&2
   exit 1
 fi
+
+command_${COMMAND} $@

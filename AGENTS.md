@@ -1,6 +1,6 @@
 # AGENTS.md
 
-## Project Overview
+## Project overview
 
 This is a dotfiles repository for configuring development environments. It uses
 GNU Stow to symlink configuration files into place and provides shell scripts
@@ -12,7 +12,7 @@ for installation and ongoing management.
 repository. Read it before making a change. Changes MUST stay within it. If a
 task can't be done without breaking a guardrail, stop and ask.
 
-## Repository Structure
+## Repository structure
 
 ```
 dotfiles/
@@ -30,9 +30,9 @@ dotfiles/
 └── README.md
 ```
 
-## Key Commands
+## Key commands
 
-### First-time Setup
+### First-time setup
 
 ```bash
 # Clone and install (fresh system)
@@ -40,7 +40,7 @@ git clone https://github.com/ianhomer/dotfiles ~/dotfiles
 ~/dotfiles/start
 ```
 
-### Ongoing Management
+### Ongoing management
 
 ```bash
 # Update and run administrative actions
@@ -69,7 +69,7 @@ including verifying a change.
 - `backup-me` - Backup script
 - Various utility functions in `bin/functions/`
 
-## Making Changes
+## Making changes
 
 If you have the `implement-change` skill, use it. If not, make each change on
 its own branch, in a worktree outside `~/dotfiles` without switching the main
@@ -79,25 +79,25 @@ checkout's branch, open a pull request and ask for a review.
 
 Write docs, code comments and messages as [VOICE.md](VOICE.md) describes.
 
-### File Organisation
+### File organisation
 
 - Each tool's dotfiles live in `dotfiles/<tool>/`
 - Use GNU Stow structure: `dotfiles/<tool>/.<path>/<to>/<config>`
 - Binary scripts go in `bin/` and should be executable
 
-### Shell Scripts
+### Shell scripts
 
 - Use `#!/usr/bin/env bash` or `#!/usr/bin/env sh` shebang
 - Include `set -e` for error handling where appropriate
 - Use the logging functions in `bin/functions/log.sh`
 
-### Configuration Files
+### Configuration files
 
 - Fish: `dotfiles/fish/.config/fish/`
 - Zsh: `dotfiles/zsh/.zshrc`
 - Git: `dotfiles/git/.gitconfig`
 
-## Local Customisation
+## Local customisation
 
 Create `~/.config/dotme/.env` for local overrides:
 
@@ -105,14 +105,14 @@ Create `~/.config/dotme/.env` for local overrides:
 MY_NOTES=my-notes
 ```
 
-## Pre-commit Hooks
+## Pre-commit hooks
 
 The repository has pre-commit and pre-push hooks in `.hooks/`, installed by
 `dotme` or `dotme-hooks -f`. They block commits and pushes on `main`, and the
 pre-commit hook runs the [lint script](TESTING.md#selective) on what the branch
 changes. Fix what it reports, don't skip it.
 
-## Environment Notes
+## Environment notes
 
 - macOS is the primary target (Apple Silicon and Intel)
 - Some Linux support exists (Ubuntu, Alpine, Arch)
@@ -153,7 +153,7 @@ Fixing warnings and upgrades from `dotme` runs.
   it. Leave transitive ones unless asked.
 - Verify by re-running the command that warned. See [TESTING.md](TESTING.md).
 
-## Common Tasks
+## Common tasks
 
 ### Adding a new tool configuration
 

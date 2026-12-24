@@ -1,15 +1,15 @@
-# future
+# Future
 
 These areas are on my mind to improve. These are background hobby
 investigations.
 
-## keyboard configuration
+## Keyboard configuration
 
 All my systems and keyboards need to be consistent
 
 - Disable Mac OS auto correct keyboard -> text
 
-## spelling
+## Spelling
 
 Spelling customisations need to be shared between environments
 
@@ -22,7 +22,7 @@ It'll be good to try out these dotfiles in non-mac environment
 
 - Deploy dotfiles in docker to test fresh install on other OS
 
-## health checks
+## Health checks
 
 Report to indicate what could be improved with the environment
 
@@ -32,7 +32,7 @@ Report to indicate what could be improved with the environment
 - Report on what's running that I may have started but don't need, e.g. vim
   instances, mysqld, docker, bluetooth
 
-## watch
+## Watch
 
 Items from todo list, which might not be needed anymore:
 

@@ -19,12 +19,12 @@ Update and run administrative actions with:
 ## Why
 
 The configuration process in this repository provides me with my preferred way
-of working to streamline distraction free coding. This includes:
+of working for coding without distractions. This includes:
 
 - **brew**: package manager
 - **fish** and **zsh**: friendly interactive shells
 - **git**: source control
-- **wezterm**: slick terminals
+- **wezterm**: terminal
 - **FiraCode Nerd Font**: ligatures, powerline and more
 
 MacOS with
@@ -38,10 +38,10 @@ Other tools woven into these dotfiles include **ag**, **fzf**, **fugitive**,
 
 ## How
 
-The dotfiles are all located in sub-folders in the dotfiles/ folder for the
+The dotfiles are all located in sub-folders in the `dotfiles/` folder for the
 associated tools. Installation stows these in your home directory, i.e. original
 backed up and dotfiles linked into place. Further installation and configuration
-takes place with scripts in the bin directory. Look at `bin/dotme` to see what
+takes place with scripts in the `bin` directory. Look at `bin/dotme` to see what
 actually happens.
 
 Components are initialised separately, see `dotme -h` to get a list of each

@@ -6,7 +6,7 @@
 Bob -> Alice : hello
 ```
 
-## JS Sequence Diagrams
+## JS sequence diagrams
 
 ```sequence-diagrams
 Bob -> Alice : Says
