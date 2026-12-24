@@ -18,7 +18,7 @@ help() {
   -f force dynamic shim (not from cache)
   -h this help
   -i variables as ini file
-  -o (termux|macos)
+  -o (macos)
   -u update local shim cache
 EOF
 }
@@ -94,8 +94,6 @@ if [[ "$FORCE" == "y" ]] || [[ ! -f "$LOCAL_SHIM" ]] ; then
   #
   if [[ -z "$OS" ]] ; then
     case $OSTYPE in
-      linux-android)
-        SHIM_OS="termux"  ;;
       darwin*)
         SHIM_OS="macos"   ;;
       *)
@@ -104,11 +102,7 @@ if [[ "$FORCE" == "y" ]] || [[ ! -f "$LOCAL_SHIM" ]] ; then
   fi
 
 
-  if [[ "$SHIM_OS" = "termux" ]] ; then
-    THINGS_DIR=$HOME/storage/shared/projects/things
-  else
-    THINGS_DIR=$HOME/projects/things
-  fi
+  THINGS_DIR=$HOME/projects/things
 
   if [[ "$SHIM_OS" = "macos" ]] ; then
     SHIM_SED="gsed"
