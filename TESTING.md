@@ -79,12 +79,11 @@ Run step 1, then any that match your change.
 
 ### Testing in a worktree
 
-Changes are made in
-[worktrees](.agents/skills/implement-change/SKILL.md#worktrees). Lint, the
-script tests and the install test check the worktree's files, but `dotme` and
-`dotme-<name>` use the files in `~/dotfiles`. Report those as still to do. To
-run them, the user can use `git -C ~/dotfiles switch --detach <branch>`, then
-switch back to `main` afterwards.
+In a worktree, lint, the script tests and the install test check the worktree's
+files, but `dotme` and `dotme-<name>` use the files in `~/dotfiles`. Report
+those as still to do. To run them, the user can use
+`git -C ~/dotfiles switch --detach <branch>`, then switch back to `main`
+afterwards.
 
 ### Lint problems
 

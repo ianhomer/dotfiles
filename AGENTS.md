@@ -71,9 +71,9 @@ including verifying a change.
 
 ## Making Changes
 
-For any request to change this repository (fix, feature or otherwise), use the
-[implement-change](.agents/skills/implement-change/SKILL.md) skill. It covers
-the branch, worktree, commit, push and pull request.
+Make each change on its own branch and open a pull request. The agent skills
+that implement and review changes are in
+[ianhomer/stream](https://github.com/ianhomer/stream).
 
 ## Conventions
 
