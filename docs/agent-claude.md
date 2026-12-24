@@ -158,6 +158,9 @@ the hosts in `allow_domain` in the
 and denies everything else, including SSH. Programs that ignore the
 `HTTPS_PROXY` variable can't connect at all.
 
+The agent can't download CI job logs, as GitHub serves them from a host that
+isn't allowed. Read them on GitHub.
+
 To allow another host, add it to the profile. To ask about one, run:
 
 ```bash
