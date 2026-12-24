@@ -17,7 +17,7 @@ task can't be done without breaking a guardrail, stop and ask.
 ```
 dotfiles/
 ├── bin/              # Utility scripts and the `dotme` command
-├── dotfiles/         # Actual dotfile configs organized by tool
+├── dotfiles/         # Actual dotfile configs organised by tool
 │   ├── fish/         # Fish shell configuration
 │   ├── zsh/          # Zsh configuration
 │   ├── git/          # Git configuration
@@ -79,7 +79,7 @@ checkout's branch, open a pull request and ask for a review.
 
 Write docs, code comments and messages as [VOICE.md](VOICE.md) describes.
 
-### File Organization
+### File Organisation
 
 - Each tool's dotfiles live in `dotfiles/<tool>/`
 - Use GNU Stow structure: `dotfiles/<tool>/.<path>/<to>/<config>`
@@ -97,7 +97,7 @@ Write docs, code comments and messages as [VOICE.md](VOICE.md) describes.
 - Zsh: `dotfiles/zsh/.zshrc`
 - Git: `dotfiles/git/.gitconfig`
 
-## Local Customization
+## Local Customisation
 
 Create `~/.config/dotme/.env` for local overrides:
 
