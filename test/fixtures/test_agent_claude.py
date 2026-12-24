@@ -1,4 +1,5 @@
 import json
+import subprocess
 import unittest
 
 from helper import BIN, ScriptTestCase
@@ -69,9 +70,21 @@ class AgentClaudeTest(ScriptTestCase):
     def test_lists_directories_after_claude_exits(self):
         self.stub("nono", "echo claude-ran; exit 7")
 
-        output = self.assert_status(7, BIN / "agent-claude")
+        # Apart from stderr, to check that piped output stays clean
+        result = subprocess.run(
+            [str(BIN / "agent-claude")],
+            env=self.env,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            universal_newlines=True,
+            timeout=60,
+        )
 
-        summary = output.split("claude-ran")[1]
+        self.assertEqual(result.returncode, 7, result.stderr)
+        self.assertNotIn("Agent home:", result.stdout)
+        self.assertEqual(result.stdout.splitlines()[-1], "claude-ran")
+        summary = result.stderr
         self.assertIn("someone/thing", summary)
         for directory in [
             "~/agent/someone_thing-agent",
