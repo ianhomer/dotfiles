@@ -165,8 +165,7 @@ function completeBatch {
 
       if [ `git rev-parse --verify origin/${currentBranchName} 2>/dev/null` ] ; then
         # Auto delete local and remote branch. Note that local copy remains
-        # and is useful for troubleshooting. Use git pruneme to clear up local
-        # branches as needed.
+        # and is useful for troubleshooting.
         git push origin -d "${currentBranchName}"
       fi
     else
