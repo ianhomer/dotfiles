@@ -71,8 +71,9 @@ including verifying a change.
 
 ## Making Changes
 
-Make each change on its own branch, in a worktree outside `~/dotfiles` without
-switching the main checkout's branch, and open a pull request.
+If you have the `implement-change` skill, use it. If not, make each change on
+its own branch, in a worktree outside `~/dotfiles` without switching the main
+checkout's branch, open a pull request and ask for a review.
 
 ## Conventions
 
