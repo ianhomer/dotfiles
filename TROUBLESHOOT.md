@@ -26,12 +26,6 @@ remapped the ~ AOK. Not sure why it got it wrong first time.
 
 In vi -> i -> `Ctrl+v` -> `key` combo => vi prints raw code.
 
-Install keycastr to see key presses on screen
-
-Execute
-
-    brew cask install keycastr
-
 ## Reset Alfred Preferences
 
 To change Alfred to use local preferences, not synced one :
