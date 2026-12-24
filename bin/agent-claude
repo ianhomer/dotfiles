@@ -13,9 +13,10 @@ set -e
 _DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
 PROFILE="${_DIR}/../dotfiles/nono/.config/nono/profiles/agent-claude.json"
 STREAM_AGENT="$HOME/.local/bin/stream-agent"
+. "${_DIR}/functions/log.sh"
 
 fail() {
-  echo "agent-claude: $1" >&2
+  log::error "agent-claude: $1" >&2
   exit 1
 }
 
