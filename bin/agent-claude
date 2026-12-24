@@ -9,10 +9,8 @@
 # that clone, or its worktrees, outside the sandbox: review its work on GitHub.
 #
 # Needs stream-agent set up, see docs/github-app.md in ianhomer/stream, and a
-# Claude token for the sandbox, which has no keychain:
-#
-#   claude setup-token
-#   (umask 077 && cat > ~/agent/claude-token)   # paste, enter, ctrl-d
+# Claude token for the sandbox, which has no keychain. Run it without the token
+# to see the commands that set it up.
 #
 
 set -e
@@ -31,7 +29,25 @@ fail() {
 
 command -v nono >/dev/null || fail "nono is not installed, run dotme-brew -f"
 [[ -x "$STREAM_AGENT" ]] || fail "$STREAM_AGENT not found"
-[[ -s "$CLAUDE_TOKEN" ]] || fail "no $CLAUDE_TOKEN, run agent-claude's setup"
+if [[ ! -s "$CLAUDE_TOKEN" ]]; then
+  log::error "agent-claude: no Claude token in $CLAUDE_TOKEN" >&2
+  cat >&2 <<'SETUP'
+
+The sandbox has no keychain, so Claude needs a token in a file. This signs in
+to Claude only, not GitHub. Run these once:
+
+  1. Create a token, and copy it:
+
+       claude setup-token
+
+  2. Save it. Paste the token, press enter, then ctrl-d:
+
+       bash -c 'umask 077 && mkdir -p ~/agent && cat > ~/agent/claude-token'
+
+Then run agent-claude again.
+SETUP
+  exit 1
+fi
 
 # Git runs commands named in a repository's config, so never run it here, where
 # the sandbox can write
