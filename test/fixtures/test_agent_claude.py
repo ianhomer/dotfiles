@@ -153,6 +153,7 @@ class AgentClaudeTest(ScriptTestCase):
         self.assertNotIn("do-not-pass", environment)
         self.assertIn("CLAUDE_CODE_OAUTH_TOKEN=claude-secret", environment)
         self.assertNotIn("claude-refresh", environment)
+        self.assertIn("DISABLE_TELEMETRY=1", environment)
 
     def test_refuses_a_link_in_place_of_the_clone(self):
         (self.agent / "someone_thing-agent").symlink_to(self.home)

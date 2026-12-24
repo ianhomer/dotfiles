@@ -164,6 +164,11 @@ and denies everything else, including SSH. Programs that ignore the
 The agent can't download CI job logs, as GitHub serves them from a host that
 isn't allowed. Read them on GitHub.
 
+Claude Code's usage metrics are turned off with `DISABLE_TELEMETRY`, as their
+host isn't allowed either. This also turns off
+[feature flags](https://code.claude.com/docs/en/data-usage#telemetry-services),
+so Remote Control may not be available.
+
 To allow another host, add it to the profile. To ask about one, run:
 
 ```bash

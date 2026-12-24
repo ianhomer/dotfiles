@@ -147,6 +147,8 @@ environment+=(
   "TMPDIR=$AGENT_HOME/tmp"
   "CLAUDE_CODE_TMPDIR=$AGENT_HOME/tmp"
   "CLAUDE_CONFIG_DIR=$config"
+  # The sandbox's network denies the telemetry host, so don't try it
+  "DISABLE_TELEMETRY=1"
   "CLAUDE_CODE_OAUTH_TOKEN=$claude_token"
   "GH_CONFIG_DIR=$AGENT_HOME/.gh"
   # git uses HTTPS as the app, as the sandbox has no SSH keys
