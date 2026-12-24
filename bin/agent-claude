@@ -5,7 +5,7 @@
 # Usage: agent-claude [claude arguments]
 #
 # Run it from your checkout of a repository. Claude works in its own clone,
-# ~/agent/<repo>-agent, and can't write to yours. Don't run git or scripts in
+# ~/agent/<owner>-<repo>-agent, and can't write to yours. Don't run git or scripts in
 # that clone, or its worktrees, outside the sandbox: review its work on GitHub.
 #
 # Needs stream-agent set up, see docs/github-app.md in ianhomer/stream, and a
@@ -43,13 +43,16 @@ origin=$(git remote get-url origin 2>/dev/null) || fail "no origin remote here"
 [[ "$origin" =~ github\.com[:/]([^/]+)/([^/]+)$ ]] || fail "not on GitHub"
 owner=${BASH_REMATCH[1]}
 repo=${BASH_REMATCH[2]%.git}
-[[ "$repo" =~ ^[A-Za-z0-9_][A-Za-z0-9._-]*$ ]] || fail "unexpected name $repo"
+for name in "$owner" "$repo"; do
+  [[ "$name" =~ ^[A-Za-z0-9_][A-Za-z0-9._-]*$ ]] || fail "unexpected name $name"
+done
 
 # Stop here, rather than start an agent that can't sign in
 "$STREAM_AGENT" token >/dev/null || fail "no token for the GitHub App"
 
-clone="$AGENT_HOME/$repo-agent"
-worktrees="$HOME/.worktrees/$repo-agent"
+# Named by owner too, as a fork and its upstream must not share a clone
+clone="$AGENT_HOME/$owner-$repo-agent"
+worktrees="$HOME/.worktrees/$owner-$repo-agent"
 config="$AGENT_HOME/.claude"
 # A link left by an earlier session would widen what the sandbox is given
 for dir in "$AGENT_HOME" "$clone" "$worktrees" "$config" "$AGENT_HOME/.gh" \
@@ -94,18 +97,25 @@ if [[ ! -d "$clone" ]]; then
     clone "https://github.com/$owner/$repo.git" "$clone"
 fi
 
-# Your skills and agents, linked afresh as the sandbox can change its copies
+# Your skills and agents, linked afresh as the sandbox can change its copies.
+# The sandbox needs to read what each link leads to
+reads=()
 for kind in skills agents; do
   rm -rf "${config:?}/$kind"
   mkdir "$config/$kind"
   for entry in "$HOME/.claude/$kind"/*; do
     [[ -e "$entry" ]] || continue
-    target=$(readlink "$entry") || target=$entry
+    target=$(realpath "$entry")
     ln -s "$target" "$config/$kind/${entry##*/}"
+    if [[ -d "$target" ]]; then
+      reads+=(--read "$target")
+    else
+      reads+=(--read-file "$target")
+    fi
   done
 done
 
-# The sandbox needs to read what those links point to
+# Skills run scripts from elsewhere in stream-agent's clone
 stream_target=$(readlink "$STREAM_AGENT") || stream_target=$STREAM_AGENT
 stream_dir=$(cd "$(dirname "$STREAM_AGENT")" &&
   cd "$(dirname "$stream_target")" && pwd)
@@ -152,5 +162,5 @@ refresher=$!
 cd "$clone"
 env -i "${environment[@]}" "$(command -v nono)" run --profile "$PROFILE" \
   --allow-cwd --allow "$worktrees" --allow "$config" --allow "$AGENT_HOME/.gh" \
-  --allow "$AGENT_HOME/tmp" --read "$session" --read "$stream_dir" \
+  --allow "$AGENT_HOME/tmp" --read "$session" --read "$stream_dir" ${reads[@]+"${reads[@]}"} \
   -- claude --settings "$settings" "$@"

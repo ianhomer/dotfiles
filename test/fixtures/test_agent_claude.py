@@ -38,7 +38,7 @@ class AgentClaudeTest(ScriptTestCase):
     def test_clones_and_runs_in_its_own_checkout(self):
         self.assert_status(0, BIN / "agent-claude", "--resume")
 
-        clone = self.agent / "thing-agent"
+        clone = self.agent / "someone-thing-agent"
         self.assertIn(
             "https://github.com/someone/thing.git {}".format(clone),
             self.cloned.read_text(),
@@ -55,6 +55,58 @@ class AgentClaudeTest(ScriptTestCase):
         # The session's token is removed afterwards
         self.assertEqual(list(self.agent.glob(".session.*")), [])
 
+    def test_keeps_preferences_and_drops_sandbox_and_permissions(self):
+        config = self.home / ".claude"
+        config.mkdir()
+        (config / "settings.json").write_text(
+            json.dumps(
+                {
+                    "model": "sonnet",
+                    "env": {"TOKEN": "x"},
+                    "sandbox": {"enabled": True},
+                    "permissions": {"allow": ["Bash"]},
+                }
+            )
+        )
+
+        self.assert_status(0, BIN / "agent-claude")
+
+        args = self.args.read_text().splitlines()
+        self.assertEqual(
+            json.loads(args[args.index("--settings") + 1]),
+            {
+                "model": "sonnet",
+                "sandbox": {"enabled": False},
+                "permissions": {"defaultMode": "auto"},
+            },
+        )
+
+    def test_links_skills_and_lets_the_sandbox_read_them(self):
+        skills = self.home / ".claude/skills"
+        (skills / "real").mkdir(parents=True)
+        (self.home / "elsewhere").mkdir()
+        (skills / "relative").symlink_to("../../elsewhere")
+
+        self.assert_status(0, BIN / "agent-claude")
+
+        args = self.args.read_text().splitlines()
+        read = [args[i + 1] for i, a in enumerate(args) if a == "--read"]
+        for name, target in [
+            ("real", skills / "real"),
+            ("relative", self.home / "elsewhere"),
+        ]:
+            link = self.agent / ".claude/skills" / name
+            self.assertEqual(link.resolve(), target)
+            self.assertIn(str(target), read)
+
+    def test_stops_without_an_app_token(self):
+        (self.home / ".local/bin/stream-agent").write_text("#!/bin/sh\nexit 1\n")
+
+        output = self.assert_status(1, BIN / "agent-claude")
+
+        self.assertIn("no token", output)
+        self.assertFalse(self.args.exists())
+
     def test_passes_only_chosen_variables(self):
         self.assert_status(0, BIN / "agent-claude")
 
@@ -63,7 +115,7 @@ class AgentClaudeTest(ScriptTestCase):
         self.assertIn("CLAUDE_CODE_OAUTH_TOKEN=claude-secret", environment)
 
     def test_refuses_a_link_in_place_of_the_clone(self):
-        (self.agent / "thing-agent").symlink_to(self.home)
+        (self.agent / "someone-thing-agent").symlink_to(self.home)
 
         output = self.assert_status(1, BIN / "agent-claude")
 
