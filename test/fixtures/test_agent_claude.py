@@ -125,8 +125,10 @@ class AgentClaudeTest(ScriptTestCase):
     def test_stops_without_a_claude_token(self):
         (self.agent / "claude-token").unlink()
 
-        self.assert_status(1, BIN / "agent-claude")
+        output = self.assert_status(1, BIN / "agent-claude")
 
+        self.assertIn("claude setup-token", output)
+        self.assertIn("cat > ~/agent/claude-token", output)
         self.assertFalse(self.args.exists())
 
 
