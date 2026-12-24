@@ -63,6 +63,7 @@ the version pinned in [`test/package.json`](test/package.json).
 | [`config/apt/lint.txt`](config/apt/lint.txt)                                         | Ubuntu packages for lint in CI |
 | [`config/pacman/pkglist.txt`](config/pacman/pkglist.txt)                             | Arch packages                  |
 | [`config/node/global.txt`](config/node/global.txt)                                   | Global node packages           |
+| [`config/nono/packs.txt`](config/nono/packs.txt)                                     | nono packs                     |
 | [`dotfiles/node/.node-version`](dotfiles/node/.node-version)                         | Node.js version                |
 | [`config/python/requirements.txt`](config/python/requirements.txt)                   | Python packages                |
 | [`dotfiles/fish/.config/fish/fish_plugins`](dotfiles/fish/.config/fish/fish_plugins) | Fish plugins                   |
