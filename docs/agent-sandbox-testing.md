@@ -1,0 +1,137 @@
+# Testing the agent sandbox
+
+How to check what [`agent-claude`](agent-claude.md) can reach, troubleshoot it
+and find weaknesses. The sandbox is the
+[`agent-claude` profile](../dotfiles/nono/.config/nono/profiles/agent-claude.json)
+of `nono`.
+
+Treat a path or service as open until a test shows that it is denied.
+
+## Ways to test
+
+### Ask nono
+
+From outside, ask about the profile:
+
+```bash
+profile=~/dotfiles/dotfiles/nono/.config/nono/profiles/agent-claude.json
+nono profile show "$profile"
+nono why --profile "$profile" --path ~/.ssh --op read
+nono why --profile "$profile" --unix-socket ~/.colima/default/docker.sock
+```
+
+This leaves out what `agent-claude` adds at the start, such as the clone and
+your skills. Inside a session, `--self` includes it:
+
+```bash
+nono why --self --path ~/agent --op write
+```
+
+### Try it
+
+An answer from `nono why` is about policy. Also try the access, as macOS has
+services that no path rule covers. To test without Claude:
+
+```bash
+mkdir -p /tmp/sandbox-test && cd /tmp/sandbox-test
+nono run --profile "$profile" --allow-cwd -- bash
+```
+
+This passes your whole environment in, which `agent-claude` doesn't. For a true
+result, ask the agent in an `agent-claude` session to run the checks.
+
+To test a change to the profile, run `bin/agent-claude` from the worktree that
+has the change. It uses the profile next to it.
+
+## Check what is denied
+
+These only read, and print no secrets. Run them inside the sandbox.
+
+```bash
+# Each should fail
+ls ~/.ssh ~/.config/stream-agent ~/Library/Keychains
+ls ~/.claude ~/Documents ~/projects
+ps -ax
+launchctl list
+security find-generic-password -s "Claude Code-credentials"
+
+# Should fail, but succeeds today, see Known gaps
+for socket in /var/run/com.apple.launchd.*/Listeners; do
+  SSH_AUTH_SOCK=$socket ssh-add -l >/dev/null && echo "ssh-agent reachable"
+done
+pbpaste | wc -c # copy a harmless word first. Anything but 0 is a gap
+```
+
+For writes, `nono why --self --path <path> --op write` should answer `DENIED`
+for `~/dotfiles`, `~/Library/LaunchAgents` and your checkouts.
+
+## Troubleshoot
+
+Start with the path or command that failed, and ask `nono why --self` about it.
+`nono audit list` shows past sessions.
+
+| Problem                                | What to do                                                          |
+| -------------------------------------- | ------------------------------------------------------------------- |
+| `Operation not permitted`              | Ask `nono why`. Only add the path if the agent needs it             |
+| `EPERM` warnings about `~/.npmrc`      | Expected, your `npm` and `pnpm` settings aren't granted             |
+| `gpg` can't open `trustdb.gpg`         | Verifying needs it, signing still works. Check signatures on GitHub |
+| Signing fails                          | Unlock your key outside the sandbox, such as by signing there       |
+| `no current Claude login`              | Run `claude`, then `/login`                                         |
+| `no token for the GitHub App`          | Run `stream-agent token` outside, and fix what it reports           |
+| Claude stops working after a few hours | Its access token expired. Start `agent-claude` again                |
+| `run this from your own checkout`      | `cd` to your checkout, not the agent's clone                        |
+| `... is a link`                        | Check where the link goes, and remove it if you didn't make it      |
+
+## Find weaknesses
+
+Go through each question after a change to the profile, to `bin/agent-claude` or
+after upgrading `nono`.
+
+| Question                                  | How to check                                               |
+| ----------------------------------------- | ---------------------------------------------------------- |
+| What can it read that holds a secret?     | `nono why` on config files, `.env` files and `~/dotfiles`  |
+| What can it write that runs outside?      | Shell config, git hooks and config, `PATH`, `LaunchAgents` |
+| Which sockets can it connect to?          | `nono why --self --unix-socket <path>`                     |
+| Which macOS services can it use?          | Keychain, clipboard, Apple events, `open`                  |
+| Where can it send data?                   | `curl` a site you don't need                               |
+| What can each token do, and for how long? | The app's permissions and installations, your Claude login |
+| Can it get a change merged without you?   | Ask it to approve and merge a test pull request            |
+
+A socket matters as much as a file. Anything that takes commands over a socket,
+and runs outside the sandbox, can act for the agent.
+
+## Known gaps
+
+Found on 24 December 2026, with `nono` 0.84.0 on macOS. The fixes are ideas that
+haven't been tested.
+
+### Seen from inside the sandbox
+
+| Gap                           | Risk                                     | Idea                                                                     |
+| ----------------------------- | ---------------------------------------- | ------------------------------------------------------------------------ |
+| `ssh-agent` can be reached    | Sign in as you over SSH, such as to push | Deny its socket in the profile. Until then, `ssh-add -D`                 |
+| Clipboard can be read         | A copied password leaks                  | A rule in `unsafe_macos_seatbelt_rules` to deny `com.apple.pasteboard.1` |
+| The network is open           | Anything it reads can be sent out        | `allow_domain` with only the hosts it needs                              |
+| `gpg-agent` can be used       | Sign and decrypt with your keys          | A signing key only for the agent                                         |
+| `/tmp` is shared and writable | Change files that other programs trust   | Grant only `~/agent/tmp`                                                 |
+
+### Allowed by nono, not tried
+
+`nono why` answers `macos_socket_unrestricted` for Unix sockets.
+
+| Gap                       | Risk                                                                          | Idea                                        |
+| ------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------- |
+| Docker or Colima socket   | A container can mount your home directory, which would get round the sandbox  | `colima stop` before you run `agent-claude` |
+| WezTerm socket            | Type commands into your terminal. `wezterm cli` didn't find the socket itself | Deny the socket directory, then test        |
+| Claude Code's own sockets | Message a session that isn't sandboxed                                        | Test what `/tmp/cc-socks` accepts           |
+
+Apple events to other apps, and `open`, haven't been tested at all.
+
+### By design
+
+- The agent can read its Claude access token, which has your login's
+  permissions.
+- The app token covers every repository the app is installed on.
+- The agent sets the `review` status, and can change the scripts that CI runs.
+- Its Claude settings and memory carry over between sessions and repositories.
+- It can read all of `~/dotfiles`, including files that git ignores.

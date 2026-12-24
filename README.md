@@ -51,7 +51,8 @@ I configure some components on my system [manually](./docs/manual-osx.md) for
 minor tweaks and enhancements.
 
 [agent-claude](./docs/agent-claude.md) runs Claude Code sandboxed, as a GitHub
-App.
+App. See [testing the agent sandbox](./docs/agent-sandbox-testing.md) for what
+it can reach.
 
 To customise local `dotme` configuration, `vi ~/.config/dotme/.env` and edit a
 properties to look like:
