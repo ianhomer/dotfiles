@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+#
+# Install nono packs at the versions pinned in config/nono/packs.txt
+#
+# Usage: dotme-nono [-f]
+#
+#   -f  run even if nothing has changed since the last run
+#
+
+set -e
+
+NONO_PACKS=~/dotfiles/config/nono/packs.txt
+should-run $@ $0 $NONO_PACKS || exit 0
+$(shim) && cd ${ME} && . bin/i.sh
+
+if ! command -v nono &>/dev/null ; then
+  log::info "nono not installed"
+  exit
+fi
+
+for pack in $(grep -v '^#' "$NONO_PACKS") ; do
+  log:: "installing nono pack $pack"
+  nono pull "$pack"
+  # Stop "nono update" moving the version
+  nono pin "${pack%@*}"
+done
+
+should-run -fu $0

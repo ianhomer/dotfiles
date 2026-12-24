@@ -113,6 +113,7 @@ command_inner() {
   [ -z "$stowedEarly" ] && dotme-stow -d $DOTFILES_DOTFILES
   [ $DRY -eq 0 ] && dotme-git
   [ $DRY -eq 0 ] && dotme-hooks
+  [ $DRY -eq 0 ] && is-macos && dotme-nono
   [ $DRY -eq 0 ] && is-macos && dotme-osx
   [ $DRY -eq 0 ] && is-android && dotme-termux
   if is-dotme-full ; then
@@ -296,6 +297,7 @@ fisher
 git
 gitme
 node
+nono
 osx
 pip
 pull
