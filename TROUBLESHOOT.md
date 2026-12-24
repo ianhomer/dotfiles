@@ -26,7 +26,7 @@ remapped the ~ AOK. Not sure why it got it wrong first time.
 
 In vi -> i -> `Ctrl+v` -> `key` combo => vi prints raw code.
 
-## Reset Alfred Preferences
+## Reset Alfred preferences
 
 To change Alfred to use local preferences, not synced one :
 

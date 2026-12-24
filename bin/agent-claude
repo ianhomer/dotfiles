@@ -57,7 +57,7 @@ claude_token=$(claude_login | jq -r '.claudeAiOauth
   | select(.expiresAt / 1000 > now + 300) | .accessToken // empty') || true
 [[ -n "$claude_token" ]] ||
   fail "no current Claude login, run claude (and /login if asked), then retry"
-"$STREAM_AGENT" token >/dev/null || fail "no token for the GitHub App, run $STREAM_AGENT token and fix what it reports"
+"$STREAM_AGENT" token >/dev/null || fail "no token for the GitHub App, run $STREAM_AGENT token >/dev/null and fix what it reports"
 
 # Named by owner too, as a fork and its upstream must not share a clone. Owner
 # names can't contain _, so no two repositories get the same folder
@@ -88,7 +88,7 @@ refresh() {
   "$STREAM_AGENT" token >"$session/token.new" &&
     mv -f "$session/token.new" "$session/token"
 }
-refresh || fail "no token for the GitHub App, run $STREAM_AGENT token and fix what it reports"
+refresh || fail "no token for the GitHub App, run $STREAM_AGENT token >/dev/null and fix what it reports"
 
 # The real gh, not stream-agent's, which needs the key
 path=$(printf '%s' "$PATH" | tr ':' '\n' |
