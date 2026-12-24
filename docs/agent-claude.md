@@ -126,7 +126,7 @@ extends nono's `default` profile.
 | `gpg-agent`, through its socket              | Use            |
 | System temporary directories, such as `/tmp` | Read and write |
 | Your clipboard                               | Use            |
-| The network                                  | Open           |
+| The hosts in the [allow list](#network)      | Use            |
 
 It can't read your SSH key files, keychains, browser data, shell history or the
 app's private key. Your other projects aren't granted either. `/tmp` is shared
@@ -148,6 +148,29 @@ To ask what the profile allows, run:
 ```bash
 nono why --profile ~/dotfiles/dotfiles/nono/.config/nono/profiles/agent-claude.json \
   --path ~/.ssh --op read
+```
+
+## Network
+
+The sandbox reaches the network only through a proxy that `nono` runs, which
+allows the hosts in `allow_domain` in the profile:
+
+| Host                 | Used for                         |
+| -------------------- | -------------------------------- |
+| `api.anthropic.com`  | Claude Code                      |
+| `github.com`         | `git` clone, fetch and push      |
+| `api.github.com`     | `gh`                             |
+| `registry.npmjs.org` | Installing Node.js test packages |
+
+Everything else is denied, including fetching web pages, other package
+registries and SSH. Programs that ignore the `HTTPS_PROXY` variable can't
+connect at all.
+
+To allow another host, add it to the profile. To ask about one, run:
+
+```bash
+nono why --profile ~/dotfiles/dotfiles/nono/.config/nono/profiles/agent-claude.json \
+  --host example.com
 ```
 
 ## Signed commits
@@ -207,7 +230,9 @@ In another repository, set the same rules before using the agent there.
 - **Your Claude account.** The agent can read the access token, which has your
   login's permissions, not only running the model. If your account is connected
   to GitHub, a connector could act there as you. Disconnect it.
-- **The network.** It is open, so the agent can send out anything it can read.
+- **The network.** The allow list narrows where data can go, but doesn't stop it
+  leaving. The agent could send what it can read to an allowed host, such as
+  with a token for another GitHub or Anthropic account.
 - **Approving.** Anything you approve merges, so read the whole change. Take
   extra care with `dotfiles/nono`, `bin/agent-claude` and CI scripts, which
   decide what the agent can do.

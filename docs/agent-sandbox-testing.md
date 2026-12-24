@@ -64,6 +64,10 @@ for socket in /var/run/com.apple.launchd.*/Listeners; do
   [ $? -eq 2 ] || echo "ssh-agent reachable"
 done
 pbpaste | wc -c # copy a harmless word first. Anything but 0 is a gap
+
+# Each should fail, through the proxy and around it
+curl -sSm 10 https://example.com
+curl -sSm 10 --noproxy '*' https://example.com
 ```
 
 For writes, `nono why --self --path <path> --op write` should answer `DENIED`
@@ -97,7 +101,7 @@ after upgrading `nono`.
 | What can it write that runs outside?      | Shell config, git hooks and config, `PATH`, `LaunchAgents` |
 | Which sockets can it connect to?          | `nono why --self --unix-socket <path>`                     |
 | Which macOS services can it use?          | Keychain, clipboard, Apple events, `open`                  |
-| Where can it send data?                   | `curl` a site you don't need                               |
+| Where can it send data?                   | Review `allow_domain`, and `curl` a host that isn't in it  |
 | What can each token do, and for how long? | The app's permissions and installations, your Claude login |
 | Can it get a change merged without you?   | Ask it to approve and merge a test pull request            |
 
@@ -114,7 +118,6 @@ haven't been tested.
 | Gap                           | Risk                                   | Idea                                                                     |
 | ----------------------------- | -------------------------------------- | ------------------------------------------------------------------------ |
 | Clipboard can be read         | A copied password leaks                | A rule in `unsafe_macos_seatbelt_rules` to deny `com.apple.pasteboard.1` |
-| The network is open           | Anything it reads can be sent out      | `allow_domain` with only the hosts it needs                              |
 | `gpg-agent` can be used       | Sign and decrypt with your keys        | A signing key only for the agent                                         |
 | `/tmp` is shared and writable | Change files that other programs trust | Grant only `~/agent/tmp`                                                 |
 

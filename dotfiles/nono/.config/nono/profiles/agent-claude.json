@@ -17,7 +17,15 @@
     "signal_mode": "isolated",
     "capability_elevation": false
   },
-  "network": { "block": false },
+  "network": {
+    "block": false,
+    "allow_domain": [
+      "api.anthropic.com",
+      "api.github.com",
+      "github.com",
+      "registry.npmjs.org"
+    ]
+  },
   "workdir": { "access": "readwrite" },
   "filesystem": {
     "deny": [
