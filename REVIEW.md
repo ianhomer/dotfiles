@@ -100,8 +100,9 @@ Is it easy to understand, verify and maintain?
 - **Testing:**
   - Changes to `bin/` scripts have a test in `test/fixtures` where practical.
   - Tests are deterministic, and existing tests were not weakened to get green.
-  - CI job `test` covers `lint`, `test-scripts` and `test-dotme`. It is enforced
-    at merge time, so don't hold a review for it.
+  - CI job `test` covers `test-scripts` and `test-dotme`, and `lint` is a
+    required check of its own. Both are enforced at merge time, so don't hold a
+    review for them.
 - **Verification of warnings:** For housekeeping, the original warning is gone
   when the command that raised it is re-run. Transitive deprecations are left
   alone unless the PR says otherwise.
