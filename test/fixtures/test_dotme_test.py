@@ -12,4 +12,4 @@ class DotmeTestTest(ScriptTestCase):
 
         self.assert_status(0, BIN / "dotme-test")
 
-        self.assertIn("install --frozen-lockfile", calls.read_text().splitlines())
+        self.assertEqual(calls.read_text().splitlines(), ["install --frozen-lockfile"])
