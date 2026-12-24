@@ -9,6 +9,8 @@ and SHOULD are as in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119).
   and tools keep their own spelling.
 - SHOULD use everyday words and short sentences.
 - SHOULD leave out hype and filler.
+- SHOULD state facts, not slogans. Write "Commits are attributed to the local
+  git user", not "Commits are yours: they have your name".
 
 ## Person
 

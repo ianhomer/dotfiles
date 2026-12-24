@@ -132,14 +132,14 @@ It can't read your SSH key files, keychains, browser data, shell history or the
 app's private key. Your other projects aren't granted either. `/tmp` is shared
 with processes outside the sandbox.
 
-The SSH key files are out of reach, but the macOS `ssh-agent` isn't: the agent
-can find its socket and use any key loaded in it, as you. See [Limits](#limits).
+The agent can't read the SSH key files, but it can connect to the macOS
+`ssh-agent` and use any key loaded in it. See [Limits](#limits).
 
 Only a short list of environment variables is passed in, such as `HOME` and
 `TERM`, so that secrets your shell exports stay outside.
 
-nono is the boundary, so Claude's own sandbox is turned off and it runs in auto
-mode, without asking about each command. Plain `claude` keeps the
+`nono` restricts access, so Claude's own sandbox is turned off and it runs in
+auto mode, without asking about each command. Plain `claude` keeps the
 [safe settings](../config/claude/safe-settings.json) instead.
 
 To ask what the profile allows, run:
@@ -151,12 +151,12 @@ nono why --profile ~/dotfiles/dotfiles/nono/.config/nono/profiles/agent-claude.j
 
 ## Signed commits
 
-Commits on a pull request branch are yours: they have your name, and your git
-config signs them with your GPG key. The squash commit that lands on `main` is
-authored by the app and signed by GitHub. The sandbox reads that config and asks
-your `gpg-agent` to sign, over its socket. The private key files stay out of
-reach. You may see a passphrase prompt, depending on what `gpg-agent` has
-cached.
+Commits on a pull request branch are attributed to the local git user, and
+signed with that user's GPG key, as the git config sets. The sandbox asks
+`gpg-agent` to sign, over its socket, and can't read the private key files. A
+passphrase prompt may appear, depending on what `gpg-agent` has cached.
+
+The squash commit on `main` is authored by the app and signed by GitHub.
 
 GitHub shows the commits as verified. Inside the sandbox, `gpg` can't open its
 trust database to verify them, so check signatures on GitHub.
@@ -186,8 +186,8 @@ The branch rules on `main` in this repository enforce this:
 | Commits are signed                       | Your GPG key on the branch, GitHub on `main` |
 | A code owner approves the latest changes | You                                          |
 
-Your approval is the guard that matters. The agent sets `review` itself, and can
-change the scripts that `lint` and `test` run. It can't approve as you:
+The agent can't give your approval. It does set `review` itself, and can change
+the scripts that `lint` and `test` run. Approval needs you, as
 [`CODEOWNERS`](../.github/CODEOWNERS) names only you, and a new commit dismisses
 your approval.
 
@@ -216,11 +216,11 @@ In another repository, set the same rules before using the agent there.
 
 ## Design decisions
 
-### Branch commits are yours, pull requests are the app's
+### Commits are attributed to you, pull requests to the app
 
 The app pushes and opens pull requests, so you can approve them. Branch commits
-keep your name and are signed with your GPG key, as `main` requires signed
-commits.
+are attributed to the local git user and signed with their GPG key, as `main`
+requires signed commits.
 
 The app has no signing key. Committing as the app, verified, would mean creating
 commits through GitHub's API, which isn't worth the extra tooling for now.
