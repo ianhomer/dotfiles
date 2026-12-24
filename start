@@ -9,7 +9,7 @@ set -e
 echo "initialising dotfiles"
 
 _DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-echo "dotfiles direct : ${_DIR}"
+echo "dotfiles directory : ${_DIR}"
 
 ${_DIR}/bin/dotme-start
 cd ${_DIR}
@@ -28,5 +28,5 @@ ${_DIR}/bin/git-remote-to-ssh
 dotme-key
 
 echo
-echo "dotfiles have set up OK"
+echo "Dotfiles set up OK"
 echo

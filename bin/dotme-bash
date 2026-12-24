@@ -37,7 +37,7 @@ if command -v nvm ; then
   # set up OK
   . ~/.bashrc
 
-  # nvm set up is in dotme-bash since it's explictly set here for bash purposes
+  # nvm set up is in dotme-bash since it's explicitly set here for bash purposes
   # with the bash nvm aliases
   NODE_VERSION=$(cat ~/dotfiles/dotfiles/node/.node-version)
   if ! nvm which "$NODE_VERSION" >/dev/null 2>&1 ; then

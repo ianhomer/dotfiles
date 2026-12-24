@@ -11,7 +11,7 @@ $(shim) && cd ${ME} && . bin/i.sh
 if ! command -v jenv &> /dev/null ; then
   log:: "jenv not installed"
 else
-  # Refresh / rehash jenv vonfiguration
+  # Refresh / rehash jenv configuration
 
   jenv rehash 2>/dev/null
   jenv refresh-plugins

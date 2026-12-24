@@ -5,7 +5,9 @@ them, and is tested in four ways: [`lint.sh`](test/scripts/lint.sh) checks
 syntax and formatting, Python `unittest` tests in `test/fixtures/` cover the
 scripts in `bin/`, Jest covers the sample code in `test/`, and an install test
 sets up the dotfiles from scratch in an Ubuntu container.
-[CI](.github/workflows/build.yaml) runs all of these on every push.
+[CI](.github/workflows/build.yaml) runs all of these on every push. It runs the
+install test directly on its runner, not in the container that
+`make test-install` uses.
 
 ## Setup
 

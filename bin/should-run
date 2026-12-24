@@ -23,7 +23,7 @@ while getopts "ab:ce:fhi:lm:norsuvz" o; do case "$o" in
   m) modified=$OPTARG ;; # Expiry time of should run file
   n) noop="y" ;;        # No operation
   o) otheronly="y" ;;   # Only check other files for modified
-  r) outrunfile="y" ;;  # Return the name of th should run file
+  r) outrunfile="y" ;;  # Return the name of the should run file
   s) silent="y" ;;      # Don't output message indicating what's done
   u) update="y" ;;      # Update should run file
   v) verbose="y" ;;     # Verbose output

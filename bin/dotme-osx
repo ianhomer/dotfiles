@@ -7,7 +7,7 @@ $(shim) && cd ${ME} && . bin/i.sh
 log:: "setting up OSX defaults"
 
 #
-# Based onhttps://github.com/paulirish which is a fork of https://mths.be/osx - thx
+# Based on https://github.com/paulirish which is a fork of https://mths.be/osx - thx
 #
 
 #
@@ -106,7 +106,7 @@ defaults write com.apple.dock wvous-br-modifier -int 0
 # Set up file extension handlers
 # By default OSX seems to open all tech files, json, xml, etc in xcode, this is
 # just heavy weight and so wrong. Use vi instead for quick access.
-# To show current mapping for an extenion use `duti -x myext`
+# To show current mapping for an extension use `duti -x myext`
 
 # macOS asks for confirmation on each change of handler, so only apply mappings
 # that differ, and skip apps that are not installed.
