@@ -152,19 +152,11 @@ nono why --profile ~/dotfiles/dotfiles/nono/.config/nono/profiles/agent-claude.j
 
 ## Network
 
-The sandbox reaches the network only through a proxy that `nono` runs, which
-allows the hosts in `allow_domain` in the profile:
-
-| Host                 | Used for                         |
-| -------------------- | -------------------------------- |
-| `api.anthropic.com`  | Claude Code                      |
-| `github.com`         | `git` clone, fetch and push      |
-| `api.github.com`     | `gh`                             |
-| `registry.npmjs.org` | Installing Node.js test packages |
-
-Everything else is denied, including fetching web pages, other package
-registries and SSH. Programs that ignore the `HTTPS_PROXY` variable can't
-connect at all.
+The sandbox reaches the network only through a proxy that `nono` runs. It allows
+the hosts in `allow_domain` in the
+[`agent-claude` profile](../dotfiles/nono/.config/nono/profiles/agent-claude.json),
+and denies everything else, including SSH. Programs that ignore the
+`HTTPS_PROXY` variable can't connect at all.
 
 To allow another host, add it to the profile. To ask about one, run:
 
