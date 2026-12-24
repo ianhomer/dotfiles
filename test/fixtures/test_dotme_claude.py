@@ -17,6 +17,21 @@ class DotmeClaudeTest(ScriptTestCase):
     def read(self):
         return json.loads(self.settings.read_text())
 
+    def backups(self):
+        return sorted(self.settings.parent.glob("settings.json.bak-*"))
+
+    def test_a_later_run_keeps_the_first_backup(self):
+        self.settings.parent.mkdir()
+        original = json.dumps({"permissions": {"allow": ["Bash"]}})
+        self.settings.write_text(original)
+        self.stub("date", "echo 1")
+        self.assert_status(0, BIN / "dotme-claude")
+        self.stub("date", "echo 2")
+        self.settings.write_text("{}")
+        self.assert_status(0, BIN / "dotme-claude")
+        self.assertEqual(len(self.backups()), 2)
+        self.assertEqual(self.backups()[0].read_text(), original)
+
     def test_creates_safe_settings(self):
         self.assert_status(0, BIN / "dotme-claude")
         settings = self.read()
@@ -53,11 +68,11 @@ class DotmeClaudeTest(ScriptTestCase):
         self.assertNotIn("filesystem", settings["sandbox"])
 
     def test_leaves_safe_settings_alone(self):
-        backup = self.settings.with_name("settings.json.bak")
         self.assert_status(0, BIN / "dotme-claude")
-        backup.unlink()
+        for backup in self.backups():
+            backup.unlink()
         self.assert_status(0, BIN / "dotme-claude")
-        self.assertFalse(backup.exists())
+        self.assertEqual(self.backups(), [])
 
 
 if __name__ == "__main__":

@@ -29,7 +29,9 @@ merged=$(jq -s '.[0] as $user | .[1] as $safe | $user
   "$SETTINGS" "$SAFE")
 
 if [[ "$(jq -S . "$SETTINGS")" != "$(jq -S . <<<"$merged")" ]] ; then
-  log:: "making claude safe by default, was saved as $SETTINGS.bak"
-  cp "$SETTINGS" "$SETTINGS.bak"
+  # A new name each time, so that a later run keeps your original
+  backup="$SETTINGS.bak-$(date +%Y%m%d-%H%M%S)"
+  log:: "making claude safe by default, was saved as $backup"
+  cp "$SETTINGS" "$backup"
   printf '%s\n' "$merged" > "$SETTINGS"
 fi
