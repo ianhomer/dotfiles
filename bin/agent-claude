@@ -4,8 +4,15 @@
 #
 # Usage: agent-claude [claude arguments]
 #
-# Run it from the checkout to work on. Needs stream-agent set up, see
-# docs/github-app.md in ianhomer/stream, and the pack in config/nono/packs.txt
+# Run it from your checkout of a repository. Claude works in its own clone,
+# ~/agent/<repo>-agent, and can't write to yours. Don't run git or scripts in
+# that clone, or its worktrees, outside the sandbox: review its work on GitHub.
+#
+# Needs stream-agent set up, see docs/github-app.md in ianhomer/stream, and a
+# Claude token for the sandbox, which has no keychain:
+#
+#   claude setup-token
+#   (umask 077 && cat > ~/agent/claude-token)   # paste, enter, ctrl-d
 #
 
 set -e
@@ -13,6 +20,8 @@ set -e
 _DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
 PROFILE="${_DIR}/../dotfiles/nono/.config/nono/profiles/agent-claude.json"
 STREAM_AGENT="$HOME/.local/bin/stream-agent"
+AGENT_HOME="$HOME/agent"
+CLAUDE_TOKEN="$AGENT_HOME/claude-token"
 . "${_DIR}/functions/log.sh"
 
 fail() {
@@ -22,48 +31,126 @@ fail() {
 
 command -v nono >/dev/null || fail "nono is not installed, run dotme-brew -f"
 [[ -x "$STREAM_AGENT" ]] || fail "$STREAM_AGENT not found"
+[[ -s "$CLAUDE_TOKEN" ]] || fail "no $CLAUDE_TOKEN, run agent-claude's setup"
+
+# Git runs commands named in a repository's config, so never run it here, where
+# the sandbox can write
+case "$PWD/" in
+  "$AGENT_HOME"/* | "$HOME"/.worktrees/*-agent/*)
+    fail "run this from your own checkout" ;;
+esac
+origin=$(git remote get-url origin 2>/dev/null) || fail "no origin remote here"
+[[ "$origin" =~ github\.com[:/]([^/]+)/([^/]+)$ ]] || fail "not on GitHub"
+owner=${BASH_REMATCH[1]}
+repo=${BASH_REMATCH[2]%.git}
+[[ "$repo" =~ ^[A-Za-z0-9_][A-Za-z0-9._-]*$ ]] || fail "unexpected name $repo"
+
 # Stop here, rather than start an agent that can't sign in
 "$STREAM_AGENT" token >/dev/null || fail "no token for the GitHub App"
 
-# Puts the app's gh first on PATH
-app_env=$("$STREAM_AGENT" env)
-eval "$app_env"
-unset GH_TOKEN GITHUB_TOKEN
-# gh keeps its config here, so the sandbox needs none of yours
-export GH_CONFIG_DIR="$HOME/.config/stream-agent/gh"
+clone="$AGENT_HOME/$repo-agent"
+worktrees="$HOME/.worktrees/$repo-agent"
+config="$AGENT_HOME/.claude"
+# A link left by an earlier session would widen what the sandbox is given
+for dir in "$AGENT_HOME" "$clone" "$worktrees" "$config" "$AGENT_HOME/.gh" \
+  "$AGENT_HOME/tmp"; do
+  [[ ! -L "$dir" ]] || fail "$dir is a link"
+done
+mkdir -p "$worktrees" "$config" "$AGENT_HOME/.gh" "$AGENT_HOME/tmp"
 
-# For this session only, git uses HTTPS as the app, as the sandbox has no SSH
-# keys. The empty helper drops any other, such as the keychain
-export GIT_CONFIG_COUNT=4
-export GIT_CONFIG_KEY_0=credential.https://github.com.helper
-export GIT_CONFIG_VALUE_0=
-export GIT_CONFIG_KEY_1=credential.https://github.com.helper
-export GIT_CONFIG_VALUE_1="!'$STREAM_AGENT' credential"
-export GIT_CONFIG_KEY_2=url.https://github.com/.insteadOf
-export GIT_CONFIG_VALUE_2=git@github.com:
-export GIT_CONFIG_KEY_3=url.https://github.com/.insteadOf
-export GIT_CONFIG_VALUE_3=ssh://git@github.com/
+# The session directory is read only to the sandbox. It holds a token that
+# lasts an hour, kept fresh from out here, where the app's key stays
+session=$(mktemp -d "$AGENT_HOME/.session.XXXXXX")
+refresher=
+cleanup() {
+  if [[ -n "$refresher" ]]; then
+    kill "$refresher" 2>/dev/null || true
+    wait "$refresher" 2>/dev/null || true
+  fi
+  rm -rf "$session"
+}
+trap cleanup EXIT
 
-# stream-agent is a link into its clone, which the sandbox needs to read
-target=$(readlink "$STREAM_AGENT" || echo "$STREAM_AGENT")
-stream_dir=$(cd "$(dirname "$STREAM_AGENT")" && cd "$(dirname "$target")" && pwd)
+refresh() {
+  "$STREAM_AGENT" token >"$session/token.new" &&
+    mv -f "$session/token.new" "$session/token"
+}
+refresh || fail "no token for the GitHub App"
 
-# A worktree keeps its git data in the main checkout
-git_access=()
-if git_dir=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null); then
-  git_access=(--allow "$git_dir")
+# The real gh, not stream-agent's, which needs the key
+path=$(printf '%s' "$PATH" | tr ':' '\n' |
+  grep -v '/.config/stream-agent/bin$' | paste -sd: -)
+gh=$(PATH="$path" command -v gh) || fail "gh is not installed"
+mkdir "$session/bin"
+printf '#!/bin/sh\nGH_TOKEN="$(cat %q)" exec %q "$@"\n' \
+  "$session/token" "$gh" >"$session/bin/gh"
+printf '#!/bin/sh\n[ "$1" = get ] || exit 0\necho username=x-access-token\necho "password=$(cat %q)"\n' \
+  "$session/token" >"$session/bin/credential"
+chmod 700 "$session/bin/gh" "$session/bin/credential"
+
+if [[ ! -d "$clone" ]]; then
+  log::info "cloning $owner/$repo into $clone"
+  git -c credential.helper= -c credential.helper="!'$session/bin/credential'" \
+    clone "https://github.com/$owner/$repo.git" "$clone"
 fi
 
-# The sandbox replaces your user settings, which keep plain claude locked down.
-# Keep your other settings, and load your skills, which they would have loaded
-config="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
-user_settings="$config/settings.json"
-[[ -f "$user_settings" ]] || user_settings=<(echo '{}')
-settings=$(jq -c 'del(.sandbox, .permissions) +
-  {sandbox: {enabled: false}, permissions: {defaultMode: "auto"}}' \
-  "$user_settings") || fail "could not read $config/settings.json"
+# Your skills and agents, linked afresh as the sandbox can change its copies
+for kind in skills agents; do
+  rm -rf "${config:?}/$kind"
+  mkdir "$config/$kind"
+  for entry in "$HOME/.claude/$kind"/*; do
+    [[ -e "$entry" ]] || continue
+    target=$(readlink "$entry") || target=$entry
+    ln -s "$target" "$config/$kind/${entry##*/}"
+  done
+done
 
-exec nono run --profile "$PROFILE" --allow-cwd --read "$stream_dir" \
-  ${git_access[@]+"${git_access[@]}"} -- claude \
-  --setting-sources project,local --settings "$settings" \
-  --plugin-dir "$config" "$@"
+# The sandbox needs to read what those links point to
+stream_target=$(readlink "$STREAM_AGENT") || stream_target=$STREAM_AGENT
+stream_dir=$(cd "$(dirname "$STREAM_AGENT")" &&
+  cd "$(dirname "$stream_target")" && pwd)
+
+user_settings="$HOME/.claude/settings.json"
+[[ -f "$user_settings" ]] || user_settings=/dev/null
+# Your preferences, with the safe sandbox and permissions replaced
+settings=$(jq -cs '((.[0] // {}) | {model, theme, attribution}
+  | with_entries(select(.value))) +
+  {sandbox: {enabled: false}, permissions: {defaultMode: "auto"}}' \
+  "$user_settings") || fail "could not read $HOME/.claude/settings.json"
+
+# Only these variables reach the sandbox, as your shell may export secrets
+environment=()
+for name in HOME USER LOGNAME SHELL TERM TERM_PROGRAM COLORTERM LANG LC_ALL \
+  LC_CTYPE; do
+  [[ -z "${!name}" ]] || environment+=("$name=${!name}")
+done
+environment+=(
+  "PATH=$session/bin:$path"
+  "TMPDIR=$AGENT_HOME/tmp"
+  "CLAUDE_CODE_TMPDIR=$AGENT_HOME/tmp"
+  "CLAUDE_CONFIG_DIR=$config"
+  "CLAUDE_CODE_OAUTH_TOKEN=$(<"$CLAUDE_TOKEN")"
+  "GH_CONFIG_DIR=$AGENT_HOME/.gh"
+  # git uses HTTPS as the app, as the sandbox has no SSH keys
+  "GIT_CONFIG_COUNT=4"
+  "GIT_CONFIG_KEY_0=credential.https://github.com.helper"
+  "GIT_CONFIG_VALUE_0="
+  "GIT_CONFIG_KEY_1=credential.https://github.com.helper"
+  "GIT_CONFIG_VALUE_1=!'$session/bin/credential'"
+  "GIT_CONFIG_KEY_2=url.https://github.com/.insteadOf"
+  "GIT_CONFIG_VALUE_2=git@github.com:"
+  "GIT_CONFIG_KEY_3=url.https://github.com/.insteadOf"
+  "GIT_CONFIG_VALUE_3=ssh://git@github.com/"
+)
+
+# Refresh while Claude runs
+(
+  while sleep 60; do refresh || true; done
+) >/dev/null 2>&1 &
+refresher=$!
+
+cd "$clone"
+env -i "${environment[@]}" "$(command -v nono)" run --profile "$PROFILE" \
+  --allow-cwd --allow "$worktrees" --allow "$config" --allow "$AGENT_HOME/.gh" \
+  --allow "$AGENT_HOME/tmp" --read "$session" --read "$stream_dir" \
+  -- claude --settings "$settings" "$@"

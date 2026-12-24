@@ -1,14 +1,26 @@
 {
   "meta": {
     "name": "agent-claude",
-    "version": "0.0.1",
-    "description": "Claude Code acting on GitHub as the stream app"
+    "version": "0.0.2",
+    "description": "Claude Code in its own clone, acting on GitHub as the app"
   },
-  "extends": "nolabs-ai/claude",
+  "extends": "default",
+  "groups": {
+    "include": [
+      "node_runtime",
+      "python_runtime",
+      "git_config",
+      "unlink_protection"
+    ]
+  },
+  "security": {
+    "signal_mode": "isolated",
+    "capability_elevation": false
+  },
+  "network": { "block": false },
+  "workdir": { "access": "readwrite" },
   "filesystem": {
-    "allow": ["~/.worktrees", "~/.config/stream-agent"],
     "read": ["~/dotfiles"],
-    "deny": ["~/.claude/settings.json"],
     "read_file": [
       "~/.gitignore_global",
       "~/.gnupg/common.conf",

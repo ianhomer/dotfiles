@@ -9,52 +9,73 @@ class AgentClaudeTest(ScriptTestCase):
         super().setUp()
         self.allow("jq")
         self.args = self.tmp / "args"
-        self.stub("nono", 'printf "%s\\n" "$@" > "{}"'.format(self.args))
-
-    def stream_agent(self, token_status=0):
+        self.environment = self.tmp / "environment"
+        self.cloned = self.tmp / "cloned"
+        self.stub(
+            "nono",
+            'printf "%s\\n" "$@" > "{}"; env > "{}"'.format(
+                self.args, self.environment
+            ),
+        )
+        self.stub("gh")
+        self.stub(
+            "git",
+            '[ "$1 $2" = "remote get-url" ] && '
+            "echo git@github.com:someone/thing.git && exit 0\n"
+            'echo "$@" > "{}"; for last; do :; done; mkdir -p "$last"'.format(
+                self.cloned
+            ),
+        )
+        self.agent = self.home / "agent"
+        self.agent.mkdir()
+        (self.agent / "claude-token").write_text("claude-secret\n")
         file = self.home / ".local/bin/stream-agent"
         file.parent.mkdir(parents=True)
-        file.write_text(
-            '#!/bin/sh\n[ "$1" = token ] && exit {}\necho true\n'.format(
-                token_status
-            )
-        )
+        file.write_text("#!/bin/sh\necho app-token\n")
         file.chmod(0o755)
+        self.env["SECRET"] = "do-not-pass"
 
-    def test_stops_without_an_app_token(self):
-        self.stream_agent(token_status=1)
+    def test_clones_and_runs_in_its_own_checkout(self):
+        self.assert_status(0, BIN / "agent-claude", "--resume")
+
+        clone = self.agent / "thing-agent"
+        self.assertIn(
+            "https://github.com/someone/thing.git {}".format(clone),
+            self.cloned.read_text(),
+        )
+        args = self.args.read_text().splitlines()
+        self.assertEqual(args[-1], "--resume")
+        granted = [args[i + 1] for i, a in enumerate(args) if a == "--allow"]
+        self.assertNotIn(str(self.agent), granted)
+        self.assertNotIn(str(self.home / ".claude"), granted)
+        self.assertEqual(
+            json.loads(args[args.index("--settings") + 1]),
+            {"sandbox": {"enabled": False}, "permissions": {"defaultMode": "auto"}},
+        )
+        # The session's token is removed afterwards
+        self.assertEqual(list(self.agent.glob(".session.*")), [])
+
+    def test_passes_only_chosen_variables(self):
+        self.assert_status(0, BIN / "agent-claude")
+
+        environment = self.environment.read_text()
+        self.assertNotIn("do-not-pass", environment)
+        self.assertIn("CLAUDE_CODE_OAUTH_TOKEN=claude-secret", environment)
+
+    def test_refuses_a_link_in_place_of_the_clone(self):
+        (self.agent / "thing-agent").symlink_to(self.home)
+
         output = self.assert_status(1, BIN / "agent-claude")
-        self.assertIn("no token", output)
+
+        self.assertIn("is a link", output)
         self.assertFalse(self.args.exists())
 
-    def test_relaxes_only_the_sandbox_and_permissions(self):
-        self.stream_agent()
-        config = self.home / ".claude"
-        config.mkdir()
-        (config / "settings.json").write_text(
-            json.dumps(
-                {
-                    "model": "sonnet",
-                    "sandbox": {"enabled": True},
-                    "permissions": {"deny": ["WebFetch"]},
-                }
-            )
-        )
-        self.assert_status(0, BIN / "agent-claude", "--resume")
-        args = self.args.read_text().splitlines()
-        claude = args[args.index("--") + 1 :]
-        self.assertEqual(claude[-1], "--resume")
-        self.assertEqual(
-            claude[claude.index("--setting-sources") + 1], "project,local"
-        )
-        self.assertEqual(
-            json.loads(claude[claude.index("--settings") + 1]),
-            {
-                "model": "sonnet",
-                "sandbox": {"enabled": False},
-                "permissions": {"defaultMode": "auto"},
-            },
-        )
+    def test_stops_without_a_claude_token(self):
+        (self.agent / "claude-token").unlink()
+
+        self.assert_status(1, BIN / "agent-claude")
+
+        self.assertFalse(self.args.exists())
 
 
 if __name__ == "__main__":
