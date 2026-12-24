@@ -1,34 +1,233 @@
 # agent-claude
 
-[`agent-claude`](../bin/agent-claude) runs Claude Code in a nono sandbox, on its
-own clone, acting on GitHub as the stream app. To set the app up, see
-[GitHub App](https://github.com/ianhomer/stream/blob/main/docs/github-app.md) in
-`stream`. Claude needs to be logged in outside the sandbox.
+[`agent-claude`](../bin/agent-claude) runs Claude Code so that it can work by
+itself, while nothing it writes merges without your approval. It runs:
+
+- in a `nono` sandbox
+- on its own clone of your repository
+- as a GitHub App on GitHub, not as you
+
+```mermaid
+flowchart LR
+  subgraph outside["Your machine, outside the sandbox"]
+    key["GitHub App private key"]
+    login["Your Claude login"]
+    gpg["gpg-agent"]
+    script["agent-claude"]
+  end
+  subgraph sandbox["nono sandbox"]
+    claude["Claude Code"]
+    clone["Its own clone and worktrees"]
+  end
+  subgraph github["GitHub"]
+    pr["Pull request"]
+    main["main"]
+  end
+  key -->|"token, 1 hour"| script
+  login -->|"access token"| script
+  script -->|"both tokens"| claude
+  claude --> clone
+  clone -->|"signed by"| gpg
+  clone -->|"push as the app"| pr
+  pr -->|"checks and your approval"| main
+```
+
+## Set up
+
+1. Install `nono` and the other packages with `dotme-brew -f`.
+2. Register the GitHub App, set up `stream-agent` and protect your branch, as
+   [GitHub App](https://github.com/ianhomer/stream/blob/main/docs/github-app.md)
+   in `stream` describes.
+3. Log in to Claude by running `claude`, then `/login`.
+4. Set up
+   [commit signing](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits)
+   with a GPG key, and turn on `commit.gpgsign`.
+
+## Run it
+
+From your own checkout of a repository:
+
+```bash
+agent-claude
+```
+
+Any arguments go to `claude`. It stops before starting if the GitHub App or your
+Claude login isn't ready.
+
+## The GitHub App
+
+The agent is a separate actor on GitHub, so that GitHub can tell its work from
+your approval. `stream-agent`, from the `stream` repository, holds the app's
+private key in `~/.config/stream-agent` and swaps it for an installation token,
+which lasts an hour.
+
+The key stays outside the sandbox. For each session, `agent-claude`:
+
+1. writes a token to a new `~/agent/.session.*` directory, which the sandbox can
+   only read
+2. refreshes it from outside, checking every minute
+3. gives the sandbox a `gh` and a `git` credential helper that read it
+4. rewrites SSH GitHub URLs to HTTPS, so that `git` pushes as the app
+5. deletes the directory when Claude exits
+
+The app can push branches, open and review pull requests, set commit statuses
+and read CI results. Don't give it the Administration permission, which could
+change the branch rules, or Workflows, which could change what CI runs with your
+secrets.
+
+A token covers every repository the app is installed on, not only the one you
+started in. Install it only where you want the agent to work.
+
+## Your Claude login
+
+The sandbox has no keychain, so `agent-claude` reads your login outside it, from
+the macOS keychain or `~/.claude/.credentials.json`. It passes in only the
+access token, as `CLAUDE_CODE_OAUTH_TOKEN`. The refresh token stays outside.
+
+The access token expires within hours and isn't renewed in a running session.
+When it stops working, start `agent-claude` again.
+
+## A separate file space
+
+The agent never works in your checkout. For `owner/repo` it uses:
+
+| Path                                | Holds                                |
+| ----------------------------------- | ------------------------------------ |
+| `~/agent/<owner>_<repo>-agent`      | Its clone                            |
+| `~/.worktrees/<owner>_<repo>-agent` | A worktree for each change           |
+| `~/agent/.claude`                   | Its Claude settings, history, memory |
+| `~/agent/.gh`                       | Its `gh` configuration               |
+| `~/agent/tmp`                       | Temporary files                      |
+
+The last three are kept between sessions and shared by every repository, so what
+the agent writes there can affect later sessions. Those are sandboxed too.
+
+Your skills and agents in `~/.claude` are linked into its Claude directory at
+each start, and are read only. It takes only your model, theme and attribution
+settings.
+
+Don't run `git` or scripts in the agent's clone or worktrees yourself. A
+repository's config and hooks can run commands, and there they would run outside
+the sandbox. Review its work on GitHub. `agent-claude` refuses to start from
+those directories.
+
+## The sandbox
+
+The
+[`agent-claude` profile](../dotfiles/nono/.config/nono/profiles/agent-claude.json)
+extends nono's `default` profile.
+
+| The agent can                                | Access         |
+| -------------------------------------------- | -------------- |
+| Its clone, worktrees and directories above   | Read and write |
+| `~/dotfiles`, your skills, `stream`'s code   | Read           |
+| Your git config and GPG public keyring       | Read           |
+| System tools, Homebrew, Node.js and Python   | Read           |
+| `gpg-agent`, through its socket              | Use            |
+| System temporary directories, such as `/tmp` | Read and write |
+| Your `ssh-agent` and clipboard               | Use            |
+| The network                                  | Open           |
+
+It can't read your SSH key files, keychains, browser data, shell history or the
+app's private key. Your other projects aren't granted either. `/tmp` is shared
+with processes outside the sandbox.
+
+The agent can't read the SSH key files, but it can connect to the macOS
+`ssh-agent` and use any key loaded in it. See [Limits](#limits).
+
+Only a short list of environment variables is passed in, such as `HOME` and
+`TERM`, so that secrets your shell exports stay outside.
+
+`nono` restricts access, so Claude's own sandbox is turned off and it runs in
+auto mode, without asking about each command. Plain `claude` keeps the
+[safe settings](../config/claude/safe-settings.json) instead.
+
+To ask what the profile allows, run:
+
+```bash
+nono why --profile ~/dotfiles/dotfiles/nono/.config/nono/profiles/agent-claude.json \
+  --path ~/.ssh --op read
+```
+
+## Signed commits
+
+Commits on a pull request branch are attributed to the local git user, and
+signed with that user's GPG key, as the git config sets. The sandbox asks
+`gpg-agent` to sign, over its socket, and can't read the private key files. A
+passphrase prompt may appear, depending on what `gpg-agent` has cached.
+
+The squash commit on `main` is authored by the app and signed by GitHub.
+
+GitHub shows the commits as verified. Inside the sandbox, `gpg` can't open its
+trust database to verify them, so check signatures on GitHub.
+
+## From change to merge
+
+With the `implement-change`, `review-pr` and `address-findings` skills from
+`stream`, you ask for a change and the agent:
+
+1. makes it on a new branch, in a worktree
+2. commits, pushes and opens a pull request as the app
+3. turns on auto-merge
+4. reviews the pull request, and fixes the clear findings from the first review
+5. reviews it again, and sets the `review` status
+
+It asks you when a decision is yours. Your part is then to read the pull request
+and approve it, and GitHub merges it.
+
+The branch rules on `main` in this repository enforce this:
+
+| Rule                                     | Set by                                       |
+| ---------------------------------------- | -------------------------------------------- |
+| A pull request, with no force push       | GitHub                                       |
+| `lint` and `test` pass                   | GitHub Actions                               |
+| `review` passes                          | The `review-pr` skill                        |
+| Review threads are resolved              | Agent or you                                 |
+| Commits are signed                       | Your GPG key on the branch, GitHub on `main` |
+| A code owner approves the latest changes | You                                          |
+
+The agent can't give your approval. It does set `review` itself, and can change
+the scripts that `lint` and `test` run. Approval needs you, as
+[`CODEOWNERS`](../.github/CODEOWNERS) names only you, and a new commit dismisses
+your approval.
+
+The ruleset's bypass list should hold only **Repository admin**, for pull
+requests only, so that you can merge your own pull requests, which you can't
+approve. Never add the app.
+
+In another repository, set the same rules before using the agent there.
+`/check stream` reports what is missing.
+
+## Limits
+
+- **Your GPG key.** The agent can use your `gpg-agent`, to decrypt as well as
+  sign. A verified signature doesn't show that you made or saw a commit.
+- **Your SSH keys.** Through `ssh-agent`, the agent can sign in as you to any
+  server that accepts a loaded key, which may include GitHub. `ssh-add -D`
+  unloads the keys.
+- **Your clipboard.** The agent can read it, including a copied password.
+- **Your Claude account.** The agent can read the access token, which has your
+  login's permissions, not only running the model. If your account is connected
+  to GitHub, a connector could act there as you. Disconnect it.
+- **The network.** It is open, so the agent can send out anything it can read.
+- **Approving.** Anything you approve merges, so read the whole change. Take
+  extra care with `dotfiles/nono`, `bin/agent-claude` and CI scripts, which
+  decide what the agent can do.
 
 ## Design decisions
 
-### Commits are yours, pull requests are the app's
+### Commits are attributed to you, pull requests to the app
 
-The app pushes and opens pull requests, so you can approve them. Commits keep
-your name and are signed with your GPG key, as `main` requires signed commits.
+The app pushes and opens pull requests, so you can approve them. Branch commits
+are attributed to the local git user and signed with their GPG key, as `main`
+requires signed commits.
 
 The app has no signing key. Committing as the app, verified, would mean creating
 commits through GitHub's API, which isn't worth the extra tooling for now.
 
-The cost is that the sandbox can use your `gpg-agent`, so the agent can use your
-keys, to decrypt as well as sign, subject to any passphrase prompt or caching.
-Your approval of the pull request, not the signature, says you have seen a
-change.
-
 ### Your own Claude login, for now
 
-The sandbox has its own Claude config directory and no keychain, so
-`agent-claude` reads your login outside it and passes in the access token.
 Separating the agent's Claude account is left for later.
-
-The agent can read the token, and it has your login's permissions, not only
-running the model. It expires within hours, and the refresh token stays outside.
-A session that outlives the token stops working: start `agent-claude` again.
 
 An earlier version took a year-long token in `~/agent/claude-token`. Nothing
 reads it now: if you made one, delete the file and revoke the token.
