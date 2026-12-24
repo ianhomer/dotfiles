@@ -66,6 +66,21 @@ class AgentClaudeTest(ScriptTestCase):
         # The session's token is removed afterwards
         self.assertEqual(list(self.agent.glob(".session.*")), [])
 
+    def test_lists_directories_after_claude_exits(self):
+        self.stub("nono", "echo claude-ran; exit 7")
+
+        output = self.assert_status(7, BIN / "agent-claude")
+
+        summary = output.split("claude-ran")[1]
+        self.assertIn("someone/thing", summary)
+        for directory in [
+            "~/agent/someone_thing-agent",
+            "~/.worktrees/someone_thing-agent",
+            "~/agent/.claude",
+        ]:
+            self.assertIn(directory, summary)
+        self.assertNotIn("claude-secret", summary)
+
     def test_keeps_preferences_and_drops_sandbox_and_permissions(self):
         config = self.home / ".claude"
         config.mkdir()

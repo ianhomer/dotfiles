@@ -54,6 +54,9 @@ agent-claude
 Any arguments go to `claude`. It stops before starting if the GitHub App or your
 Claude login isn't ready.
 
+When Claude exits, it lists the repository and the directories that the session
+used, described in [A separate file space](#a-separate-file-space).
+
 ## The GitHub App
 
 The agent is a separate actor on GitHub, so that GitHub can tell its work from
