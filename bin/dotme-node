@@ -59,7 +59,8 @@ pnpm self-update
 #
 log:: "pnpm global list"
 export PATH="$PATH:$HOME/Library/pnpm/bin"
-pnpm --global list 2>/dev/null || pnpm --global install pyright
+pnpm --global list 2>/dev/null ||
+  pnpm --global install "$(grep '^pyright@' $NODE_GLOBAL)"
 
 if pnpm --global list | grep remark-lint-no-auto-link-without-protocol ; then
   # remark-lint-no-auto-link-without-protocol deprecated now, so remove
