@@ -71,9 +71,8 @@ including verifying a change.
 
 ## Making Changes
 
-For any request to change this repository (fix, feature or otherwise), use the
-[implement-change](.agents/skills/implement-change/SKILL.md) skill. It covers
-the branch, worktree, commit, push and pull request.
+Make each change on its own branch, in a worktree outside `~/dotfiles` without
+switching the main checkout's branch, and open a pull request.
 
 ## Conventions
 
