@@ -125,15 +125,16 @@ extends nono's `default` profile.
 | System tools, Homebrew, Node.js and Python   | Read           |
 | `gpg-agent`, through its socket              | Use            |
 | System temporary directories, such as `/tmp` | Read and write |
-| Your `ssh-agent` and clipboard               | Use            |
+| Your clipboard                               | Use            |
 | The network                                  | Open           |
 
 It can't read your SSH key files, keychains, browser data, shell history or the
 app's private key. Your other projects aren't granted either. `/tmp` is shared
 with processes outside the sandbox.
 
-The agent can't read the SSH key files, but it can connect to the macOS
-`ssh-agent` and use any key loaded in it. See [Limits](#limits).
+The profile also denies the socket of the macOS `ssh-agent`, so the agent can't
+sign in with the keys loaded in it. It reaches GitHub over HTTPS as the app, so
+it needs no SSH key.
 
 Only a short list of environment variables is passed in, such as `HOME` and
 `TERM`, so that secrets your shell exports stay outside.
@@ -202,9 +203,6 @@ In another repository, set the same rules before using the agent there.
 
 - **Your GPG key.** The agent can use your `gpg-agent`, to decrypt as well as
   sign. A verified signature doesn't show that you made or saw a commit.
-- **Your SSH keys.** Through `ssh-agent`, the agent can sign in as you to any
-  server that accepts a loaded key, which may include GitHub. `ssh-add -D`
-  unloads the keys.
 - **Your clipboard.** The agent can read it, including a copied password.
 - **Your Claude account.** The agent can read the access token, which has your
   login's permissions, not only running the model. If your account is connected

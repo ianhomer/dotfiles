@@ -57,7 +57,7 @@ ps -ax
 launchctl list
 security find-generic-password -s "Claude Code-credentials"
 
-# Should fail, but succeeds today, see Known gaps
+# Should print nothing
 for socket in /var/run/com.apple.launchd.*/Listeners; do
   SSH_AUTH_SOCK=$socket ssh-add -l >/dev/null 2>&1
   # 2 is no connection. 1 is connected, with no keys loaded
@@ -111,13 +111,12 @@ haven't been tested.
 
 ### Seen from inside the sandbox
 
-| Gap                           | Risk                                     | Idea                                                                             |
-| ----------------------------- | ---------------------------------------- | -------------------------------------------------------------------------------- |
-| `ssh-agent` can be reached    | Sign in as you over SSH, such as to push | Deny its socket in the profile. Until then, `ssh-add -D`, repeated after SSH use |
-| Clipboard can be read         | A copied password leaks                  | A rule in `unsafe_macos_seatbelt_rules` to deny `com.apple.pasteboard.1`         |
-| The network is open           | Anything it reads can be sent out        | `allow_domain` with only the hosts it needs                                      |
-| `gpg-agent` can be used       | Sign and decrypt with your keys          | A signing key only for the agent                                                 |
-| `/tmp` is shared and writable | Change files that other programs trust   | Grant only `~/agent/tmp`                                                         |
+| Gap                           | Risk                                   | Idea                                                                     |
+| ----------------------------- | -------------------------------------- | ------------------------------------------------------------------------ |
+| Clipboard can be read         | A copied password leaks                | A rule in `unsafe_macos_seatbelt_rules` to deny `com.apple.pasteboard.1` |
+| The network is open           | Anything it reads can be sent out      | `allow_domain` with only the hosts it needs                              |
+| `gpg-agent` can be used       | Sign and decrypt with your keys        | A signing key only for the agent                                         |
+| `/tmp` is shared and writable | Change files that other programs trust | Grant only `~/agent/tmp`                                                 |
 
 ### Allowed by nono, not tried
 
