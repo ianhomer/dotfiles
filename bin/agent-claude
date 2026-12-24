@@ -8,9 +8,9 @@
 # ~/agent/<owner>_<repo>-agent, and can't write to yours. Don't run git or scripts in
 # that clone, or its worktrees, outside the sandbox: review its work on GitHub.
 #
-# Needs stream-agent set up, see docs/github-app.md in ianhomer/stream, and a
-# Claude token for the sandbox, which has no keychain. Run it without the token
-# to see the commands that set it up.
+# Needs stream-agent set up, see docs/github-app.md in ianhomer/stream, and
+# claude logged in. The sandbox gets that login's access token, which expires
+# within hours, but not its refresh token. See docs/agent-claude.md
 #
 
 set -e
@@ -19,7 +19,6 @@ _DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
 PROFILE="${_DIR}/../dotfiles/nono/.config/nono/profiles/agent-claude.json"
 STREAM_AGENT="$HOME/.local/bin/stream-agent"
 AGENT_HOME="$HOME/agent"
-CLAUDE_TOKEN="$AGENT_HOME/claude-token"
 . "${_DIR}/functions/log.sh"
 
 fail() {
@@ -29,26 +28,6 @@ fail() {
 
 command -v nono >/dev/null || fail "nono is not installed, run dotme-brew -f"
 [[ -x "$STREAM_AGENT" ]] || fail "$STREAM_AGENT not found"
-if [[ ! -s "$CLAUDE_TOKEN" ]]; then
-  log::error "agent-claude: no Claude token in $CLAUDE_TOKEN" >&2
-  cat >&2 <<'SETUP'
-
-The sandbox has no keychain, so Claude needs a token in a file. This signs in
-to Claude only, not GitHub. Run these once:
-
-  1. Create a token, and copy it:
-
-       claude setup-token
-
-  2. Save it. Paste the token, press enter, then ctrl-d:
-
-       bash -c 'umask 077 && mkdir -p ~/agent && cat > ~/agent/claude-token'
-
-Then run agent-claude again.
-SETUP
-  exit 1
-fi
-
 # Git runs commands named in a repository's config, so never run it here, where
 # the sandbox can write
 case "$PWD/" in
@@ -63,7 +42,17 @@ for name in "$owner" "$repo"; do
   [[ "$name" =~ ^[A-Za-z0-9_][A-Za-z0-9._-]*$ ]] || fail "unexpected name $name"
 done
 
+# The access token of your own Claude login, from the keychain on macOS
+claude_login() {
+  security find-generic-password -s "Claude Code-credentials" -w 2>/dev/null ||
+    cat "$HOME/.claude/.credentials.json" 2>/dev/null
+}
+
 # Stop here, rather than start an agent that can't sign in
+claude_token=$(claude_login | jq -r '.claudeAiOauth
+  | select(.expiresAt / 1000 > now + 300) | .accessToken // empty') || true
+[[ -n "$claude_token" ]] ||
+  fail "no current Claude login, run claude (and /login if asked), then retry"
 "$STREAM_AGENT" token >/dev/null || fail "no token for the GitHub App"
 
 # Named by owner too, as a fork and its upstream must not share a clone. Owner
@@ -156,7 +145,7 @@ environment+=(
   "TMPDIR=$AGENT_HOME/tmp"
   "CLAUDE_CODE_TMPDIR=$AGENT_HOME/tmp"
   "CLAUDE_CONFIG_DIR=$config"
-  "CLAUDE_CODE_OAUTH_TOKEN=$(<"$CLAUDE_TOKEN")"
+  "CLAUDE_CODE_OAUTH_TOKEN=$claude_token"
   "GH_CONFIG_DIR=$AGENT_HOME/.gh"
   # git uses HTTPS as the app, as the sandbox has no SSH keys
   "GIT_CONFIG_COUNT=4"

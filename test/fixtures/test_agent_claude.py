@@ -28,12 +28,23 @@ class AgentClaudeTest(ScriptTestCase):
         )
         self.agent = self.home / "agent"
         self.agent.mkdir()
-        (self.agent / "claude-token").write_text("claude-secret\n")
+        self.login(expires=4102444800000)
         file = self.home / ".local/bin/stream-agent"
         file.parent.mkdir(parents=True)
         file.write_text("#!/bin/sh\necho app-token\n")
         file.chmod(0o755)
         self.env["SECRET"] = "do-not-pass"
+
+    def credentials(self, expires):
+        oauth = {
+            "accessToken": "claude-secret",
+            "refreshToken": "claude-refresh",
+            "expiresAt": expires,
+        }
+        return json.dumps({"claudeAiOauth": oauth})
+
+    def login(self, expires):
+        self.stub("security", "echo '{}'".format(self.credentials(expires)))
 
     def test_clones_and_runs_in_its_own_checkout(self):
         self.assert_status(0, BIN / "agent-claude", "--resume")
@@ -113,6 +124,7 @@ class AgentClaudeTest(ScriptTestCase):
         environment = self.environment.read_text()
         self.assertNotIn("do-not-pass", environment)
         self.assertIn("CLAUDE_CODE_OAUTH_TOKEN=claude-secret", environment)
+        self.assertNotIn("claude-refresh", environment)
 
     def test_refuses_a_link_in_place_of_the_clone(self):
         (self.agent / "someone_thing-agent").symlink_to(self.home)
@@ -122,13 +134,31 @@ class AgentClaudeTest(ScriptTestCase):
         self.assertIn("is a link", output)
         self.assertFalse(self.args.exists())
 
-    def test_stops_without_a_claude_token(self):
-        (self.agent / "claude-token").unlink()
+    def test_reads_the_login_from_a_file_without_a_keychain(self):
+        self.stub("security", "exit 127")
+        config = self.home / ".claude"
+        config.mkdir()
+        (config / ".credentials.json").write_text(self.credentials(4102444800000))
+
+        self.assert_status(0, BIN / "agent-claude")
+
+        environment = self.environment.read_text()
+        self.assertIn("CLAUDE_CODE_OAUTH_TOKEN=claude-secret", environment)
+
+    def test_stops_without_a_claude_login(self):
+        self.stub("security", "exit 44")
 
         output = self.assert_status(1, BIN / "agent-claude")
 
-        self.assertIn("claude setup-token", output)
-        self.assertIn("cat > ~/agent/claude-token", output)
+        self.assertIn("no current Claude login", output)
+        self.assertFalse(self.args.exists())
+
+    def test_stops_when_the_claude_login_has_expired(self):
+        self.login(expires=1000)
+
+        output = self.assert_status(1, BIN / "agent-claude")
+
+        self.assertIn("no current Claude login", output)
         self.assertFalse(self.args.exists())
 
 
