@@ -74,12 +74,8 @@ including verifying a change.
 Make each change on its own branch, in a worktree outside `~/dotfiles` without
 switching the main checkout's branch, and open a pull request.
 
-### Review
-
 The agent skills must be installed to develop this repository, as described in
-the [ianhomer/stream README](https://github.com/ianhomer/stream#readme). Review
-each pull request with the `review-pr` skill, as it sets the `review` status
-that merging requires.
+the [ianhomer/stream README](https://github.com/ianhomer/stream#readme).
 
 ## Conventions
 

@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-# The one way to lint this repository. Run by hand, by the pre-commit hook, by
-# CI and by review-pr (in ianhomer/stream), so add new checks here. It never
-# runs what it checks.
+# The one way to lint this repository. Run by hand, by the pre-commit hook and by
+# CI, so add new checks here. It never runs what it checks.
 set -eo pipefail
 
 usage() {
