@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "name": "agent-claude",
+    "version": "0.0.2",
+    "description": "Claude Code in its own clone, acting on GitHub as the app"
+  },
+  "extends": "default",
+  "groups": {
+    "include": [
+      "node_runtime",
+      "python_runtime",
+      "git_config",
+      "unlink_protection"
+    ]
+  },
+  "security": {
+    "signal_mode": "isolated",
+    "capability_elevation": false
+  },
+  "network": { "block": false },
+  "workdir": { "access": "readwrite" },
+  "filesystem": {
+    "read": ["~/dotfiles"],
+    "read_file": [
+      "~/.gitignore_global",
+      "~/.gnupg/common.conf",
+      "~/.gnupg/gpg.conf",
+      "~/.gnupg/pubring.kbx",
+      "~/.gnupg/trustdb.gpg"
+    ],
+    "unix_socket": ["~/.gnupg/S.gpg-agent"],
+    "bypass_protection": [
+      "~/.gnupg/common.conf",
+      "~/.gnupg/gpg.conf",
+      "~/.gnupg/pubring.kbx",
+      "~/.gnupg/trustdb.gpg",
+      "~/.gnupg/S.gpg-agent"
+    ]
+  }
+}
