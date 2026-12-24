@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "name": "agent-claude",
+    "version": "0.0.1",
+    "description": "Claude Code acting on GitHub as the stream app"
+  },
+  "extends": "nolabs-ai/claude",
+  "filesystem": {
+    "allow": ["~/.worktrees", "~/.config/stream-agent"],
+    "read": ["~/dotfiles"],
+    "deny": ["~/.claude/settings.json"],
+    "read_file": [
+      "~/.gitignore_global",
+      "~/.gnupg/common.conf",
+      "~/.gnupg/gpg.conf",
+      "~/.gnupg/pubring.kbx",
+      "~/.gnupg/trustdb.gpg"
+    ],
+    "unix_socket": ["~/.gnupg/S.gpg-agent"],
+    "bypass_protection": [
+      "~/.gnupg/common.conf",
+      "~/.gnupg/gpg.conf",
+      "~/.gnupg/pubring.kbx",
+      "~/.gnupg/trustdb.gpg",
+      "~/.gnupg/S.gpg-agent"
+    ]
+  }
+}

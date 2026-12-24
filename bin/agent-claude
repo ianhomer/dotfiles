@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+#
+# Start Claude Code in a nono sandbox, acting on GitHub as the stream app
+#
+# Usage: agent-claude [claude arguments]
+#
+# Run it from the checkout to work on. Needs stream-agent set up, see
+# docs/github-app.md in ianhomer/stream, and the pack in config/nono/packs.txt
+#
+
+set -e
+
+_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
+PROFILE="${_DIR}/../dotfiles/nono/.config/nono/profiles/agent-claude.json"
+STREAM_AGENT="$HOME/.local/bin/stream-agent"
+
+fail() {
+  echo "agent-claude: $1" >&2
+  exit 1
+}
+
+command -v nono >/dev/null || fail "nono is not installed, run dotme-brew -f"
+[[ -x "$STREAM_AGENT" ]] || fail "$STREAM_AGENT not found"
+# Stop here, rather than start an agent that can't sign in
+"$STREAM_AGENT" token >/dev/null || fail "no token for the GitHub App"
+
+# Puts the app's gh first on PATH
+app_env=$("$STREAM_AGENT" env)
+eval "$app_env"
+unset GH_TOKEN GITHUB_TOKEN
+# gh keeps its config here, so the sandbox needs none of yours
+export GH_CONFIG_DIR="$HOME/.config/stream-agent/gh"
+
+# For this session only, git uses HTTPS as the app, as the sandbox has no SSH
+# keys. The empty helper drops any other, such as the keychain
+export GIT_CONFIG_COUNT=4
+export GIT_CONFIG_KEY_0=credential.https://github.com.helper
+export GIT_CONFIG_VALUE_0=
+export GIT_CONFIG_KEY_1=credential.https://github.com.helper
+export GIT_CONFIG_VALUE_1="!'$STREAM_AGENT' credential"
+export GIT_CONFIG_KEY_2=url.https://github.com/.insteadOf
+export GIT_CONFIG_VALUE_2=git@github.com:
+export GIT_CONFIG_KEY_3=url.https://github.com/.insteadOf
+export GIT_CONFIG_VALUE_3=ssh://git@github.com/
+
+# stream-agent is a link into its clone, which the sandbox needs to read
+target=$(readlink "$STREAM_AGENT" || echo "$STREAM_AGENT")
+stream_dir=$(cd "$(dirname "$STREAM_AGENT")" && cd "$(dirname "$target")" && pwd)
+
+# A worktree keeps its git data in the main checkout
+git_access=()
+if git_dir=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null); then
+  git_access=(--allow "$git_dir")
+fi
+
+# The sandbox replaces your user settings, which keep plain claude locked down.
+# Keep your other settings, and load your skills, which they would have loaded
+config="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
+user_settings="$config/settings.json"
+[[ -f "$user_settings" ]] || user_settings=<(echo '{}')
+settings=$(jq -c 'del(.sandbox, .permissions) +
+  {sandbox: {enabled: false}, permissions: {defaultMode: "auto"}}' \
+  "$user_settings") || fail "could not read $config/settings.json"
+
+exec nono run --profile "$PROFILE" --allow-cwd --read "$stream_dir" \
+  ${git_access[@]+"${git_access[@]}"} -- claude \
+  --setting-sources project,local --settings "$settings" \
+  --plugin-dir "$config" "$@"
