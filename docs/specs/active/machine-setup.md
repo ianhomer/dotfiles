@@ -14,11 +14,12 @@ is useful. Doing that by hand is slow, and steps get missed.
 
 ## Requirements
 
-- On a computer with `git`, you clone the repository and run one command to set
-  it up.
+[`local-config`](local-config.md) requires that one command sets up a new
+computer, that applying again is safe and that an existing file is not lost.
+Setting up also needs that:
+
+- You need only `git` to start.
 - A first run installs the core tools only, and you choose when to add the rest.
-- Running it again after a failure carries on safely.
-- It doesn't overwrite a file that is already there without keeping a copy.
 - Desktop preferences, such as keyboard mappings and default apps, are applied
   by the same command where the platform allows.
 - Any step that needs you is written down.
