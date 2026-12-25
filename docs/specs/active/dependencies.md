@@ -31,5 +31,6 @@ has the rules, and what is excluded from them for now.
 
 ## Success
 
-Two computers set up from the same commit have the same tools, apart from the
-exclusions in the guardrail.
+Two computers set up from the same commit have the same tools, at the same
+versions where pinned, apart from the exceptions and exclusions in the
+guardrail.
