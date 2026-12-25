@@ -28,10 +28,11 @@ own sandbox is turned off and it runs in auto mode.
 
 ## Consequences
 
-- One profile, which `nono why` can be asked about, sets what Claude, its hooks
-  and its plugins can reach.
-- Anything new that the agent needs, such as a host or a path, has to be added
-  to the profile.
+- The profile, with the paths that `agent-claude` adds for each session, sets
+  what Claude, its hooks and its plugins can reach. `nono why` on the profile
+  alone doesn't report the added paths.
+- A new host that the agent needs goes in the profile, and a new path goes in
+  the profile or in `agent-claude`.
 - It does not stop every risk. See the [limits](../agent-claude.md#limits).
 
 ## Rejected alternatives
