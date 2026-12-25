@@ -79,6 +79,9 @@ checkout's branch, open a pull request and ask for a review.
 
 Write docs, code comments and messages as [VOICE.md](VOICE.md) describes.
 
+Record design decisions in [docs/decisions](docs/decisions/README.md), and read
+it before changing what a decision covers.
+
 ### File organisation
 
 - Each tool's dotfiles live in `dotfiles/<tool>/`
