@@ -1,0 +1,36 @@
+---
+id: safe-agents
+status: active
+date: 2026-12-25
+tags: [claude, agents, sandbox, security]
+---
+
+# Use coding agents safely
+
+## Need
+
+Coding agents run commands on your computer. We want their help without putting
+keys, data or the `main` branch at risk.
+
+## Requirements
+
+- An agent is safe by default, without you having to remember a flag.
+- An agent that works by itself runs inside a boundary that it can't relax.
+- It reaches only the files and network hosts that its work needs.
+- What it does on GitHub can be told apart from what you do.
+- Nothing it writes merges without your approval.
+- The limits of the protection are written down.
+
+[How agent-claude works](../../agent-claude.md) describes what there is now.
+[DOT001](../../decisions/DOT001-merge-claude-settings.md) and
+[DOT002](../../decisions/DOT002-isolate-agent-claude-with-nono.md) record why.
+
+## Out of scope
+
+- Protecting against someone who already controls your computer.
+- Judging the quality of what an agent writes, which review does.
+
+## Success
+
+You can leave an agent to work, and the worst it can do is within the documented
+limits.
