@@ -41,9 +41,9 @@ binaries and fonts, git clones, container images and CI actions.
 
 #### OS package manager exception
 
-Homebrew, apt, pacman, apk and Termux `pkg` cannot reliably install an exact
-version. Their packages MAY be unpinned, but MUST be listed by name in a
-manifest, and third-party taps or repositories SHOULD NOT be added.
+Homebrew, apt, pacman and apk cannot reliably install an exact version. Their
+packages MAY be unpinned, but MUST be listed by name in a manifest, and
+third-party taps or repositories SHOULD NOT be added.
 
 #### `pnpm` self-update exception
 
@@ -112,9 +112,7 @@ Files that load dependencies outside a manifest:
 | `docs/manual-osx.md`                                       | Manual `brew` installs and a `brew tap`          | No           |
 | `bin/dotme-apk`                                            | Alpine packages                                  | OS exception |
 | `bin/dotme-apt`                                            | Ubuntu packages                                  | OS exception |
-| `bin/dotme-pkg`                                            | Termux packages                                  | OS exception |
 | `bin/dotme-brew`                                           | Homebrew installer from `HEAD`                   | No           |
 | `bin/dotme-fisher`                                         | `fisher` bootstrap (repeats the SHA)             | Yes          |
 | `bin/dotme-pip`                                            | `poetry` through `pipx`                          | No           |
-| `bin/dotme-termux`                                         | Nerd font from `master`                          | No           |
 | `dotfiles/vale/Library/Application Support/vale/.vale.ini` | Vale style packages, fetched by `bin/dotme-vale` | No           |

@@ -116,33 +116,32 @@ command_inner() {
   [ $DRY -eq 0 ] && is-macos && dotme-nono
   [ $DRY -eq 0 ] && is-macos && dotme-claude
   [ $DRY -eq 0 ] && is-macos && dotme-osx
-  [ $DRY -eq 0 ] && is-android && dotme-termux
   if is-dotme-full ; then
-    [ $DRY -eq 0 ] && is-pc && dotme-notes
-    [ $DRY -eq 0 ] && is-pc && dotme-pip
+    [ $DRY -eq 0 ] && dotme-notes
+    [ $DRY -eq 0 ] && dotme-pip
   fi
   if is-dotme-full ; then
-    [ $DRY -eq 0 ] && is-pc && dotme-jenv
+    [ $DRY -eq 0 ] && dotme-jenv
   fi
-  [ $DRY -eq 0 ] && is-pc && dotme-bash
+  [ $DRY -eq 0 ] && dotme-bash
   if command -v fish &> /dev/null ; then
-    [ $DRY -eq 0 ] && is-pc && dotme-fish
-    [ $DRY -eq 0 ] && is-pc && dotme-fisher
+    [ $DRY -eq 0 ] && dotme-fish
+    [ $DRY -eq 0 ] && dotme-fisher
   fi
   if command -v zsh &> /dev/null ; then
     [ $DRY -eq 0 ] && dotme-zsh
   fi
-  [ $DRY -eq 0 ] && is-dotme-full && is-pc && dotme-node
-  [ $DRY -eq 0 ] && is-dotme-full && is-pc && dotme-vale
+  [ $DRY -eq 0 ] && is-dotme-full && dotme-node
+  [ $DRY -eq 0 ] && is-dotme-full && dotme-vale
   if is-dotme-full ; then
     [ $DRY -eq 0 ] && dotme-backup
     [ $DRY -eq 0 ] && dotme-gitme
   fi
   if is-dotme-full ; then
-    [ $DRY -eq 0 ] && is-pc && dotme-modules
-    [ $DRY -eq 0 ] && is-pc && dotme-test
+    [ $DRY -eq 0 ] && dotme-modules
+    [ $DRY -eq 0 ] && dotme-test
   fi
-  [ $DRY -eq 0 ] && is-pc && dotme-final
+  [ $DRY -eq 0 ] && dotme-final
   command_clean
 }
 
@@ -150,8 +149,6 @@ command_packages() {
   if [[ $DRY -eq 0 ]] ; then
     if is-macos ; then
       dotme-brew
-    elif is-android ; then
-      dotme-pkg
     elif has-pacman ; then
       dotme-pacman
     elif command -v apk > /dev/null 2>&1; then
