@@ -98,7 +98,8 @@ installs, not upgrades). This is a known gap until the
 | File               | Upgrades                           |
 | ------------------ | ---------------------------------- |
 | `bin/dotme`        | `brew upgrade` and `npm update -g` |
-| `bin/dotme-brew`   | `brew upgrade`                     |
+| `bin/dotme-apt`    | `apt install`                      |
+| `bin/dotme-brew`   | `brew upgrade` and `brew bundle`   |
 | `bin/dotme-node`   | Global update                      |
 | `bin/dotme-pacman` | `pacman -Syu`                      |
 
