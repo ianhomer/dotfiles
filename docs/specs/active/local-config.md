@@ -41,7 +41,6 @@ place, and applies it consistently to each computer.
 
 - Managing servers or shared environments.
 - Managing more than one user's configuration on a computer.
-- Backing up or syncing personal data.
 - A graphical interface.
 
 ## Success
