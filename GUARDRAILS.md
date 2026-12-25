@@ -104,19 +104,18 @@ installs, not upgrades). This is a known gap until the
 
 Files that load dependencies outside a manifest:
 
-| File                                                       | Loads                                            | Pinned       |
-| ---------------------------------------------------------- | ------------------------------------------------ | ------------ |
-| `.github/workflows/build.yaml`                             | `stow`, `ubuntu-latest` runner                   | No           |
-| `Dockerfile`                                               | `archlinux` image and packages                   | No           |
-| `test/os/alpine-base/Dockerfile`                           | `alpine` image                                   | No           |
-| `test/os/arch-base/Dockerfile`                             | `archlinux` image and packages                   | No           |
-| `test/os/arch-base/explore.sh`                             | AUR `neovim-nightly-bin` clone                   | No           |
-| `test/os/ubuntu/Dockerfile`                                | `ubuntu` image and packages                      | No           |
-| `test/os/ubuntu/install.sh`                                | Packages, Neovim `stable` download, `vader.vim`  | No           |
-| `docs/manual-osx.md`                                       | Manual `brew` installs and a `brew tap`          | No           |
-| `bin/dotme-apk`                                            | Alpine packages                                  | OS exception |
-| `bin/dotme-apt`                                            | Ubuntu packages                                  | OS exception |
-| `bin/dotme-brew`                                           | Homebrew installer from `HEAD`                   | No           |
-| `bin/dotme-fisher`                                         | `fisher` bootstrap (repeats the SHA)             | Yes          |
-| `bin/dotme-pip`                                            | `poetry` through `pipx`                          | No           |
-| `dotfiles/vale/Library/Application Support/vale/.vale.ini` | Vale style packages, fetched by `bin/dotme-vale` | No           |
+| File                             | Loads                                           | Pinned       |
+| -------------------------------- | ----------------------------------------------- | ------------ |
+| `.github/workflows/build.yaml`   | `stow`, `ubuntu-latest` runner                  | No           |
+| `Dockerfile`                     | `archlinux` image and packages                  | No           |
+| `test/os/alpine-base/Dockerfile` | `alpine` image                                  | No           |
+| `test/os/arch-base/Dockerfile`   | `archlinux` image and packages                  | No           |
+| `test/os/arch-base/explore.sh`   | AUR `neovim-nightly-bin` clone                  | No           |
+| `test/os/ubuntu/Dockerfile`      | `ubuntu` image and packages                     | No           |
+| `test/os/ubuntu/install.sh`      | Packages, Neovim `stable` download, `vader.vim` | No           |
+| `docs/manual-osx.md`             | Manual `brew` installs and a `brew tap`         | No           |
+| `bin/dotme-apk`                  | Alpine packages                                 | OS exception |
+| `bin/dotme-apt`                  | Ubuntu packages                                 | OS exception |
+| `bin/dotme-brew`                 | Homebrew installer from `HEAD`                  | No           |
+| `bin/dotme-fisher`               | `fisher` bootstrap (repeats the SHA)            | Yes          |
+| `bin/dotme-pip`                  | `poetry` through `pipx`                         | No           |
