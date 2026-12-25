@@ -1,6 +1,6 @@
 ---
 id: DOT001
-status: accepted # proposed | accepted | deprecated | superseded
+status: accepted
 date: 2026-12-25
 scope:
   - bin/dotme-claude
