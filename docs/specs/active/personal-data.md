@@ -18,6 +18,8 @@ work.
 - One command backs up your files, and reports what it did.
 - Note repositories are backed up as you keep the computer up to date.
 - Backups sent to a remote store are encrypted.
+- You can restore from a backup on a new computer, and what you need to decrypt
+  it is kept somewhere other than the computer it came from.
 - Syncing doesn't silently lose a change made on either side.
 - Where your files are, and who backups are encrypted for, can be set for each
   computer.
