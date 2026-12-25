@@ -8,6 +8,11 @@
 # It runs every time, to put back anything that has been changed. agent-claude
 # skips these settings, as nono sandboxes it
 #
+# The settings are merged in, not stowed like other dotfiles, as Claude Code
+# writes to settings.json too. A symlink would put those changes, which can be
+# private, into this public repository. See
+# docs/decisions/DOT001-merge-claude-settings.md
+#
 
 set -e
 
