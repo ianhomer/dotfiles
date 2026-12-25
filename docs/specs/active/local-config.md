@@ -35,7 +35,7 @@ place, and applies it consistently to each computer.
 - What differs on one computer can be set there, without changing the shared
   configuration.
 - Secrets and private information stay out of the repository, as it is public.
-- macOS is the main platform. Linux support must not get in its way.
+- macOS is the main platform. A change must not break Linux.
 
 ## Out of scope
 
