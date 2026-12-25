@@ -43,7 +43,10 @@ binaries and fonts, git clones, container images and CI actions.
 
 Homebrew, apt, pacman and apk cannot reliably install an exact version. Their
 packages MAY be unpinned, but MUST be listed by name in a manifest, and
-third-party taps or repositories SHOULD NOT be added.
+third-party taps or repositories SHOULD NOT be added. Upgrading them MUST be a
+deliberate step, in the
+[controlled upgrade process](docs/specs/active/upkeep.md#upgrades), and not part
+of a normal `dotme` run.
 
 #### `pnpm` self-update exception
 
@@ -89,7 +92,8 @@ Manifests:
 
 Upgrades that move versions without a commit, including of OS packages (the
 [OS package manager exception](#os-package-manager-exception) covers unpinned
-installs, not upgrades):
+installs, not upgrades). This is a known gap until the
+[upgrade TODOs](docs/specs/active/upkeep.md#todo) are done:
 
 | File               | Upgrades                           |
 | ------------------ | ---------------------------------- |
