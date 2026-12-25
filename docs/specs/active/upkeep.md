@@ -60,6 +60,8 @@ tools.
       the `pnpm` self-update exception from the guardrail.
 - [ ] Stop `dotme-pacman` and `dotme-apt` upgrading installed packages, without
       leaving Arch partly upgraded.
+- [ ] Stop `dotme-vale` running `vale sync`, which can move the style packages,
+      as they have no versions.
 - [ ] Add a command that runs the upgrades, replacing `dotme update`.
 - [ ] Choose the cadence, and have `dotme` say when an upgrade is overdue.
 - [ ] Show the pending changes before upgrading.
