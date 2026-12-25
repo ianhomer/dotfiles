@@ -82,6 +82,9 @@ Write docs, code comments and messages as [VOICE.md](VOICE.md) describes.
 Record design decisions in [docs/decisions](docs/decisions/README.md), and read
 it before changing what a decision covers.
 
+Specs of what we want and why are in [docs/specs](docs/specs/README.md). Read
+the active ones that cover your change.
+
 ### File organisation
 
 - Each tool's dotfiles live in `dotfiles/<tool>/`
