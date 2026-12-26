@@ -1,6 +1,6 @@
 # Commands for testing this repository, described in TESTING.md
 .PHONY: help setup-node setup test lint changed lint-fix test-scripts test-script \
-	test-js test-install
+	test-js test-install try-setup
 
 IMAGE = local/ubuntu-dotfiles
 
@@ -18,8 +18,13 @@ setup: ## Install the test packages
 
 test: lint test-scripts test-js test-install ## Run the full test
 
-# A new clone or worktree has no packages, so install them first
-lint lint-fix test-js: setup
+# A new clone or worktree has no packages, so install them first. Lint carries
+# on if that fails, as most of its checks don't need them
+test-js: setup
+lint lint-fix: try-setup
+
+try-setup:
+	@$(MAKE) --no-print-directory setup || echo "Setup failed, linting without it"
 
 lint: ## Lint every file, or with "lint changed" those that differ from main
 	bash test/scripts/lint.sh $(if $(filter changed,$(MAKECMDGOALS)),--changed)
