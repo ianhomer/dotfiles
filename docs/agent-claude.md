@@ -121,6 +121,9 @@ It sets `STREAM_WORKTREES_DIR` to `~/.worktrees`. The `stream` skills add the
 clone's name to it, so worktrees go in the folder above, which the sandbox can
 write to.
 
+It sets `STREAM_LOG_LEVEL` to `debug`, so that the `stream` skills log their
+steps to `steps.csv` in `~/.local/state/stream`.
+
 `pnpm` keeps its packages in `~/agent/local/pnpm`, set with `PNPM_HOME`, as the
 sandbox can't write to its default.
 

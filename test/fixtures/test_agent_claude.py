@@ -165,6 +165,7 @@ class AgentClaudeTest(ScriptTestCase):
         self.assertIn("CLAUDE_CODE_OAUTH_TOKEN=claude-secret", environment)
         self.assertNotIn("claude-refresh", environment)
         self.assertIn("DISABLE_TELEMETRY=1", environment)
+        self.assertIn("STREAM_LOG_LEVEL=debug", environment.splitlines())
         self.assertIn(
             "PNPM_HOME={}".format(self.agent / "local/pnpm"),
             environment.splitlines(),
