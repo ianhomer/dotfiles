@@ -16,6 +16,16 @@ Update and run administrative actions with:
 
     dotme
 
+### Set up commit signing
+
+The install turns on commit signing, so commits fail until you set up your GPG
+key. Put your secret key in `~/.gnupg`, then set it and run `dotme-gpg`:
+
+    git config --global user.signingkey <key-id>
+    dotme-gpg
+
+On macOS, the install includes GnuPG. Elsewhere, install it first.
+
 ## Why
 
 The configuration process in this repository provides me with my preferred way
