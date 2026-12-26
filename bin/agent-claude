@@ -152,6 +152,8 @@ environment+=(
   "CLAUDE_CONFIG_DIR=$config"
   # The stream skills add the clone's name to this, which gives $worktrees
   "STREAM_WORKTREES_DIR=${worktrees%/*}"
+  # Where the stream skills log their steps, as the default is in your home
+  "STREAM_LOG_DIR=$AGENT_HOME/local/stream-log"
   # The sandbox's network denies the telemetry host, so don't try it
   "DISABLE_TELEMETRY=1"
   "CLAUDE_CODE_OAUTH_TOKEN=$claude_token"

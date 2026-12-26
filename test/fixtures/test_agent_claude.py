@@ -68,6 +68,10 @@ class AgentClaudeTest(ScriptTestCase):
             "STREAM_WORKTREES_DIR={}".format(self.home / ".worktrees"),
             self.environment.read_text().splitlines(),
         )
+        self.assertIn(
+            "STREAM_LOG_DIR={}".format(self.agent / "local/stream-log"),
+            self.environment.read_text().splitlines(),
+        )
         self.assertEqual(
             json.loads(args[args.index("--settings") + 1]),
             {"sandbox": {"enabled": False}, "permissions": {"defaultMode": "auto"}},

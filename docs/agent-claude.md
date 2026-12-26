@@ -124,6 +124,9 @@ write to.
 `pnpm` keeps its packages in `~/agent/local/pnpm`, set with `PNPM_HOME`, as the
 sandbox can't write to its default.
 
+It sets `STREAM_LOG_DIR` to `~/agent/local/stream-log`, for the step log that
+[DOT003](decisions/DOT003-log-skill-steps-as-csv.md) describes.
+
 Your skills and agents in `~/.claude` are linked into its Claude directory at
 each start, and are read only. It takes only your model, theme and attribution
 settings.
