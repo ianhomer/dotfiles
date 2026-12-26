@@ -21,7 +21,7 @@ running or where it came from.
 - Each computer on the same platform gets the same tools.
 - A tool that is no longer listed can be found and removed.
 
-[Guardrail G1](../../../GUARDRAILS.md#g1-dependencies-are-pinned-and-listed-in-one-place)
+[Guardrail G2](../../../GUARDRAILS.md#g2-dependencies-are-pinned-and-listed-in-one-place)
 has the rules, and what is excluded from them for now.
 
 ## Out of scope
