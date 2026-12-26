@@ -60,6 +60,12 @@ class AgentClaudeTest(ScriptTestCase):
         granted = [args[i + 1] for i, a in enumerate(args) if a == "--allow"]
         self.assertNotIn(str(self.agent), granted)
         self.assertNotIn(str(self.home / ".claude"), granted)
+        worktrees = str(self.home / ".worktrees" / clone.name)
+        self.assertIn(worktrees, granted)
+        self.assertIn(
+            "STREAM_WORKTREES_DIR=" + worktrees,
+            self.environment.read_text().splitlines(),
+        )
         self.assertEqual(
             json.loads(args[args.index("--settings") + 1]),
             {"sandbox": {"enabled": False}, "permissions": {"defaultMode": "auto"}},
