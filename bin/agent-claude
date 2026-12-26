@@ -150,6 +150,8 @@ environment+=(
   "TMPDIR=$AGENT_HOME/tmp"
   "CLAUDE_CODE_TMPDIR=$AGENT_HOME/tmp"
   "CLAUDE_CONFIG_DIR=$config"
+  # The stream skills add the clone's name to this, which gives $worktrees
+  "STREAM_WORKTREES_DIR=${worktrees%/*}"
   # The sandbox's network denies the telemetry host, so don't try it
   "DISABLE_TELEMETRY=1"
   "CLAUDE_CODE_OAUTH_TOKEN=$claude_token"

@@ -117,6 +117,10 @@ The agent never works in your checkout. For `owner/repo` it uses:
 The last four are kept between sessions and shared by every repository, so what
 the agent writes there can affect later sessions. Those are sandboxed too.
 
+It sets `STREAM_WORKTREES_DIR` to `~/.worktrees`. The `stream` skills add the
+clone's name to it, so worktrees go in the folder above, which the sandbox can
+write to.
+
 `pnpm` keeps its packages in `~/agent/local/pnpm`, set with `PNPM_HOME`, as the
 sandbox can't write to its default.
 
