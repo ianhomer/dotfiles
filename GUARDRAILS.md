@@ -15,8 +15,9 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
 **Purpose:** configure the owner's computers with their preferred way of
 working, for coding without distractions.
 
-**Scope:** dotfiles for the tools used, and the scripts that install and manage
-them.
+**Scope:** dotfiles for the tools used, the scripts that install and manage
+them, and personal utilities for working on those computers, such as backing up
+and syncing files and running coding agents safely.
 
 - A change MUST NOT take this repository beyond that purpose and scope.
 - An agent MUST NOT go beyond what the user has approved, whether in setting
