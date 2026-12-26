@@ -116,6 +116,10 @@ The agent never works in your checkout. For `owner/repo` it uses:
 The last three are kept between sessions and shared by every repository, so what
 the agent writes there can affect later sessions. Those are sandboxed too.
 
+It sets `STREAM_WORKTREES_DIR` to `~/.worktrees`. The `stream` skills add the
+clone's name to it, so worktrees go in the folder above, which the sandbox can
+write to.
+
 Your skills and agents in `~/.claude` are linked into its Claude directory at
 each start, and are read only. It takes only your model, theme and attribution
 settings.
