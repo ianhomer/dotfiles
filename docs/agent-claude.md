@@ -143,6 +143,7 @@ extends nono's `default` profile.
 | -------------------------------------------- | -------------- |
 | Its clone, worktrees and directories above   | Read and write |
 | `~/dotfiles`, your skills, `stream`'s code   | Read           |
+| `stream`'s state, in `~/.local/state/stream` | Read and write |
 | Your git config and GPG public keyring       | Read           |
 | System tools, Homebrew, Node.js and Python   | Read           |
 | `gpg-agent`, through its socket              | Use            |
@@ -249,6 +250,9 @@ In another repository, set the same rules before using the agent there.
 
 - **Your GPG key.** The agent can use your `gpg-agent`, to decrypt as well as
   sign. A verified signature doesn't show that you made or saw a commit.
+- **`stream`'s state.** The `stream` skills keep state in
+  `~/.local/state/stream`, so the agent can change what later sessions read, in
+  any repository, including sessions of yours outside the sandbox.
 - **Your clipboard.** The agent can read it, including a copied password.
 - **Your Claude account.** The agent can read the access token, which has your
   login's permissions, not only running the model. If your account is connected

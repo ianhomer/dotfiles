@@ -63,6 +63,8 @@ class AgentClaudeTest(ScriptTestCase):
         self.assertIn(str(self.agent / "local"), granted)
         worktrees = str(self.home / ".worktrees" / clone.name)
         self.assertIn(worktrees, granted)
+        # nono would skip the profile's grant if this didn't exist
+        self.assertTrue((self.home / ".local/state/stream").is_dir())
         # The stream skills add the clone's name to the folder they are given
         self.assertIn(
             "STREAM_WORKTREES_DIR={}".format(self.home / ".worktrees"),
@@ -170,6 +172,16 @@ class AgentClaudeTest(ScriptTestCase):
 
     def test_refuses_a_link_in_place_of_the_clone(self):
         (self.agent / "someone_thing-agent").symlink_to(self.home)
+
+        output = self.assert_status(1, BIN / "agent-claude")
+
+        self.assertIn("is a link", output)
+        self.assertFalse(self.args.exists())
+
+    def test_refuses_a_link_in_place_of_the_stream_state(self):
+        state = self.home / ".local/state/stream"
+        state.parent.mkdir(parents=True, exist_ok=True)
+        state.symlink_to(self.home)
 
         output = self.assert_status(1, BIN / "agent-claude")
 
