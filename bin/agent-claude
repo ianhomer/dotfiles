@@ -66,10 +66,11 @@ worktrees="$HOME/.worktrees/${owner}_${repo}-agent"
 config="$AGENT_HOME/.claude"
 # A link left by an earlier session would widen what the sandbox is given
 for dir in "$AGENT_HOME" "$clone" "$worktrees" "$config" "$AGENT_HOME/.gh" \
-  "$AGENT_HOME/tmp"; do
+  "$AGENT_HOME/local" "$AGENT_HOME/tmp"; do
   [[ ! -L "$dir" ]] || fail "$dir is a link, remove it and retry"
 done
-mkdir -p "$worktrees" "$config" "$AGENT_HOME/.gh" "$AGENT_HOME/tmp"
+mkdir -p "$worktrees" "$config" "$AGENT_HOME/.gh" \
+  "$AGENT_HOME/local" "$AGENT_HOME/tmp"
 
 # The session directory is read only to the sandbox. It holds a token that
 # lasts an hour, kept fresh from out here, where the app's key stays
@@ -155,6 +156,8 @@ environment+=(
   "DISABLE_TELEMETRY=1"
   "CLAUDE_CODE_OAUTH_TOKEN=$claude_token"
   "GH_CONFIG_DIR=$AGENT_HOME/.gh"
+  # pnpm can't write to its default, in your home
+  "PNPM_HOME=$AGENT_HOME/local/pnpm"
   # git uses HTTPS as the app, as the sandbox has no SSH keys
   "GIT_CONFIG_COUNT=4"
   "GIT_CONFIG_KEY_0=credential.https://github.com.helper"
@@ -180,7 +183,7 @@ summary() {
   log::info "agent-claude: $owner/$repo"
   for label in "Clone:$clone" "Worktrees:$worktrees" "Agent home:$AGENT_HOME" \
     "Claude config:$config" "gh config:$AGENT_HOME/.gh" \
-    "Temporary files:$AGENT_HOME/tmp"; do
+    "Local files:$AGENT_HOME/local" "Temporary files:$AGENT_HOME/tmp"; do
     dir=${label#*:}
     [[ "$dir" != "$HOME"/* ]] || dir="~${dir#"$HOME"}"
     printf '  %-17s%s\n' "${label%%:*}" "$dir"
@@ -193,7 +196,7 @@ cd "$clone"
 status=0
 env -i "${environment[@]}" "$(command -v nono)" run --profile "$PROFILE" \
   --allow-cwd --allow "$worktrees" --allow "$config" --allow "$AGENT_HOME/.gh" \
-  --allow "$AGENT_HOME/tmp" --read "$session" --read "$stream_dir" ${reads[@]+"${reads[@]}"} \
+  --allow "$AGENT_HOME/local" --allow "$AGENT_HOME/tmp" --read "$session" --read "$stream_dir" ${reads[@]+"${reads[@]}"} \
   -- claude --settings "$settings" "$@" || status=$?
 # To stderr, so that piped output from claude -p stays clean
 summary >&2

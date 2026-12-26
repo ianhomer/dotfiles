@@ -60,6 +60,7 @@ class AgentClaudeTest(ScriptTestCase):
         granted = [args[i + 1] for i, a in enumerate(args) if a == "--allow"]
         self.assertNotIn(str(self.agent), granted)
         self.assertNotIn(str(self.home / ".claude"), granted)
+        self.assertIn(str(self.agent / "local"), granted)
         worktrees = str(self.home / ".worktrees" / clone.name)
         self.assertIn(worktrees, granted)
         # The stream skills add the clone's name to the folder they are given
@@ -162,6 +163,10 @@ class AgentClaudeTest(ScriptTestCase):
         self.assertIn("CLAUDE_CODE_OAUTH_TOKEN=claude-secret", environment)
         self.assertNotIn("claude-refresh", environment)
         self.assertIn("DISABLE_TELEMETRY=1", environment)
+        self.assertIn(
+            "PNPM_HOME={}".format(self.agent / "local/pnpm"),
+            environment.splitlines(),
+        )
 
     def test_refuses_a_link_in_place_of_the_clone(self):
         (self.agent / "someone_thing-agent").symlink_to(self.home)
