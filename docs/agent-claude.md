@@ -143,6 +143,7 @@ extends nono's `default` profile.
 | -------------------------------------------- | -------------- |
 | Its clone, worktrees and directories above   | Read and write |
 | `~/dotfiles`, your skills, `stream`'s code   | Read           |
+| `stream`'s state, in `~/.local/state/stream` | Read           |
 | Your git config and GPG public keyring       | Read           |
 | System tools, Homebrew, Node.js and Python   | Read           |
 | `gpg-agent`, through its socket              | Use            |
