@@ -37,7 +37,7 @@ bring in something unwanted. So upgrading is a separate, controlled process:
 - What was upgraded is recorded, and you know how to go back.
 - A pinned version still changes only through a reviewed commit.
 
-[Guardrail G1](../../../GUARDRAILS.md#g1-dependencies-are-pinned-and-listed-in-one-place)
+[Guardrail G2](../../../GUARDRAILS.md#g2-dependencies-are-pinned-and-listed-in-one-place)
 has the matching rules.
 
 ## Out of scope

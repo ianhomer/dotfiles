@@ -10,7 +10,34 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
 
 ---
 
-## G1. Dependencies are pinned and listed in one place
+## G1. Stay within the intent
+
+**Purpose:** configure the owner's computers with their preferred way of
+working, for coding without distractions.
+
+**Scope:** dotfiles for the tools used, the scripts that install and manage
+them, and personal utilities for working on those computers, such as backing up
+and syncing files and running coding agents safely.
+
+- A change MUST NOT take this repository beyond that purpose and scope.
+- An agent MUST NOT go beyond what the user has approved, whether in setting
+  guardrails, the scope of the repository or a change to it.
+- A renamed or moved path MUST be updated everywhere, including `bin/`,
+  `dotfiles/`, `test/os/`, `docs/`, `config/`, `Dockerfile` and the user guide
+  `bin/dotme.md`.
+- Housekeeping (upgrades, warning fixes) SHOULD be separate from feature
+  changes.
+- A new tool SHOULD have its `dotfiles/<tool>/.<path>/<to>/<config>` Stow
+  layout, a `bin/dotme-<tool>` script if it needs install steps, and a call from
+  `bin/dotme`.
+- User-facing changes SHOULD update `README.md`, `docs/` or the `dotme -h` help
+  text.
+- New scripts in `bin/` SHOULD be executable, use `#!/usr/bin/env bash` (or
+  `sh`), have help text, and use the logging functions in
+  `bin/functions/log.sh`.
+- Fish and Zsh SHOULD stay in step where a setting applies to both.
+
+## G2. Dependencies are pinned and listed in one place
 
 A **dependency** is anything fetched from outside this repository to be
 installed or run: packages, plugins, toolchains, installer scripts, downloaded

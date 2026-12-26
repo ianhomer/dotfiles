@@ -10,20 +10,6 @@ for how to verify.
 
 Every change MUST meet [GUARDRAILS.md](GUARDRAILS.md).
 
-## Aligned with intent
-
-- Housekeeping (upgrades, warning fixes) is separate from feature changes.
-- A renamed or moved path is updated everywhere, including `bin/`, `dotfiles/`,
-  `test/os/`, `docs/`, `config/`, `Dockerfile` and the user guide
-  `bin/dotme.md`.
-- A new tool has its `dotfiles/<tool>/.<path>/<to>/<config>` Stow layout, a
-  `bin/dotme-<tool>` script if it needs install steps, and a call from
-  `bin/dotme`.
-- User-facing changes update `README.md`, `docs/` or the `dotme -h` help text.
-- New scripts in `bin/` are executable, use `#!/usr/bin/env bash` (or `sh`),
-  have help text, and use the logging functions in `bin/functions/log.sh`.
-- Fish and Zsh stay in step where a setting applies to both.
-
 ## Safe
 
 - Sandbox and permission profiles (for example `dotfiles/nono`) are not loosened
