@@ -63,6 +63,8 @@ class AgentClaudeTest(ScriptTestCase):
         self.assertIn(str(self.agent / "local"), granted)
         worktrees = str(self.home / ".worktrees" / clone.name)
         self.assertIn(worktrees, granted)
+        # nono would skip the profile's grant if this didn't exist
+        self.assertTrue((self.home / ".local/state/stream").is_dir())
         # The stream skills add the clone's name to the folder they are given
         self.assertIn(
             "STREAM_WORKTREES_DIR={}".format(self.home / ".worktrees"),

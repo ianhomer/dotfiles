@@ -69,8 +69,10 @@ for dir in "$AGENT_HOME" "$clone" "$worktrees" "$config" "$AGENT_HOME/.gh" \
   "$AGENT_HOME/local" "$AGENT_HOME/tmp"; do
   [[ ! -L "$dir" ]] || fail "$dir is a link, remove it and retry"
 done
+# nono skips a grant for a directory that doesn't exist, and the profile grants
+# the stream skills their state directory
 mkdir -p "$worktrees" "$config" "$AGENT_HOME/.gh" \
-  "$AGENT_HOME/local" "$AGENT_HOME/tmp"
+  "$AGENT_HOME/local" "$AGENT_HOME/tmp" "$HOME/.local/state/stream"
 
 # The session directory is read only to the sandbox. It holds a token that
 # lasts an hour, kept fresh from out here, where the app's key stays
