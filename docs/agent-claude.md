@@ -111,12 +111,13 @@ The agent never works in your checkout. For `owner/repo` it uses:
 | `~/.worktrees/<owner>_<repo>-agent` | A worktree for each change           |
 | `~/agent/.claude`                   | Its Claude settings, history, memory |
 | `~/agent/.gh`                       | Its `gh` configuration               |
+| `~/agent/local`                     | Tools it installs                    |
 | `~/agent/tmp`                       | Temporary files                      |
 
-The last three are kept between sessions and shared by every repository, so what
+The last four are kept between sessions and shared by every repository, so what
 the agent writes there can affect later sessions. Those are sandboxed too.
 
-`pnpm` keeps its packages in `~/agent/tmp/pnpm`, set with `PNPM_HOME`, as the
+`pnpm` keeps its packages in `~/agent/local/pnpm`, set with `PNPM_HOME`, as the
 sandbox can't write to its default.
 
 Your skills and agents in `~/.claude` are linked into its Claude directory at

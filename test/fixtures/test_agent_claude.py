@@ -60,6 +60,7 @@ class AgentClaudeTest(ScriptTestCase):
         granted = [args[i + 1] for i, a in enumerate(args) if a == "--allow"]
         self.assertNotIn(str(self.agent), granted)
         self.assertNotIn(str(self.home / ".claude"), granted)
+        self.assertIn(str(self.agent / "local"), granted)
         self.assertEqual(
             json.loads(args[args.index("--settings") + 1]),
             {"sandbox": {"enabled": False}, "permissions": {"defaultMode": "auto"}},
@@ -156,7 +157,7 @@ class AgentClaudeTest(ScriptTestCase):
         self.assertNotIn("claude-refresh", environment)
         self.assertIn("DISABLE_TELEMETRY=1", environment)
         self.assertIn(
-            "PNPM_HOME={}".format(self.agent / "tmp/pnpm"),
+            "PNPM_HOME={}".format(self.agent / "local/pnpm"),
             environment.splitlines(),
         )
 
