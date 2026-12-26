@@ -4,8 +4,8 @@ What a review of this repository checks beyond what the `review-pr` skill in
 [`stream`](https://github.com/ianhomer/stream) does by default.
 
 These files are symlinked into `$HOME` with GNU Stow, and the scripts in `bin/`
-change the machine they run on (installs, updates, removals). Review with that in
-mind. See [AGENTS.md](AGENTS.md) for conventions and [TESTING.md](TESTING.md)
+change the machine they run on (installs, updates, removals). Review with that
+in mind. See [AGENTS.md](AGENTS.md) for conventions and [TESTING.md](TESTING.md)
 for how to verify.
 
 Every change MUST meet [GUARDRAILS.md](GUARDRAILS.md).
@@ -20,8 +20,8 @@ Every change MUST meet [GUARDRAILS.md](GUARDRAILS.md).
   `bin/dotme-<tool>` script if it needs install steps, and a call from
   `bin/dotme`.
 - User-facing changes update `README.md`, `docs/` or the `dotme -h` help text.
-- New scripts in `bin/` are executable, use `#!/usr/bin/env bash` (or `sh`), have
-  help text, and use the logging functions in `bin/functions/log.sh`.
+- New scripts in `bin/` are executable, use `#!/usr/bin/env bash` (or `sh`),
+  have help text, and use the logging functions in `bin/functions/log.sh`.
 - Fish and Zsh stay in step where a setting applies to both.
 
 ## Safe
@@ -33,8 +33,8 @@ Every change MUST meet [GUARDRAILS.md](GUARDRAILS.md).
 - Re-running a `dotme-*` script on an already-configured machine is safe, and it
   works on a fresh machine too.
 - macOS (Apple Silicon and Intel) is the primary target. Linux (Ubuntu, Alpine,
-  Arch) must not break: no macOS-only commands outside macOS-guarded code, and no
-  GNU/BSD flag differences (`sed -i`, `date`, `readlink`).
+  Arch) must not break: no macOS-only commands outside macOS-guarded code, and
+  no GNU/BSD flag differences (`sed -i`, `date`, `readlink`).
 - `dotme` caches component runs (`should-run`, cleared with `should-run -a` or
   `dotme -F`). A change that needs existing machines to re-run says so, or
   invalidates the cache.
@@ -54,4 +54,5 @@ Every change MUST meet [GUARDRAILS.md](GUARDRAILS.md).
   `~/.config/dotme/.env`.
 - Changes to `bin/` scripts have a test in `test/fixtures` where practical.
 - For housekeeping, the original warning is gone when the command that raised it
-  is re-run. Transitive deprecations are left alone unless the PR says otherwise.
+  is re-run. Transitive deprecations are left alone unless the PR says
+  otherwise.
