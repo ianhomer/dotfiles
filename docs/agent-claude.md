@@ -116,6 +116,9 @@ The agent never works in your checkout. For `owner/repo` it uses:
 The last three are kept between sessions and shared by every repository, so what
 the agent writes there can affect later sessions. Those are sandboxed too.
 
+`pnpm` keeps its packages in `~/agent/tmp/pnpm`, set with `PNPM_HOME`, as the
+sandbox can't write to its default.
+
 Your skills and agents in `~/.claude` are linked into its Claude directory at
 each start, and are read only. It takes only your model, theme and attribution
 settings.

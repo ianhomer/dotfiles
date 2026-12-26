@@ -18,6 +18,9 @@ setup: ## Install the test packages
 
 test: lint test-scripts test-js test-install ## Run the full test
 
+# A new clone or worktree has no packages, so install them first
+lint lint-fix test-js: setup
+
 lint: ## Lint every file, or with "lint changed" those that differ from main
 	bash test/scripts/lint.sh $(if $(filter changed,$(MAKECMDGOALS)),--changed)
 

@@ -26,7 +26,9 @@ Command Line Tools.
    runs in: 30s\
    then switch your shell to it, as `make` can't\
    `nvm use (cat dotfiles/node/.node-version)`
-3. Install test packages, in each new checkout or worktree\
+3. Test packages are installed by `make lint`, `make lint-fix` and
+   `make test-js`. In a new checkout or worktree, install them yourself before
+   running a script or committing without those\
    `make setup`\
    runs in: 10s
 4. For the install test, link the `buildx` plugin and start Docker with Colima.
@@ -73,7 +75,7 @@ Run step 1, then any that match your change.
 5. `dotfiles/`, stow or shims changed: run the install test\
    `make test-install`\
    runs in: 2m
-6. `test/` changed: run Jest, after step 3 of [Setup](#setup)\
+6. `test/` changed: run Jest\
    `make test-js`\
    runs in: 2s
 

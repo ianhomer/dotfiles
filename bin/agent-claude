@@ -153,6 +153,8 @@ environment+=(
   "DISABLE_TELEMETRY=1"
   "CLAUDE_CODE_OAUTH_TOKEN=$claude_token"
   "GH_CONFIG_DIR=$AGENT_HOME/.gh"
+  # pnpm can't write to its default, in your home
+  "PNPM_HOME=$AGENT_HOME/tmp/pnpm"
   # git uses HTTPS as the app, as the sandbox has no SSH keys
   "GIT_CONFIG_COUNT=4"
   "GIT_CONFIG_KEY_0=credential.https://github.com.helper"
