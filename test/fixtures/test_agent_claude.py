@@ -62,8 +62,9 @@ class AgentClaudeTest(ScriptTestCase):
         self.assertNotIn(str(self.home / ".claude"), granted)
         worktrees = str(self.home / ".worktrees" / clone.name)
         self.assertIn(worktrees, granted)
+        # The stream skills add the clone's name to the folder they are given
         self.assertIn(
-            "STREAM_WORKTREES_DIR=" + worktrees,
+            "STREAM_WORKTREES_DIR={}".format(self.home / ".worktrees"),
             self.environment.read_text().splitlines(),
         )
         self.assertEqual(
