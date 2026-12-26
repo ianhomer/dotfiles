@@ -66,7 +66,7 @@ worktrees="$HOME/.worktrees/${owner}_${repo}-agent"
 config="$AGENT_HOME/.claude"
 # A link left by an earlier session would widen what the sandbox is given
 for dir in "$AGENT_HOME" "$clone" "$worktrees" "$config" "$AGENT_HOME/.gh" \
-  "$AGENT_HOME/local" "$AGENT_HOME/tmp"; do
+  "$AGENT_HOME/local" "$AGENT_HOME/tmp" "$HOME/.local/state/stream"; do
   [[ ! -L "$dir" ]] || fail "$dir is a link, remove it and retry"
 done
 # nono skips a grant for a directory that doesn't exist, and the profile grants

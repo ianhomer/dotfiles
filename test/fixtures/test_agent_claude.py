@@ -178,6 +178,16 @@ class AgentClaudeTest(ScriptTestCase):
         self.assertIn("is a link", output)
         self.assertFalse(self.args.exists())
 
+    def test_refuses_a_link_in_place_of_the_stream_state(self):
+        state = self.home / ".local/state/stream"
+        state.parent.mkdir(parents=True, exist_ok=True)
+        state.symlink_to(self.home)
+
+        output = self.assert_status(1, BIN / "agent-claude")
+
+        self.assertIn("is a link", output)
+        self.assertFalse(self.args.exists())
+
     def test_reads_the_login_from_a_file_without_a_keychain(self):
         self.stub("security", "exit 127")
         config = self.home / ".claude"
