@@ -8,12 +8,14 @@
 
 should-run -m 1 $0 || exit 0
 
-if [[ `grep -q "/fish" /etc/shells` -eq 1 ]] ; then
-  which_fish=`which fish`
-  echo "! Please add ${which_fish} to /etc/shells"
+# Nothing to add where fish isn't installed
+if which_fish=$(command -v fish) && ! grep -q "/fish" /etc/shells ; then
+  echo "! Adding ${which_fish} to /etc/shells and setting it as your shell"
   echo "! You'll need to enter your password (twice) for this"
-  echo ${which_fish} | sudo tee -a /etc/shells
-  chsh -s ${which_fish}
+  # Not listed means chsh would refuse it, so leave the run to be retried
+  echo ${which_fish} | sudo tee -a /etc/shells || exit 0
+  chsh -s ${which_fish} ||
+    echo "! Your shell was not changed, to finish run: chsh -s ${which_fish}"
 fi
 
 should-run -fu $0
