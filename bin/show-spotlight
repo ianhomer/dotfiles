@@ -8,6 +8,19 @@ VERBOSE=0
 # Depth
 DEPTH=4
 
+command_help() {
+  cat << EOF
+Usage: show-spotlight [-h] [-v] [-d depth] [pattern]
+
+Count the files in the Spotlight index by directory, for file names that match
+the pattern, "." by default
+
+  -d directory depth to group by, ${DEPTH} by default
+  -h this help
+  -v verbose
+EOF
+}
+
 OPTIND=1         # Reset in case getopts has been used previously in the shell.
 
 while getopts "h?vd:" opt; do
