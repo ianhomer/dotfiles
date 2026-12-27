@@ -13,7 +13,8 @@ if which_fish=$(command -v fish) && ! grep -q "/fish" /etc/shells ; then
   echo "! Adding ${which_fish} to /etc/shells and setting it as your shell"
   echo "! You'll need to enter your password (twice) for this"
   echo ${which_fish} | sudo tee -a /etc/shells
-  chsh -s ${which_fish}
+  chsh -s ${which_fish} ||
+    echo "! Your shell was not changed, to finish run: chsh -s ${which_fish}"
 fi
 
 should-run -fu $0

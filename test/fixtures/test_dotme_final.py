@@ -26,6 +26,13 @@ class DotmeFinalTest(ScriptTestCase):
             "sudo tee -a /etc/shells {0}\nchsh -s {0}\n".format(fish),
         )
 
+    def test_says_how_to_finish_when_chsh_fails(self):
+        self.stub("fish")
+        self.stub("grep", "exit 1")
+        self.stub("chsh", "exit 1")
+        output = self.assert_status(0, "dotme-final")
+        self.assertIn("run: chsh -s {}".format(self.stubs / "fish"), output)
+
     def test_changes_nothing_when_fish_is_listed(self):
         self.stub("fish")
         self.stub("grep")
