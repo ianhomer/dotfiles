@@ -18,7 +18,7 @@ configured the same.
 
 Supported commands are as follows:
 
-- **packages**: install packages with local package manager, e.g. brew or pacman
+- **packages**: install packages with local package manager, e.g. brew or apt
 - **clean**: clean up caches
 - **help**: this help
 - **install** (default): install all configurations

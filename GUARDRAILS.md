@@ -23,8 +23,7 @@ and syncing files and running coding agents safely.
 - An agent MUST NOT go beyond what the user has approved, whether in setting
   guardrails, the scope of the repository or a change to it.
 - A renamed or moved path MUST be updated everywhere, including `bin/`,
-  `dotfiles/`, `test/os/`, `docs/`, `config/`, `Dockerfile` and the user guide
-  `bin/dotme.md`.
+  `dotfiles/`, `test/os/`, `docs/`, `config/` and the user guide `bin/dotme.md`.
 - Housekeeping (upgrades, warning fixes) SHOULD be separate from feature
   changes.
 - A new tool SHOULD have its `dotfiles/<tool>/.<path>/<to>/<config>` Stow
@@ -68,12 +67,11 @@ binaries and fonts, git clones, container images and CI actions.
 
 #### OS package manager exception
 
-Homebrew, apt, pacman and apk cannot reliably install an exact version. Their
-packages MAY be unpinned, but MUST be listed by name in a manifest, and
-third-party taps or repositories SHOULD NOT be added. Upgrading them MUST be a
-deliberate step, in the
-[controlled upgrade process](docs/specs/active/upkeep.md#upgrades), and not part
-of a normal `dotme` run.
+Homebrew, apt and apk cannot reliably install an exact version. Their packages
+MAY be unpinned, but MUST be listed by name in a manifest, and third-party taps
+or repositories SHOULD NOT be added. Upgrading them MUST be a deliberate step,
+in the [controlled upgrade process](docs/specs/active/upkeep.md#upgrades), and
+not part of a normal `dotme` run.
 
 #### `pnpm` self-update exception
 
@@ -91,7 +89,6 @@ the version pinned in [`test/package.json`](test/package.json).
 | ------------------------------------------------------------------------------------ | ------------------------------ |
 | [`config/brew/Brewfile`](config/brew/Brewfile)                                       | Homebrew formulae and casks    |
 | [`config/apt/lint.txt`](config/apt/lint.txt)                                         | Ubuntu packages for lint in CI |
-| [`config/pacman/pkglist.txt`](config/pacman/pkglist.txt)                             | Arch packages                  |
 | [`config/node/global.txt`](config/node/global.txt)                                   | Global node packages           |
 | [`config/nono/packs.txt`](config/nono/packs.txt)                                     | nono packs                     |
 | [`dotfiles/node/.node-version`](dotfiles/node/.node-version)                         | Node.js version                |
@@ -122,23 +119,19 @@ Upgrades that move versions without a commit, including of OS packages (the
 installs, not upgrades). This is a known gap until the
 [upgrade TODOs](docs/specs/active/upkeep.md#todo) are done:
 
-| File               | Upgrades                           |
-| ------------------ | ---------------------------------- |
-| `bin/dotme`        | `brew upgrade` and `npm update -g` |
-| `bin/dotme-apt`    | `apt install`                      |
-| `bin/dotme-brew`   | `brew upgrade` and `brew bundle`   |
-| `bin/dotme-node`   | Global update                      |
-| `bin/dotme-pacman` | `pacman -Syu`                      |
+| File             | Upgrades                           |
+| ---------------- | ---------------------------------- |
+| `bin/dotme`      | `brew upgrade` and `npm update -g` |
+| `bin/dotme-apt`  | `apt install`                      |
+| `bin/dotme-brew` | `brew upgrade` and `brew bundle`   |
+| `bin/dotme-node` | Global update                      |
 
 Files that load dependencies outside a manifest:
 
 | File                             | Loads                                           | Pinned       |
 | -------------------------------- | ----------------------------------------------- | ------------ |
 | `.github/workflows/build.yaml`   | `stow`, `ubuntu-latest` runner                  | No           |
-| `Dockerfile`                     | `archlinux` image and packages                  | No           |
 | `test/os/alpine-base/Dockerfile` | `alpine` image                                  | No           |
-| `test/os/arch-base/Dockerfile`   | `archlinux` image and packages                  | No           |
-| `test/os/arch-base/explore.sh`   | AUR `neovim-nightly-bin` clone                  | No           |
 | `test/os/ubuntu/Dockerfile`      | `ubuntu` image and packages                     | No           |
 | `test/os/ubuntu/install.sh`      | Packages, Neovim `stable` download, `vader.vim` | No           |
 | `docs/manual-osx.md`             | Manual `brew` installs and a `brew tap`         | No           |
