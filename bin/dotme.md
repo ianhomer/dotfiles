@@ -22,7 +22,6 @@ Supported commands are as follows:
 - **clean**: clean up caches
 - **help**: this help
 - **install** (default): install all configurations
-- **pull**: update local configuration files from git source
 - **stow**: stow the configuration files so that each tool picks up the desired
   configuration.
 - **uninstall**: uninstall the dot file configuration, reversing some of the
