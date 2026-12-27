@@ -1,7 +1,7 @@
 import shutil
 import unittest
 
-from helper import ScriptTestCase
+from helper import BIN, ScriptTestCase
 
 
 class DotmeFinalTest(ScriptTestCase):
@@ -32,6 +32,17 @@ class DotmeFinalTest(ScriptTestCase):
         self.stub("chsh", "exit 1")
         output = self.assert_status(0, "dotme-final")
         self.assertIn("run: chsh -s {}".format(self.stubs / "fish"), output)
+
+    def test_stops_when_fish_cannot_be_listed(self):
+        self.stub("fish")
+        self.stub("grep", "exit 1")
+        self.stub("sudo", "exit 1")
+        self.stub("should-run", 'echo "should-run $*" >>"{}"'.format(self.log))
+        # Only the first check, so the next run tries again
+        self.assertEqual(
+            self.commands(),
+            "should-run -m 1 {}\n".format(BIN / "dotme-final"),
+        )
 
     def test_changes_nothing_when_fish_is_listed(self):
         self.stub("fish")
