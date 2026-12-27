@@ -20,7 +20,7 @@ To change Alfred to use local preferences, not synced one :
 
     mv ~/Library/Application\ Support/Alfred/prefs.json ~/tmp/alfred-prefs.json
 
-## Troubleshoot Vim performance
+## Troubleshoot Neovim performance
 
     :profile start vim-performance.log
     :profile file *
@@ -29,6 +29,6 @@ To change Alfred to use local preferences, not synced one :
 
 Look at the bottom of the log file for a sorted summary
 
-Also generate a start-up time report with:
+Also generate a start-up time report, from your shell, with:
 
-    :StartupTime
+    nvim --startuptime startup.log
