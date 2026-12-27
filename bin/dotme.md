@@ -6,7 +6,7 @@
 
 ## SYNOPSIS
 
-**dotme [-h] [-vd]** [command]
+**dotme [-h] [-vdF] [-f module]** [command]
 
 ## DESCRIPTION
 
