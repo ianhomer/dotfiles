@@ -6,14 +6,14 @@
 
 ## SYNOPSIS
 
-**dotme [-h] [-vdF] [-f module]** [command]
+**dotme [-h] [-vdF] [-f module] [-e pattern] [-i pattern]** [command]
 
 ## DESCRIPTION
 
 The **dotme** utility installs and configures a local computer environment based
 driven by an opinionated set of "dot files". These "dotfiles" drive a common
-configuration for tools like vim, fish, and brew. By running this on all local
-environment you can ensure that all local environments worked on are the
+configuration for tools like Neovim, fish, and brew. By running this on all
+local environment you can ensure that all local environments worked on are the
 configured the same.
 
 Supported commands are as follows:
@@ -47,3 +47,10 @@ folder to work on, as starting it in your home folder allows all of it.
 - `-f module`: force dotme module to run
 - `-F`: force every module to run
 - `-d`: dry run
+- `-e pattern`: skip the modules whose script names match the regular expression
+- `-i pattern`: run only the modules whose script names match the regular
+  expression
+
+`-e` and `-i` save the filter and exit without running a command. It applies to
+later runs until you set another or clear it with `should-run -a`.
+`dotme-claude` and `dotme-modules` run whatever the filter.
