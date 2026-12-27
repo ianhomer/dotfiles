@@ -247,7 +247,7 @@ requests only, so that you can merge your own pull requests, which you can't
 approve. Never add the app.
 
 In another repository, set the same rules before using the agent there.
-`/check stream` reports what is missing.
+`/stream-healthcheck` reports what is missing.
 
 ## Limits
 
