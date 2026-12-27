@@ -8,6 +8,7 @@ help() {
 Close apps that are reasonably safe to just close. Useful as a housekeeping
 step to free up resources.
 
+  -f force close processes that don't stop
   -h this help
   -n close only node processes
   -v close only vim processes, unsaved changes are not saved
@@ -22,7 +23,7 @@ EOF
 }
 
 OPTIND=1
-while getopts "hnvV" o; do case "$o" in
+while getopts "fhnvV" o; do case "$o" in
   h) help && exit 0 ;;
   f) FORCE_CLOSE=y ;;
   n) JUST_NODE=y ;;
@@ -69,19 +70,29 @@ uid=$(id -u)
 for application in $applications ; do
   applicationsClosed=0
   for process in $(ps -A -o pid,uid,command | grep "$uid $application" | grep -v -E 'lock|grep' | awk '{ print $1; }') ; do
-    name=$(ps -o command= -p $process)
+    # It may have exited since the list of processes was taken
+    name=$(ps -o command= -p $process) || continue
     log:: closing $process
-    kill -3 $process
+    kill -3 $process || continue
     directory=$(lsof -p $process | grep cwd | sed 's/  */ /g' | cut -d " " -f9- )
+    if [ "$FORCE_CLOSE" == "y" ] ; then
+      # Allow time to shut down before force closing
+      for _ in 1 2 3 4 5 ; do
+        kill -0 $process 2>/dev/null || break
+        sleep 1
+      done
+    fi
     stillRunningName=$(ps -o command= -p $process || echo "")
     if [ -n "${stillRunningName}" ] ; then
       log:: NOK not-closed $process $name $directory
-      ((unclosed=unclosed+1))
       if [ "$FORCE_CLOSE" == "y" ] ; then
-        kill -9 $process
+        # It may have exited since the check above
+        kill -9 $process || true
         log:: OK force-closed $process $name $directory
         ((applicationsClosed=applicationsClosed+1))
         ((i=i+1))
+      else
+        ((unclosed=unclosed+1))
       fi
     else
       log:: OK closed $process $name $directory
