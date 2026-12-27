@@ -10,7 +10,7 @@ should-run -m 1 $0 || exit 0
 
 # Nothing to add where fish isn't installed
 if which_fish=$(command -v fish) && ! grep -q "/fish" /etc/shells ; then
-  echo "! Please add ${which_fish} to /etc/shells"
+  echo "! Adding ${which_fish} to /etc/shells and setting it as your shell"
   echo "! You'll need to enter your password (twice) for this"
   echo ${which_fish} | sudo tee -a /etc/shells
   chsh -s ${which_fish}
