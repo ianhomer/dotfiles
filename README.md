@@ -41,7 +41,7 @@ MacOS with
 
 - **[rectangle](https://rectangleapp.com/)**: window manager
 
-I also use these, which I [install by hand](./docs/manual-osx.md):
+I also use these, which I [install and set up by hand](./docs/manual-osx.md):
 
 - **[alfred](https://www.alfredapp.com/)**: better hotkeys
 - **[hiddenbar](https://github.com/dwarvesf/hidden)**: focused status bar
