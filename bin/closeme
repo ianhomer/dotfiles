@@ -8,6 +8,7 @@ help() {
 Close apps that are reasonably safe to just close. Useful as a housekeeping
 step to free up resources.
 
+  -f force close processes that don't stop
   -h this help
   -n close only node processes
   -v close only vim processes, unsaved changes are not saved
@@ -22,7 +23,7 @@ EOF
 }
 
 OPTIND=1
-while getopts "hnvV" o; do case "$o" in
+while getopts "fhnvV" o; do case "$o" in
   h) help && exit 0 ;;
   f) FORCE_CLOSE=y ;;
   n) JUST_NODE=y ;;
@@ -76,12 +77,13 @@ for application in $applications ; do
     stillRunningName=$(ps -o command= -p $process || echo "")
     if [ -n "${stillRunningName}" ] ; then
       log:: NOK not-closed $process $name $directory
-      ((unclosed=unclosed+1))
       if [ "$FORCE_CLOSE" == "y" ] ; then
         kill -9 $process
         log:: OK force-closed $process $name $directory
         ((applicationsClosed=applicationsClosed+1))
         ((i=i+1))
+      else
+        ((unclosed=unclosed+1))
       fi
     else
       log:: OK closed $process $name $directory
