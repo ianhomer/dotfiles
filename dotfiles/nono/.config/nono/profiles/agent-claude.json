@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "agent-claude",
-    "version": "0.0.5",
+    "version": "0.0.6",
     "description": "Claude Code in its own clone, acting on GitHub as the app"
   },
   "extends": "default",
@@ -25,7 +25,10 @@
       "downloads.claude.ai",
       "github.com",
       "platform.claude.com",
-      "registry.npmjs.org"
+      "registry.npmjs.org",
+      // So that it can discover Python upgrades and get hashes to pin to
+      "pypi.org",
+      "files.pythonhosted.org"
     ]
   },
   "workdir": { "access": "readwrite" },
