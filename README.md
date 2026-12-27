@@ -39,12 +39,15 @@ of working for coding without distractions. This includes:
 
 MacOS with
 
-- **[alfred](https://www.alfredapp.com/)**: better hotkeys
-- **[hiddenbar](https://github.com/dwarvesf/hidden)**: focused status bar
 - **[rectangle](https://rectangleapp.com/)**: window manager
 
-Other tools woven into these dotfiles include **ag**, **fzf**, **fugitive**,
-**java**, **node**, and **python**.
+I also use these, which I [install and set up by hand](./docs/manual-osx.md):
+
+- **[alfred](https://www.alfredapp.com/)**: better hotkeys
+- **[hiddenbar](https://github.com/dwarvesf/hidden)**: focused status bar
+
+Other tools woven into these dotfiles include **fzf**, **java**, **node**, and
+**python**.
 
 ## How
 
