@@ -53,3 +53,4 @@ folder to work on, as starting it in your home folder allows all of it.
 
 `-e` and `-i` save the filter and exit without running a command. It applies to
 later runs until you set another or clear it with `should-run -a`.
+`dotme-claude` and `dotme-modules` run whatever the filter.
