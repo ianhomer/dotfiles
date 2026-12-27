@@ -41,3 +41,20 @@ class ClosemeTest(ScriptTestCase):
         self.assertNotIn("run closeme -f", output)
         # Time to stop is given before the force close
         self.assertTrue((self.home / "waits").exists())
+
+    def test_skips_a_process_that_has_already_exited(self):
+        gone = subprocess.Popen(["/usr/bin/true"])
+        gone.wait()
+        # Exited before its name is read, then between that and the signal
+        for found_by_name in ("exit 1", "echo nvim"):
+            with self.subTest(found_by_name=found_by_name):
+                self.stub(
+                    "ps",
+                    'case "$*" in *-p*) {} ;; *) echo "{} {} nvim" ;; esac'.format(
+                        found_by_name, gone.pid, os.getuid()
+                    ),
+                )
+
+                output = self.assert_status(0, "closeme", "-v", "-f")
+
+                self.assertNotIn("force-closed", output)

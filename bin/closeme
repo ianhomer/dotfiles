@@ -70,9 +70,10 @@ uid=$(id -u)
 for application in $applications ; do
   applicationsClosed=0
   for process in $(ps -A -o pid,uid,command | grep "$uid $application" | grep -v -E 'lock|grep' | awk '{ print $1; }') ; do
-    name=$(ps -o command= -p $process)
+    # It may have exited since the list of processes was taken
+    name=$(ps -o command= -p $process) || continue
     log:: closing $process
-    kill -3 $process
+    kill -3 $process || continue
     directory=$(lsof -p $process | grep cwd | sed 's/  */ /g' | cut -d " " -f9- )
     if [ "$FORCE_CLOSE" == "y" ] ; then
       # Allow time to shut down before force closing
