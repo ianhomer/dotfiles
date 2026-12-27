@@ -8,12 +8,13 @@ help() {
   cat << EOF
 Backup local thing repositories
   -a back up all thing repositories, not just primary one
+  -h this help
   -s sync backups to remote
 EOF
 }
 
 OPTIND=1
-while getopts "abs" o; do case "$o" in
+while getopts "abhs" o; do case "$o" in
   a) BACKUP_ALL=y ;;
   b) BACKUP_BUKU_BOOKMARKS=n ;;
   s) SYNC_BACKUPS=y ;;
