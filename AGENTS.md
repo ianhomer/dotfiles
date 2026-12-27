@@ -121,7 +121,7 @@ changes. Fix what it reports, don't skip it.
 ## Environment notes
 
 - macOS is the primary target (Apple Silicon and Intel)
-- Some Linux support exists (Ubuntu, Alpine, Arch)
+- Some Linux support exists (Ubuntu, Alpine)
 - Homebrew is used for package management on macOS
 - Fish and Zsh are both configured
 - Neovim is the primary editor

@@ -58,8 +58,7 @@ tools.
       `brew bundle`, which upgrades listed packages unless told not to.
 - [ ] Stop `dotme-node` updating global packages and `pnpm` itself. Then remove
       the `pnpm` self-update exception from the guardrail.
-- [ ] Stop `dotme-pacman` and `dotme-apt` upgrading installed packages, without
-      leaving Arch partly upgraded.
+- [ ] Stop `dotme-apt` upgrading installed packages.
 - [ ] Stop `dotme-vale` running `vale sync`, which can move the style packages,
       as they have no versions.
 - [ ] Add a command that runs the upgrades, replacing `dotme update`.

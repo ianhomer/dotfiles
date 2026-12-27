@@ -18,9 +18,9 @@ Every change MUST meet [GUARDRAILS.md](GUARDRAILS.md).
   files in `$HOME` are guarded and idempotent.
 - Re-running a `dotme-*` script on an already-configured machine is safe, and it
   works on a fresh machine too.
-- macOS (Apple Silicon and Intel) is the primary target. Linux (Ubuntu, Alpine,
-  Arch) must not break: no macOS-only commands outside macOS-guarded code, and
-  no GNU/BSD flag differences (`sed -i`, `date`, `readlink`).
+- macOS (Apple Silicon and Intel) is the primary target. Linux (Ubuntu, Alpine)
+  must not break: no macOS-only commands outside macOS-guarded code, and no
+  GNU/BSD flag differences (`sed -i`, `date`, `readlink`).
 - `dotme` caches component runs (`should-run`, cleared with `should-run -a` or
   `dotme -F`). A change that needs existing machines to re-run says so, or
   invalidates the cache.
