@@ -46,4 +46,5 @@ folder to work on, as starting it in your home folder allows all of it.
 - `-h`: this help
 - `-v`: verbose mode
 - `-f module`: force dotme module to run
+- `-F`: force every module to run
 - `-d`: dry run
