@@ -25,9 +25,13 @@ keys, data or the `main` branch at risk.
 - Nothing it writes merges without your approval.
 - The limits of the protection are written down.
 
-For that virtual machine only, the requirements above also allow two things. Its
-containers can open ports on your computer. Keeping your files out of it relies
-on you starting it with none mounted, which `agent-claude` doesn't check.
+For that virtual machine only, the requirements above also allow three things.
+Its containers can open ports on your computer, which others on your network may
+reach. Keeping your files out of it relies on you starting it with none mounted,
+which `agent-claude` doesn't check. Its sessions, in every repository, share
+what is in it, so one can read images built from another's files, change what a
+later one uses, or leave a container that comes back when the virtual machine
+starts again.
 
 [How agent-claude works](../../agent-claude.md) describes what there is now.
 [DOT001](../../decisions/DOT001-merge-claude-settings.md) and
