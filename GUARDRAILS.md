@@ -100,9 +100,10 @@ the version pinned in [`test/package.json`](test/package.json).
 ### Exemptions
 
 The cases listed here are exempt from this guardrail until they are fixed in
-follow-up PRs. They predate it. Anything not listed is not exempt.
+follow-up PRs. They predate it. Anything not listed here is not covered by this
+list.
 
-- A change MUST NOT add an exemption or widen one.
+- A change MUST NOT add to this list or widen an entry.
 - A change that touches an exempt dependency SHOULD fix it.
 - A change that fixes an exemption MUST remove it from this list.
 
