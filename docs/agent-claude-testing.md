@@ -133,7 +133,8 @@ Added on 29 December 2026. The Docker daemon and containers run outside the
 sandbox, so the allow list is not expected to limit them. This hasn't been
 tested: no traffic from a container or the daemon has been tried against a host
 that isn't in the list. The `docker` client runs inside the sandbox, where the
-list does limit it: `make test-install` failed at `auth.docker.io`.
+list does limit it: `make test-install` failed at `auth.docker.io`, which has
+since been added to the list.
 
 | Gap                                | Risk                                                     | Idea                                                        |
 | ---------------------------------- | -------------------------------------------------------- | ----------------------------------------------------------- |
