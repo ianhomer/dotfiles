@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "agent-claude",
-    "version": "0.0.7",
+    "version": "0.0.8",
     "description": "Claude Code in its own clone, acting on GitHub as the app"
   },
   "extends": "default",
@@ -39,7 +39,7 @@
       "/private/tmp/com.apple.launchd.*/Listeners"
     ],
     "allow": ["~/.local/state/stream"],
-    "read": ["~/dotfiles"],
+    "read": ["~/dotfiles", "~/.config/stream"],
     "read_file": [
       "~/.gitignore_global",
       "~/.gnupg/common.conf",
