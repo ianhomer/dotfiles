@@ -151,8 +151,8 @@ Fixing warnings and upgrades from `dotme` runs.
 - Fish plugins: pinned to commit SHAs in
   `dotfiles/fish/.config/fish/fish_plugins`. Review the upstream diff before
   changing one. The fisher SHA is repeated in `bin/dotme-fisher`.
-- Global node packages: existing ranges in `config/node/global.txt` are excluded
-  from [GUARDRAILS.md](GUARDRAILS.md#exclusions) until a follow-up PR; new
+- Global node packages: existing ranges in `config/node/global.txt` are exempt
+  from [GUARDRAILS.md](GUARDRAILS.md#exemptions) until a follow-up PR; new
   entries use an exact version. Don't update with `--latest`. Each global
   package is installed in isolation, so linter plugins belong in a project's own
   `package.json`.

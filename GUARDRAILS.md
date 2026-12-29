@@ -97,18 +97,18 @@ the version pinned in [`test/package.json`](test/package.json).
 | [`test/package.json`](test/package.json)                                             | Test node packages             |
 | [`test/pnpm-lock.yaml`](test/pnpm-lock.yaml)                                         | Test node lockfile             |
 
-### Exclusions
+### Exemptions
 
-The cases listed here are excluded from this guardrail until they are fixed in
-follow-up PRs. They predate it. Anything not listed is not excluded.
+The cases listed here are exempt from this guardrail until they are fixed in
+follow-up PRs. They predate it. Anything not listed is not exempt.
 
-- A change MUST NOT add an exclusion or widen one.
-- A change that touches an excluded dependency SHOULD fix it.
-- A change that fixes an exclusion MUST remove it from this list.
+- A change MUST NOT add an exemption or widen one.
+- A change that touches an exempt dependency SHOULD fix it.
+- A change that fixes an exemption MUST remove it from this list.
 
 Manifests:
 
-| File                             | Excluded                                                                                      |
+| File                             | Exempt                                                                                        |
 | -------------------------------- | --------------------------------------------------------------------------------------------- |
 | `config/node/global.txt`         | Existing version ranges and no lockfile. New entries MUST use an exact version                |
 | `config/python/requirements.txt` | Minimum versions and no lockfile. Nothing installs from it, as `bin/dotme-pip` only echoes it |

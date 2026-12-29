@@ -22,7 +22,7 @@ running or where it came from.
 - A tool that is no longer listed can be found and removed.
 
 [Guardrail G2](../../../GUARDRAILS.md#g2-dependencies-are-pinned-and-listed-in-one-place)
-has the rules, and what is excluded from them for now.
+has the rules, and what is exempt from them for now.
 
 ## Out of scope
 
@@ -33,4 +33,4 @@ has the rules, and what is excluded from them for now.
 
 Two computers on the same platform, set up from the same commit, have the same
 tools, at the same versions where pinned, apart from the exceptions and
-exclusions in the guardrail.
+exemptions in the guardrail.
