@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "agent-claude",
-    "version": "0.0.9",
+    "version": "0.0.10",
     "description": "Claude Code in its own clone, acting on GitHub as the app"
   },
   "extends": "default",
@@ -22,6 +22,8 @@
     "allow_domain": [
       "api.anthropic.com",
       "api.github.com",
+      // So that docker builds can get a token for Docker Hub images
+      "auth.docker.io",
       "docs.github.com",
       "downloads.claude.ai",
       "github.com",

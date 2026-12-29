@@ -207,6 +207,10 @@ Nothing in `~/.docker` is granted, so your registry logins and contexts stay
 with you. The agent's `docker` keeps its settings in `~/agent/local/docker`,
 where `agent-claude` links the `buildx` plugin.
 
+A build that uses a Docker Hub image gets a token from `auth.docker.io`. The
+`docker` client asks for it from inside the sandbox, so that host is in the
+[allow list](#network).
+
 A container can't mount the agent's files either. A build still gets them, as
 `docker` sends them to the VM.
 
