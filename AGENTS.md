@@ -59,9 +59,14 @@ dotme doctor  # Check system health
 ### Recommending commands
 
 When you recommend that someone applies a change, give `dotme`, `dotme-<name>`
-or another command this repository provides, not the underlying tool. For
-example, recommend `dotme-brew -f`, not `brew install`. This runs, and so tests,
-the repository's own setup.
+or another command this repository provides, not the underlying tool. This runs,
+and so tests, the repository's own setup. For example, to install a new package,
+don't recommend `brew install`. Add it to `config/brew/Brewfile` in a PR and,
+once that's merged, recommend `dotme -f brew`.
+
+Say what else the command does, such as that `dotme -f brew` upgrades every
+installed package for now. Where no command here does the job, give the tool's
+command and say so.
 
 ### Testing
 
