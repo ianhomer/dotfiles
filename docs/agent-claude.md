@@ -293,10 +293,6 @@ In another repository, set the same rules before using the agent there.
   Mac runs on `localhost`. So the agent can send what it can read anywhere. A
   container can also open ports on your Mac, which others on your network may
   reach.
-- **Your own Colima VM.** The profile doesn't grant its socket, but
-  [whether the sandbox blocks it](agent-claude-testing.md#allowed-by-nono-not-tried)
-  hasn't been tried. Until it has, stop your own VM with `colima stop` before
-  you run `agent-claude`.
 - **What stays in Docker.** Every session and repository shares that VM, so one
   session can change the images and containers that a later one uses, and a
   container with `--restart=always` comes back when the VM starts again. To

@@ -138,11 +138,10 @@ haven't been tested.
 
 `nono why` answers `macos_socket_unrestricted` for Unix sockets.
 
-| Gap                       | Risk                                                                                                       | Idea                                                  |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| Your own Colima socket    | A container can mount your home directory, which would get round the sandbox. The profile doesn't grant it | Try the check above, and `colima stop` until it fails |
-| WezTerm socket            | Type commands into your terminal. `wezterm cli` didn't find the socket itself                              | Deny the socket directory, then test                  |
-| Claude Code's own sockets | Message a session that isn't sandboxed                                                                     | Test what `/tmp/cc-socks` accepts                     |
+| Gap                       | Risk                                                                          | Idea                                 |
+| ------------------------- | ----------------------------------------------------------------------------- | ------------------------------------ |
+| WezTerm socket            | Type commands into your terminal. `wezterm cli` didn't find the socket itself | Deny the socket directory, then test |
+| Claude Code's own sockets | Message a session that isn't sandboxed                                        | Test what `/tmp/cc-socks` accepts    |
 
 Apple events to other apps, and `open`, haven't been tested at all.
 
