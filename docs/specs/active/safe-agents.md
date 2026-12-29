@@ -17,9 +17,17 @@ keys, data or the `main` branch at risk.
 - An agent is safe by default, without you having to remember a flag.
 - An agent that works by itself runs inside a boundary that it can't relax.
 - It reaches only the files and network hosts that its work needs.
+- It can use local Docker, as development needs it. That is part of the
+  boundary: Docker runs in a virtual machine kept for agents, which has none of
+  your files. Its containers can reach any network host, services on your
+  computer included.
 - What it does on GitHub can be told apart from what you do.
 - Nothing it writes merges without your approval.
 - The limits of the protection are written down.
+
+For that virtual machine only, the requirements above also allow two things. Its
+containers can open ports on your computer. Keeping your files out of it relies
+on you starting it with none mounted, which `agent-claude` doesn't check.
 
 [How agent-claude works](../../agent-claude.md) describes what there is now.
 [DOT001](../../decisions/DOT001-merge-claude-settings.md) and
