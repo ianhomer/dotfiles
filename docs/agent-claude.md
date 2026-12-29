@@ -193,7 +193,9 @@ colima start --profile agent --mount none --activate=false
 - Always start it with this command. Without `--mount none`, a new VM gets your
   home directory, so a container could read your keys and change the profile. If
   you started it that way, delete it with
-  `colima delete --profile agent --data`.
+  `colima delete --profile agent --data`. `agent-claude` doesn't check this, so
+  the protection depends on it.
+  [DOT003](decisions/DOT003-give-agents-their-own-docker-vm.md) records why.
 - `--activate=false` leaves your own `docker` context as it is.
 
 Starting, stopping and checking it stay with you, as the sandbox can't read the

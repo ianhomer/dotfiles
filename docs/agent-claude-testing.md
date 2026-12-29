@@ -132,7 +132,7 @@ haven't been tested.
 | Gap                                | Risk                                                     | Idea                                                        |
 | ---------------------------------- | -------------------------------------------------------- | ----------------------------------------------------------- |
 | Docker in the Colima VM for agents | A container can reach any host, your `localhost` as well | `colima stop --profile agent` before you run `agent-claude` |
-| The same VM, started with mounts   | A container could get round the sandbox                  | Have `agent-claude` refuse to start if the VM has mounts    |
+| The same VM, started with mounts   | A container could get round the sandbox                  | Start it only with `--mount none`                           |
 
 ### Allowed by nono, not tried
 
