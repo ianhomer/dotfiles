@@ -162,6 +162,8 @@ environment+=(
   "GH_CONFIG_DIR=$AGENT_HOME/.gh"
   # pnpm can't write to its default, in your home
   "PNPM_HOME=$AGENT_HOME/local/pnpm"
+  # docker buildx can't write to its default, in ~/.docker
+  "BUILDX_CONFIG=$AGENT_HOME/local/buildx"
   # git uses HTTPS as the app, as the sandbox has no SSH keys
   "GIT_CONFIG_COUNT=4"
   "GIT_CONFIG_KEY_0=credential.https://github.com.helper"

@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "agent-claude",
-    "version": "0.0.8",
+    "version": "0.0.9",
     "description": "Claude Code in its own clone, acting on GitHub as the app"
   },
   "extends": "default",
@@ -39,16 +39,32 @@
       "/private/tmp/com.apple.launchd.*/Listeners"
     ],
     "allow": ["~/.local/state/stream"],
-    "read": ["~/dotfiles", "~/.config/stream"],
+    "read": [
+      "~/dotfiles",
+      "~/.config/stream",
+      // So that docker finds the Colima context and the buildx plugin
+      "~/.docker/cli-plugins",
+      "~/.docker/contexts/meta"
+    ],
     "read_file": [
       "~/.gitignore_global",
+      // May hold registry logins
+      "~/.docker/config.json",
       "~/.gnupg/common.conf",
       "~/.gnupg/gpg.conf",
       "~/.gnupg/pubring.kbx",
       "~/.gnupg/trustdb.gpg"
     ],
-    "unix_socket": ["~/.gnupg/S.gpg-agent"],
+    "unix_socket": [
+      "~/.gnupg/S.gpg-agent",
+      // Docker in Colima, which can get round the sandbox, see
+      // docs/agent-claude.md
+      "~/.colima/default/docker.sock"
+    ],
     "bypass_protection": [
+      "~/.docker/cli-plugins",
+      "~/.docker/config.json",
+      "~/.docker/contexts/meta",
       "~/.gnupg/common.conf",
       "~/.gnupg/gpg.conf",
       "~/.gnupg/pubring.kbx",

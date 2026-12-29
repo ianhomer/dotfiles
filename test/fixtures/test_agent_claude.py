@@ -63,6 +63,11 @@ class AgentClaudeTest(ScriptTestCase):
         self.assertIn(str(self.agent / "local"), granted)
         worktrees = str(self.home / ".worktrees" / clone.name)
         self.assertIn(worktrees, granted)
+        # ~/.docker is read only to the sandbox, so buildx writes elsewhere
+        self.assertIn(
+            "BUILDX_CONFIG={}".format(self.agent / "local/buildx"),
+            self.environment.read_text().splitlines(),
+        )
         # nono would skip the profile's grant if this didn't exist
         self.assertTrue((self.home / ".local/state/stream").is_dir())
         # The stream skills add the clone's name to the folder they are given

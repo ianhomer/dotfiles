@@ -121,15 +121,20 @@ haven't been tested.
 | `gpg-agent` can be used       | Sign and decrypt with your keys        | A signing key only for the agent                                         |
 | `/tmp` is shared and writable | Change files that other programs trust | Grant only `~/agent/tmp`                                                 |
 
+### Granted on purpose
+
+| Gap           | Risk                                                                         | Idea                                        |
+| ------------- | ---------------------------------------------------------------------------- | ------------------------------------------- |
+| Colima socket | A container can mount your home directory, which would get round the sandbox | `colima stop` before you run `agent-claude` |
+
 ### Allowed by nono, not tried
 
 `nono why` answers `macos_socket_unrestricted` for Unix sockets.
 
-| Gap                       | Risk                                                                          | Idea                                        |
-| ------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------- |
-| Docker or Colima socket   | A container can mount your home directory, which would get round the sandbox  | `colima stop` before you run `agent-claude` |
-| WezTerm socket            | Type commands into your terminal. `wezterm cli` didn't find the socket itself | Deny the socket directory, then test        |
-| Claude Code's own sockets | Message a session that isn't sandboxed                                        | Test what `/tmp/cc-socks` accepts           |
+| Gap                       | Risk                                                                          | Idea                                 |
+| ------------------------- | ----------------------------------------------------------------------------- | ------------------------------------ |
+| WezTerm socket            | Type commands into your terminal. `wezterm cli` didn't find the socket itself | Deny the socket directory, then test |
+| Claude Code's own sockets | Message a session that isn't sandboxed                                        | Test what `/tmp/cc-socks` accepts    |
 
 Apple events to other apps, and `open`, haven't been tested at all.
 

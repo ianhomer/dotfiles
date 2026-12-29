@@ -145,6 +145,8 @@ extends nono's `default` profile.
 | The agent can                                | Access         |
 | -------------------------------------------- | -------------- |
 | Its clone, worktrees and directories above   | Read and write |
+| Docker in Colima, through its socket         | Use            |
+| Docker's settings, contexts and plugins      | Read           |
 | `~/dotfiles`, your skills, `stream`'s code   | Read           |
 | `stream`'s state, in `~/.local/state/stream` | Read and write |
 | `stream`'s settings, in `~/.config/stream`   | Read           |
@@ -176,6 +178,27 @@ To ask what the profile allows, run:
 nono why --profile ~/dotfiles/dotfiles/nono/.config/nono/profiles/agent-claude.json \
   --path ~/.ssh --op read
 ```
+
+## Docker
+
+The agent can use Docker in Colima, for example to run the
+[install test](../TESTING.md#full). Run this before `agent-claude`, as `nono`
+skips the grant for a socket that isn't there:
+
+```bash
+colima start
+```
+
+Starting, stopping and checking Colima stay with you, as the sandbox can't read
+the rest of `~/.colima`, which holds the SSH key of its virtual machine. In a
+session, `docker info` shows whether Docker is running.
+
+From `~/.docker` it can read `config.json`, `contexts/meta` and `cli-plugins`.
+`buildx` keeps its state in `~/agent/local/buildx`, so builders that you created
+aren't available to the agent.
+
+This gives the agent a way round the sandbox. See the [limits](#limits). Run
+`colima stop` first if you don't want that for a session.
 
 ## Network
 
@@ -252,6 +275,12 @@ In another repository, set the same rules before using the agent there.
 
 ## Limits
 
+- **Docker.** A container runs outside the sandbox. It can mount and change any
+  file that Colima shares with its virtual machine, which by default is your
+  home directory, including your keys and the profile itself. It can also reach
+  any host. None of the other limits here hold while Colima is running.
+- **Registry logins.** `~/.docker/config.json` may hold them, and the agent can
+  read it.
 - **Your GPG key.** The agent can use your `gpg-agent`, to decrypt as well as
   sign. A verified signature doesn't show that you made or saw a commit.
 - **`stream`'s state.** The `stream` skills keep state in
