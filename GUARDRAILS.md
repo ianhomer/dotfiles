@@ -85,17 +85,18 @@ the version pinned in [`test/package.json`](test/package.json).
 - A new manifest SHOULD NOT be added if an existing one can hold the entry.
 - A new or renamed manifest MUST be added to this table in the same change.
 
-| Manifest                                                                             | Lists                          |
-| ------------------------------------------------------------------------------------ | ------------------------------ |
-| [`config/brew/Brewfile`](config/brew/Brewfile)                                       | Homebrew formulae and casks    |
-| [`config/apt/lint.txt`](config/apt/lint.txt)                                         | Ubuntu packages for lint in CI |
-| [`config/node/global.txt`](config/node/global.txt)                                   | Global node packages           |
-| [`config/nono/packs.txt`](config/nono/packs.txt)                                     | nono packs                     |
-| [`dotfiles/node/.node-version`](dotfiles/node/.node-version)                         | Node.js version                |
-| [`config/python/requirements.txt`](config/python/requirements.txt)                   | Python packages                |
-| [`dotfiles/fish/.config/fish/fish_plugins`](dotfiles/fish/.config/fish/fish_plugins) | Fish plugins                   |
-| [`test/package.json`](test/package.json)                                             | Test node packages             |
-| [`test/pnpm-lock.yaml`](test/pnpm-lock.yaml)                                         | Test node lockfile             |
+| Manifest                                                                             | Lists                                |
+| ------------------------------------------------------------------------------------ | ------------------------------------ |
+| [`config/brew/Brewfile`](config/brew/Brewfile)                                       | Homebrew formulae and casks          |
+| [`config/apt/lint.txt`](config/apt/lint.txt)                                         | Ubuntu packages for lint in CI       |
+| [`config/apt/test-install.txt`](config/apt/test-install.txt)                         | Ubuntu packages for the install test |
+| [`config/node/global.txt`](config/node/global.txt)                                   | Global node packages                 |
+| [`config/nono/packs.txt`](config/nono/packs.txt)                                     | nono packs                           |
+| [`dotfiles/node/.node-version`](dotfiles/node/.node-version)                         | Node.js version                      |
+| [`config/python/requirements.txt`](config/python/requirements.txt)                   | Python packages                      |
+| [`dotfiles/fish/.config/fish/fish_plugins`](dotfiles/fish/.config/fish/fish_plugins) | Fish plugins                         |
+| [`test/package.json`](test/package.json)                                             | Test node packages                   |
+| [`test/pnpm-lock.yaml`](test/pnpm-lock.yaml)                                         | Test node lockfile                   |
 
 ### Exclusions
 
@@ -132,7 +133,6 @@ Files that load dependencies outside a manifest:
 | -------------------------------- | ----------------------------------------------- | ------------ |
 | `.github/workflows/build.yaml`   | `stow`, `ubuntu-latest` runner                  | No           |
 | `test/os/alpine-base/Dockerfile` | `alpine` image                                  | No           |
-| `test/os/ubuntu/Dockerfile`      | `ubuntu` image and packages                     | No           |
 | `test/os/ubuntu/install.sh`      | Packages, Neovim `stable` download, `vader.vim` | No           |
 | `docs/manual-osx.md`             | Manual `brew` installs and a `brew tap`         | No           |
 | `bin/dotme-apk`                  | Alpine packages                                 | OS exception |
