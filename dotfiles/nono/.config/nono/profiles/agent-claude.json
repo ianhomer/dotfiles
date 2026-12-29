@@ -39,17 +39,9 @@
       "/private/tmp/com.apple.launchd.*/Listeners"
     ],
     "allow": ["~/.local/state/stream"],
-    "read": [
-      "~/dotfiles",
-      "~/.config/stream",
-      // So that docker finds the Colima context and the buildx plugin
-      "~/.docker/cli-plugins",
-      "~/.docker/contexts/meta"
-    ],
+    "read": ["~/dotfiles", "~/.config/stream"],
     "read_file": [
       "~/.gitignore_global",
-      // May hold registry logins
-      "~/.docker/config.json",
       "~/.gnupg/common.conf",
       "~/.gnupg/gpg.conf",
       "~/.gnupg/pubring.kbx",
@@ -57,14 +49,11 @@
     ],
     "unix_socket": [
       "~/.gnupg/S.gpg-agent",
-      // Docker in Colima, which can get round the sandbox, see
+      // Docker in the Colima VM kept for agents, which must have no mounts, see
       // docs/agent-claude.md
-      "~/.colima/default/docker.sock"
+      "~/.colima/agent/docker.sock"
     ],
     "bypass_protection": [
-      "~/.docker/cli-plugins",
-      "~/.docker/config.json",
-      "~/.docker/contexts/meta",
       "~/.gnupg/common.conf",
       "~/.gnupg/gpg.conf",
       "~/.gnupg/pubring.kbx",
