@@ -129,9 +129,11 @@ otherwise. The fixes are ideas that haven't been tested.
 
 ### Granted on purpose
 
-Added on 29 December 2026. Docker runs outside the sandbox, so the allow list is
-not expected to limit it. This hasn't been tested: no container, build step or
-image pull has been tried against a host that isn't in the list.
+Added on 29 December 2026. The Docker daemon and containers run outside the
+sandbox, so the allow list is not expected to limit them. This hasn't been
+tested: no traffic from a container or the daemon has been tried against a host
+that isn't in the list. The `docker` client runs inside the sandbox, where the
+list does limit it: `make test-install` failed at `auth.docker.io`.
 
 | Gap                                | Risk                                                     | Idea                                                        |
 | ---------------------------------- | -------------------------------------------------------- | ----------------------------------------------------------- |
