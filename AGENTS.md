@@ -56,6 +56,13 @@ dotme git     # Configure git
 dotme doctor  # Check system health
 ```
 
+### Recommending commands
+
+When you recommend that someone applies a change, give `dotme`, `dotme-<name>`
+or another command this repository provides, not the underlying tool. For
+example, recommend `dotme-brew -f`, not `brew install`. This runs, and so tests,
+the repository's own setup.
+
 ### Testing
 
 Read [TESTING.md](TESTING.md) before doing anything related to testing,
