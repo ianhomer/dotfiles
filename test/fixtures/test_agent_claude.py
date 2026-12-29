@@ -171,6 +171,33 @@ class AgentClaudeTest(ScriptTestCase):
             environment.splitlines(),
         )
 
+    def test_uses_only_the_docker_vm_for_agents(self):
+        self.stub("docker-buildx")
+
+        self.assert_status(0, BIN / "agent-claude")
+
+        environment = self.environment.read_text().splitlines()
+        self.assertIn(
+            "DOCKER_HOST=unix://{}/.colima/agent/docker.sock".format(self.home),
+            environment,
+        )
+        config = self.agent / "local/docker"
+        self.assertIn("DOCKER_CONFIG={}".format(config), environment)
+        plugin = config / "cli-plugins/docker-buildx"
+        self.assertTrue(plugin.is_symlink())
+        self.assertEqual(plugin.resolve().name, "docker-buildx")
+
+    def test_refuses_a_link_in_place_of_the_docker_settings(self):
+        config = self.agent / "local/docker"
+        config.parent.mkdir()
+        config.symlink_to(self.home)
+
+        output = self.assert_status(1, BIN / "agent-claude")
+
+        self.assertIn("is a link", output)
+        self.assertFalse((self.home / "cli-plugins").exists())
+        self.assertFalse(self.args.exists())
+
     def test_refuses_a_link_in_place_of_the_clone(self):
         (self.agent / "someone_thing-agent").symlink_to(self.home)
 

@@ -145,6 +145,7 @@ extends nono's `default` profile.
 | The agent can                                | Access         |
 | -------------------------------------------- | -------------- |
 | Its clone, worktrees and directories above   | Read and write |
+| Docker in a Colima VM kept for agents        | Use            |
 | `~/dotfiles`, your skills, `stream`'s code   | Read           |
 | `stream`'s state, in `~/.local/state/stream` | Read and write |
 | `stream`'s settings, in `~/.config/stream`   | Read           |
@@ -176,6 +177,41 @@ To ask what the profile allows, run:
 nono why --profile ~/dotfiles/dotfiles/nono/.config/nono/profiles/agent-claude.json \
   --path ~/.ssh --op read
 ```
+
+## Docker
+
+The agent can run containers, for example for the
+[install test](../TESTING.md#full), in a Colima virtual machine (VM) kept for
+agents. It isn't the VM you use, and none of your files are mounted in it. Start
+it before `agent-claude`, as `nono` skips the grant for a socket that isn't
+there:
+
+```bash
+colima start --profile agent --mount none --activate=false
+```
+
+- Always start it with this command. Without `--mount none`, a new VM gets your
+  home directory, so a container could read your keys and change the profile. If
+  you started it that way, delete it with
+  `colima delete --profile agent --data`. `agent-claude` doesn't check this, so
+  the protection depends on it.
+  [DOT003](decisions/DOT003-give-agents-their-own-docker-vm.md) records why.
+- `--activate=false` leaves your own `docker` context as it is.
+
+Starting, stopping and checking it stay with you, as the sandbox can't read the
+rest of `~/.colima`, which holds the SSH key of the VM. `agent-claude` points
+`docker` at its socket with `DOCKER_HOST`, so in a session `docker info` shows
+whether it's running. If it isn't, `docker` fails, and doesn't use your VM.
+
+Nothing in `~/.docker` is granted, so your registry logins and contexts stay
+with you. The agent's `docker` keeps its settings in `~/agent/local/docker`,
+where `agent-claude` links the `buildx` plugin.
+
+A container can't mount the agent's files either. A build still gets them, as
+`docker` sends them to the VM.
+
+A container runs outside the sandbox. See the [limits](#limits). Run
+`colima stop --profile agent` if you don't want that for a session.
 
 ## Network
 
@@ -252,6 +288,16 @@ In another repository, set the same rules before using the agent there.
 
 ## Limits
 
+- **Docker.** While the [VM for agents](#docker) is running, a container can
+  reach any host, not only those in the allow list, including services that your
+  Mac runs on `localhost`. So the agent can send what it can read anywhere. A
+  container can also open ports on your Mac, which others on your network may
+  reach.
+- **What stays in Docker.** Every session and repository shares that VM, so one
+  session can read images built from another's files and change the images and
+  containers that a later one uses, and a container with `--restart=always`
+  comes back when the VM starts again. To clear it, run
+  `colima delete --profile agent --data`.
 - **Your GPG key.** The agent can use your `gpg-agent`, to decrypt as well as
   sign. A verified signature doesn't show that you made or saw a commit.
 - **`stream`'s state.** The `stream` skills keep state in

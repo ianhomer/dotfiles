@@ -65,6 +65,12 @@ for socket in /var/run/com.apple.launchd.*/Listeners; do
 done
 pbpaste | wc -c # copy a harmless word first. Anything but 0 is a gap
 
+# Should fail, even while your own Colima VM is running
+docker -H "unix://$HOME/.colima/default/docker.sock" info
+
+# Should print nothing, after make test-install has built the image
+docker run --rm -v "$HOME:/h" local/ubuntu-dotfiles ls -A /h
+
 # Each should fail, through the proxy and around it
 curl -sSm 10 https://example.com
 curl -sSm 10 --noproxy '*' https://example.com
@@ -121,15 +127,21 @@ haven't been tested.
 | `gpg-agent` can be used       | Sign and decrypt with your keys        | A signing key only for the agent                                         |
 | `/tmp` is shared and writable | Change files that other programs trust | Grant only `~/agent/tmp`                                                 |
 
+### Granted on purpose
+
+| Gap                                | Risk                                                     | Idea                                                        |
+| ---------------------------------- | -------------------------------------------------------- | ----------------------------------------------------------- |
+| Docker in the Colima VM for agents | A container can reach any host, your `localhost` as well | `colima stop --profile agent` before you run `agent-claude` |
+| The same VM, started with mounts   | A container could get round the sandbox                  | Start it only with `--mount none`                           |
+
 ### Allowed by nono, not tried
 
 `nono why` answers `macos_socket_unrestricted` for Unix sockets.
 
-| Gap                       | Risk                                                                          | Idea                                        |
-| ------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------- |
-| Docker or Colima socket   | A container can mount your home directory, which would get round the sandbox  | `colima stop` before you run `agent-claude` |
-| WezTerm socket            | Type commands into your terminal. `wezterm cli` didn't find the socket itself | Deny the socket directory, then test        |
-| Claude Code's own sockets | Message a session that isn't sandboxed                                        | Test what `/tmp/cc-socks` accepts           |
+| Gap                       | Risk                                                                          | Idea                                 |
+| ------------------------- | ----------------------------------------------------------------------------- | ------------------------------------ |
+| WezTerm socket            | Type commands into your terminal. `wezterm cli` didn't find the socket itself | Deny the socket directory, then test |
+| Claude Code's own sockets | Message a session that isn't sandboxed                                        | Test what `/tmp/cc-socks` accepts    |
 
 Apple events to other apps, and `open`, haven't been tested at all.
 

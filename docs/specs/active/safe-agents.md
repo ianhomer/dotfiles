@@ -34,8 +34,9 @@ later one uses, or leave a container that comes back when the virtual machine
 starts again.
 
 [How agent-claude works](../../agent-claude.md) describes what there is now.
-[DOT001](../../decisions/DOT001-merge-claude-settings.md) and
-[DOT002](../../decisions/DOT002-isolate-agent-claude-with-nono.md) record why.
+[DOT001](../../decisions/DOT001-merge-claude-settings.md),
+[DOT002](../../decisions/DOT002-isolate-agent-claude-with-nono.md) and
+[DOT003](../../decisions/DOT003-give-agents-their-own-docker-vm.md) record why.
 
 ## Out of scope
 

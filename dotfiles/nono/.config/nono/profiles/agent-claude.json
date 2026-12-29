@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "agent-claude",
-    "version": "0.0.8",
+    "version": "0.0.9",
     "description": "Claude Code in its own clone, acting on GitHub as the app"
   },
   "extends": "default",
@@ -47,7 +47,12 @@
       "~/.gnupg/pubring.kbx",
       "~/.gnupg/trustdb.gpg"
     ],
-    "unix_socket": ["~/.gnupg/S.gpg-agent"],
+    "unix_socket": [
+      "~/.gnupg/S.gpg-agent",
+      // Docker in the Colima VM kept for agents, which must have no mounts, see
+      // docs/agent-claude.md
+      "~/.colima/agent/docker.sock"
+    ],
     "bypass_protection": [
       "~/.gnupg/common.conf",
       "~/.gnupg/gpg.conf",

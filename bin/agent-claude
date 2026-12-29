@@ -64,15 +64,18 @@ claude_token=$(claude_login | jq -r '.claudeAiOauth
 clone="$AGENT_HOME/${owner}_${repo}-agent"
 worktrees="$HOME/.worktrees/${owner}_${repo}-agent"
 config="$AGENT_HOME/.claude"
+docker_config="$AGENT_HOME/local/docker"
 # A link left by an earlier session would widen what the sandbox is given
 for dir in "$AGENT_HOME" "$clone" "$worktrees" "$config" "$AGENT_HOME/.gh" \
-  "$AGENT_HOME/local" "$AGENT_HOME/tmp" "$HOME/.local/state/stream"; do
+  "$AGENT_HOME/local" "$AGENT_HOME/tmp" "$HOME/.local/state/stream" \
+  "$docker_config" "$docker_config/cli-plugins"; do
   [[ ! -L "$dir" ]] || fail "$dir is a link, remove it and retry"
 done
 # nono skips a grant for a directory that doesn't exist, and the profile grants
 # the stream skills their state directory
 mkdir -p "$worktrees" "$config" "$AGENT_HOME/.gh" \
-  "$AGENT_HOME/local" "$AGENT_HOME/tmp" "$HOME/.local/state/stream"
+  "$AGENT_HOME/local" "$AGENT_HOME/tmp" "$HOME/.local/state/stream" \
+  "$docker_config/cli-plugins"
 
 # The session directory is read only to the sandbox. It holds a token that
 # lasts an hour, kept fresh from out here, where the app's key stays
@@ -103,6 +106,12 @@ printf '#!/bin/sh\nGH_TOKEN="$(cat %q)" exec %q "$@"\n' \
 printf '#!/bin/sh\n[ "$1" = get ] || exit 0\necho username=x-access-token\necho "password=$(cat %q)"\n' \
   "$session/token" >"$session/bin/credential"
 chmod 700 "$session/bin/gh" "$session/bin/credential"
+
+# docker can't read ~/.docker in the sandbox, so link buildx into its own
+# settings directory
+if buildx=$(PATH="$path" command -v docker-buildx); then
+  ln -sfn "$buildx" "$docker_config/cli-plugins/docker-buildx"
+fi
 
 if [[ ! -d "$clone" ]]; then
   log::info "cloning $owner/$repo into $clone"
@@ -162,6 +171,10 @@ environment+=(
   "GH_CONFIG_DIR=$AGENT_HOME/.gh"
   # pnpm can't write to its default, in your home
   "PNPM_HOME=$AGENT_HOME/local/pnpm"
+  # Docker is the Colima VM kept for agents, never your own, see
+  # docs/agent-claude.md
+  "DOCKER_HOST=unix://$HOME/.colima/agent/docker.sock"
+  "DOCKER_CONFIG=$docker_config"
   # git uses HTTPS as the app, as the sandbox has no SSH keys
   "GIT_CONFIG_COUNT=4"
   "GIT_CONFIG_KEY_0=credential.https://github.com.helper"

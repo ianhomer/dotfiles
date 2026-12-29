@@ -38,6 +38,9 @@ Command Line Tools.
    `colima start`\
    runs in: 30s
 
+An `agent-claude` session uses its own Colima VM instead of step 4. Start it
+before the session, as [Docker](docs/agent-claude.md#docker) describes.
+
 ## Full
 
 Run `make test` after [Setup](#setup), or run each step in turn.
