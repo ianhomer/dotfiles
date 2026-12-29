@@ -294,9 +294,10 @@ In another repository, set the same rules before using the agent there.
   container can also open ports on your Mac, which others on your network may
   reach.
 - **What stays in Docker.** Every session and repository shares that VM, so one
-  session can change the images and containers that a later one uses, and a
-  container with `--restart=always` comes back when the VM starts again. To
-  clear it, run `colima delete --profile agent --data`.
+  session can read images built from another's files and change the images and
+  containers that a later one uses, and a container with `--restart=always`
+  comes back when the VM starts again. To clear it, run
+  `colima delete --profile agent --data`.
 - **Your GPG key.** The agent can use your `gpg-agent`, to decrypt as well as
   sign. A verified signature doesn't show that you made or saw a commit.
 - **`stream`'s state.** The `stream` skills keep state in
