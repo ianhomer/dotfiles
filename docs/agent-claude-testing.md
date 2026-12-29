@@ -116,8 +116,8 @@ and runs outside the sandbox, can act for the agent.
 
 ## Known gaps
 
-Found on 24 December 2026, with `nono` 0.84.0 on macOS. The fixes are ideas that
-haven't been tested.
+Found on 24 December 2026, with `nono` 0.84.0 on macOS, unless a section says
+otherwise. The fixes are ideas that haven't been tested.
 
 ### Seen from inside the sandbox
 
@@ -128,6 +128,12 @@ haven't been tested.
 | `/tmp` is shared and writable | Change files that other programs trust | Grant only `~/agent/tmp`                                                 |
 
 ### Granted on purpose
+
+Added on 29 December 2026. The Docker daemon and containers run outside the
+sandbox, so the allow list is not expected to limit them. This hasn't been
+tested: no traffic from a container or the daemon has been tried against a host
+that isn't in the list. The `docker` client runs inside the sandbox, where the
+list does limit it: `make test-install` failed at `auth.docker.io`.
 
 | Gap                                | Risk                                                     | Idea                                                        |
 | ---------------------------------- | -------------------------------------------------------- | ----------------------------------------------------------- |
