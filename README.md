@@ -35,6 +35,7 @@ of working for coding without distractions. This includes:
 - **fish** and **zsh**: friendly interactive shells
 - **git**: source control
 - **wezterm**: terminal
+- **[zed](https://zed.dev/)**: code editor
 - **FiraCode Nerd Font**: ligatures, powerline and more
 
 MacOS with
