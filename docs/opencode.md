@@ -16,6 +16,10 @@ older V1 keys (`permission`, `tools`, `agent`, `mode`), or where both
 `opencode.json` and `opencode.jsonc` exist. opencode then isn't set to ask until
 you fix that and run `dotme-opencode`.
 
+Rules for every agent come after opencode's own rules for each built-in agent,
+so safe-settings.json repeats the denials of the limited ones. A new opencode
+release can change the built-in agents, so check those repeats after an upgrade.
+
 ## Limits
 
 This isn't a sandbox like [agent-claude](agent-claude.md). A command you approve

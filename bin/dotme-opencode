@@ -7,8 +7,8 @@
 # Usage: dotme-opencode
 #
 # It runs every time, to put back anything that has been changed. The rules are
-# merged in, not stowed, as opencode writes to its config too, see
-# docs/decisions/DOT004-make-opencode-ask.md
+# merged in, not stowed, as opencode writes to its config too, which could put
+# private settings in this public repository
 #
 
 set -e
