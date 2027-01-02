@@ -36,6 +36,7 @@ of working for coding without distractions. This includes:
 - **git**: source control
 - **wezterm**: terminal
 - **[zed](https://zed.dev/)**: code editor
+- **[opencode](https://opencode.ai/)**: AI coding agent
 - **FiraCode Nerd Font**: ligatures, powerline and more
 
 MacOS with
