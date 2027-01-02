@@ -49,9 +49,16 @@ jq -e 'def rules: type == "array"
 #
 # An agent's rules come after the top level ones, so your top level deny and ask
 # rules are repeated after each safe agent's own. An ask is repeated only for the
-# actions that the agent allows, so that it can't relax a deny
+# actions that the agent allows, so that it can't relax a deny. An earlier run
+# wrote its copies at the start of the agent's rules, so only those are
+# replaced, and your other rules there keep their order
 merged=$(jq -s '
   def yours($safe): (. // []) - $safe | map(select(.effect != "allow"));
+  def after($written):
+    (. // [])
+    | map(select(.effect != "allow" or IN($written[])))
+    | .[([.[] | IN($written[])] + [false] | index(false)):]
+    | map(select(.effect != "allow"));
   def repeated($own):
     ([$own[] | select(.effect == "deny") | .action]) as $denied
     | ([$own[] | select(.effect == "allow") | .action] | unique - $denied)
@@ -71,7 +78,7 @@ merged=$(jq -s '
       | (if $own == [] then [] else $mine | repeated($own) end) as $again
       | if $own == [] and $user.agents[$id].permissions == null then .
         else .agents[$id].permissions =
-          $own + $again + ($user.agents[$id].permissions | yours($own + $again))
+          $own + $again + ($user.agents[$id].permissions | after($own + $again))
         end)' \
   "$SETTINGS" "$SAFE")
 

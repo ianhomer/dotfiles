@@ -54,7 +54,20 @@ class DotmeOpencodeTest(ScriptTestCase):
     def test_your_deny_and_ask_rules_hold_in_safe_agents(self):
         deny = {"action": "read", "resource": "*.pem", "effect": "deny"}
         ask = {"action": "*", "resource": "*.key", "effect": "ask"}
-        self.write(json.dumps({"permissions": [deny, ask]}))
+        # Your own rules under an agent keep their order, so the deny stays last
+        mine = [
+            {"action": "shell", "resource": "*m *", "effect": "ask"},
+            {"action": "shell", "resource": "rm *", "effect": "deny"},
+        ]
+        allow = {"action": "shell", "resource": "*", "effect": "allow"}
+        self.write(
+            json.dumps(
+                {
+                    "permissions": [deny, ask, mine[1]],
+                    "agents": {"explore": {"permissions": [allow, *mine]}},
+                }
+            )
+        )
         self.assert_status(0, BIN / "dotme-opencode")
         first = self.read()
         self.assert_status(0, BIN / "dotme-opencode")
@@ -64,6 +77,7 @@ class DotmeOpencodeTest(ScriptTestCase):
             rules = settings["permissions"] + settings["agents"][agent]["permissions"]
             self.assertEqual(effect(rules, "read", "a.pem"), "deny", agent)
             self.assertEqual(effect(rules, "read", "a.key"), "ask", agent)
+            self.assertEqual(effect(rules, "shell", "rm a"), "deny", agent)
         for agent, action in [("explore", "edit"), ("general", "question")]:
             rules = settings["permissions"] + settings["agents"][agent]["permissions"]
             self.assertEqual(effect(rules, action, "a.key"), "deny", agent)

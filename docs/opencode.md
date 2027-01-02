@@ -23,6 +23,9 @@ release can change the built-in agents, so check those repeats after an upgrade.
 For the same reason, your top level deny and ask rules are repeated under those
 agents. When you remove one, remove its copies under `agents` too.
 
+`plan` still edits its own plan files, in `~/.opencode/plan`, without asking,
+even where you have an ask rule for `edit`.
+
 ## Limits
 
 This isn't a sandbox like [agent-claude](agent-claude.md). A command you approve
