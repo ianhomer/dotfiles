@@ -32,23 +32,46 @@ SETTINGS="$DIR/opencode.jsonc"
 mkdir -p "$DIR"
 [[ -s "$SETTINGS" ]] || echo '{}' > "$SETTINGS"
 
-# jq can't read comments. The older V1 keys would need converting first
-jq -e '(has("permission") or has("tools") or has("agent") or has("mode")) | not' \
+# jq can't read comments. The older V1 keys would need converting first, and the
+# merge needs the types that opencode expects
+jq -e 'def rules: type == "array"
+    and all(.[]; type == "object" and (.action | type == "string"));
+  ((has("permission") or has("tools") or has("agent") or has("mode")) | not)
+  and (if has("permissions") then .permissions | rules else true end)
+  and (if has("agents") then .agents | type == "object" else true end)
+  and all((.agents // {})[];
+    type == "object" and ((.permissions // []) | rules))' \
   "$SETTINGS" > /dev/null 2>&1 ||
-  skip "$SETTINGS has comments, trailing commas or V1 settings"
+  skip "$SETTINGS has comments, trailing commas, V1 settings or wrong types"
 
 # The safe rules come first, followed by your deny and ask rules, as the last
-# match wins. Your allow rules are removed
+# match wins. Your allow rules are removed.
+#
+# An agent's rules come after the top level ones, so your top level deny and ask
+# rules are repeated after each safe agent's own. An ask is repeated only for the
+# actions that the agent allows, so that it can't relax a deny
 merged=$(jq -s '
   def yours($safe): (. // []) - $safe | map(select(.effect != "allow"));
-  .[0] as $user | .[1] as $safe | $user
-  | .permissions =
-    $safe.permissions + ($user.permissions | yours($safe.permissions))
+  def repeated($own):
+    ([$own[] | select(.effect == "deny") | .action]) as $denied
+    | ([$own[] | select(.effect == "allow") | .action] | unique - $denied)
+      as $allowed
+    | [ .[] | . as $rule
+        | if .effect == "deny" then .
+          else $allowed[]
+          | select(test("^" + ($rule.action | gsub("[*]"; ".*")) + "$"))
+          | . as $action | $rule | .action = $action
+          end ];
+  .[0] as $user | .[1] as $safe
+  | ($user.permissions | yours($safe.permissions)) as $mine
+  | $user
+  | .permissions = $safe.permissions + $mine
   | reduce (($user.agents // {}) + $safe.agents | keys_unsorted[]) as $id (.;
       ($safe.agents[$id].permissions // []) as $own
+      | (if $own == [] then [] else $mine | repeated($own) end) as $again
       | if $own == [] and $user.agents[$id].permissions == null then .
         else .agents[$id].permissions =
-          $own + ($user.agents[$id].permissions | yours($own))
+          $own + $again + ($user.agents[$id].permissions | yours($own + $again))
         end)' \
   "$SETTINGS" "$SAFE")
 

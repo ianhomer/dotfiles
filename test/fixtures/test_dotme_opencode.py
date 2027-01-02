@@ -51,6 +51,23 @@ class DotmeOpencodeTest(ScriptTestCase):
             rules = settings["permissions"] + settings["agents"][agent]["permissions"]
             self.assertEqual(effect(rules, "edit"), "deny", agent)
 
+    def test_your_deny_and_ask_rules_hold_in_safe_agents(self):
+        deny = {"action": "read", "resource": "*.pem", "effect": "deny"}
+        ask = {"action": "*", "resource": "*.key", "effect": "ask"}
+        self.write(json.dumps({"permissions": [deny, ask]}))
+        self.assert_status(0, BIN / "dotme-opencode")
+        first = self.read()
+        self.assert_status(0, BIN / "dotme-opencode")
+        settings = self.read()
+        self.assertEqual(settings, first)
+        for agent in ["plan", "general", "explore"]:
+            rules = settings["permissions"] + settings["agents"][agent]["permissions"]
+            self.assertEqual(effect(rules, "read", "a.pem"), "deny", agent)
+            self.assertEqual(effect(rules, "read", "a.key"), "ask", agent)
+        for agent, action in [("explore", "edit"), ("general", "question")]:
+            rules = settings["permissions"] + settings["agents"][agent]["permissions"]
+            self.assertEqual(effect(rules, action, "a.key"), "deny", agent)
+
     def test_removes_allow_rules_and_keeps_the_rest(self):
         allow = {"action": "shell", "resource": "*", "effect": "allow"}
         deny = {"action": "shell", "resource": "rm *", "effect": "deny"}
@@ -85,7 +102,14 @@ class DotmeOpencodeTest(ScriptTestCase):
         self.assertFalse(self.settings.exists())
 
     def test_leaves_what_it_cannot_merge(self):
-        for text in ['{\n// mine\n"model": "a/b"}', '{"permission": "deny"}']:
+        for text in [
+            '{\n// mine\n"model": "a/b"}',
+            '{"permission": "deny"}',
+            '{"permissions": {}}',
+            '{"agents": []}',
+            '{"permissions": ["ask"]}',
+            '{"agents": {"mine": {"permissions": [{"effect": "ask"}]}}}',
+        ]:
             self.write(text)
             output = self.assert_status(0, BIN / "dotme-opencode")
             self.assertIn("NOT set to ask", output)
