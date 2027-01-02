@@ -40,3 +40,8 @@ can do anything you can.
 - "Allow always" is remembered for the project, and `--auto` approves whatever
   would be asked.
 - Searching can show lines of a `.env` file without asking.
+- A rule at the start of a limited built-in agent's `permissions`, identical to
+  one that `dotme-opencode` repeats there, is taken for a copy from an earlier
+  run and dropped. For example, `{"action":"*","resource":"*","effect":"deny"}`
+  as your first `explore` rule is removed, so `explore` then asks before shell
+  commands instead of refusing them.
