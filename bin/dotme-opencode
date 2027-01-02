@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+#
+# Make opencode ask before it runs commands or edits, with the rules in
+# config/opencode/safe-settings.json merged into your global config. This is not
+# a sandbox, see docs/opencode.md
+#
+# Usage: dotme-opencode
+#
+# It runs every time, to put back anything that has been changed. The rules are
+# merged in, not stowed, as opencode writes to its config too, see
+# docs/decisions/DOT004-make-opencode-ask.md
+#
+
+set -e
+
+SAFE=~/dotfiles/config/opencode/safe-settings.json
+DIR="${XDG_CONFIG_HOME:-$HOME/.config}/opencode"
+$(shim) && cd ${ME} && . bin/i.sh
+
+# Leave the config as it is, without stopping the rest of dotme
+skip() {
+  log::warn "opencode is NOT set to ask: $1. See docs/opencode.md"
+  exit 0
+}
+
+# opencode reads both, and the rules in one could undo those in the other
+[[ -e "$DIR/opencode.json" && -e "$DIR/opencode.jsonc" ]] &&
+  skip "merge $DIR/opencode.json into opencode.jsonc"
+SETTINGS="$DIR/opencode.jsonc"
+[[ -e "$DIR/opencode.json" ]] && SETTINGS="$DIR/opencode.json"
+
+mkdir -p "$DIR"
+[[ -s "$SETTINGS" ]] || echo '{}' > "$SETTINGS"
+
+# jq can't read comments. The older V1 keys would need converting first
+jq -e '(has("permission") or has("tools") or has("agent") or has("mode")) | not' \
+  "$SETTINGS" > /dev/null 2>&1 ||
+  skip "$SETTINGS has comments, trailing commas or V1 settings"
+
+# The safe rules come first, followed by your deny and ask rules, as the last
+# match wins. Your allow rules are removed
+merged=$(jq -s '
+  def yours($safe): (. // []) - $safe | map(select(.effect != "allow"));
+  .[0] as $user | .[1] as $safe | $user
+  | .permissions =
+    $safe.permissions + ($user.permissions | yours($safe.permissions))
+  | reduce (($user.agents // {}) + $safe.agents | keys_unsorted[]) as $id (.;
+      ($safe.agents[$id].permissions // []) as $own
+      | if $own == [] and $user.agents[$id].permissions == null then .
+        else .agents[$id].permissions =
+          $own + ($user.agents[$id].permissions | yours($own))
+        end)' \
+  "$SETTINGS" "$SAFE")
+
+if [[ "$(jq -S . "$SETTINGS")" != "$(jq -S . <<<"$merged")" ]] ; then
+  # A new name each time, so that a later run keeps your original
+  backup="$SETTINGS.bak-$(date +%Y%m%d-%H%M%S)"
+  log:: "making opencode ask first, was saved as $backup"
+  cp -p "$SETTINGS" "$backup"
+  printf '%s\n' "$merged" > "$SETTINGS"
+fi
