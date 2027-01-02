@@ -40,6 +40,13 @@ This means that plain `claude` has no network access for commands, no web or MCP
 tools, no access outside the current folder and no auto mode. Start it in the
 folder to work on, as starting it in your home folder allows all of it.
 
+## OPENCODE
+
+On macOS, **install** puts `config/opencode/safe-settings.json` into your global
+opencode config, so that opencode asks before it runs commands or edits. It
+removes your allow rules on every run, and saves the previous file. This is not
+a sandbox, see `docs/opencode.md`.
+
 ## OPTIONS
 
 - `-h`: this help
@@ -53,4 +60,4 @@ folder to work on, as starting it in your home folder allows all of it.
 
 `-e` and `-i` save the filter and exit without running a command. It applies to
 later runs until you set another or clear it with `should-run -a`.
-`dotme-claude` and `dotme-modules` run whatever the filter.
+`dotme-claude`, `dotme-opencode` and `dotme-modules` run whatever the filter.

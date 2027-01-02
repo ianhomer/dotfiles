@@ -115,6 +115,7 @@ command_inner() {
   [ $DRY -eq 0 ] && dotme-hooks
   [ $DRY -eq 0 ] && is-macos && dotme-nono
   [ $DRY -eq 0 ] && is-macos && dotme-claude
+  [ $DRY -eq 0 ] && is-macos && dotme-opencode
   [ $DRY -eq 0 ] && is-macos && dotme-osx
   if is-dotme-full ; then
     [ $DRY -eq 0 ] && dotme-notes
@@ -294,6 +295,7 @@ git
 gitme
 node
 nono
+opencode
 osx
 pip
 pull
